@@ -1,0 +1,3549 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Unit 2 - English Skills Test (Classe 2ª)</title>
+
+  <!-- Google Fonts: Sniglet Regular (400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sniglet&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      font-family: 'Sniglet', Verdana, Arial, sans-serif !important;
+      font-weight: 400 !important;
+      text-transform: uppercase !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #f0f8ff;
+      color: #183a5a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, strong, b, th, button, input, select, option, label, span, div, p, td {
+      font-weight: 400 !important;
+      text-transform: uppercase !important;
+    }
+
+    #input-google-sheet-url {
+      text-transform: none !important;
+    }
+
+    .btn-kids {
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-kids:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .speaking-pulse {
+      animation: pulseRing 0.55s ease-in-out infinite;
+    }
+
+    .colourable-svg {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .colourable-svg:hover {
+      transform: scale(1.03);
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #main-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #screen-results:not(.hidden) {
+        border: 1.5px solid #bfe0fc !important;
+        border-radius: 14px !important;
+        padding: 8px 12px !important;
+        margin: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      #screen-results .res-hero-header {
+        margin-bottom: 6px !important;
+        gap: 6px !important;
+      }
+      #screen-results .res-trophy {
+        font-size: 24px !important;
+        line-height: 1 !important;
+      }
+      #screen-results .res-main-title {
+        font-size: 16px !important;
+        line-height: 1.1 !important;
+      }
+      #screen-results .res-subtitle {
+        font-size: 11px !important;
+        margin-top: 1px !important;
+      }
+
+      #screen-results .res-banner-row {
+        gap: 8px !important;
+        margin-bottom: 6px !important;
+      }
+      #screen-results #student-summary-banner {
+        padding: 6px 10px !important;
+        border-radius: 10px !important;
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+      }
+      #screen-results #final-grade-box {
+        padding: 6px 10px !important;
+        border-radius: 10px !important;
+      }
+      #screen-results #final-grade-value {
+        font-size: 22px !important;
+        line-height: 1.05 !important;
+      }
+      #screen-results #final-grade-label {
+        font-size: 13px !important;
+        margin-top: 1px !important;
+      }
+      #screen-results #final-raw-errors {
+        font-size: 9.5px !important;
+        margin-top: 1px !important;
+      }
+
+      #screen-results .res-partial-grid {
+        gap: 6px !important;
+        margin-bottom: 6px !important;
+      }
+      #screen-results .res-partial-card {
+        padding: 5px 6px !important;
+        border-radius: 10px !important;
+      }
+      #screen-results .res-partial-label {
+        font-size: 9px !important;
+      }
+      #screen-results .res-partial-score {
+        font-size: 14px !important;
+        line-height: 1.1 !important;
+      }
+
+      #screen-results .res-details-wrap {
+        padding: 7px 9px !important;
+        border-radius: 12px !important;
+      }
+      #screen-results .res-details-heading {
+        font-size: 12px !important;
+        margin-bottom: 4px !important;
+      }
+      #screen-results #detailed-review {
+        gap: 5px !important;
+      }
+      #screen-results .review-block {
+        padding: 5px 7px !important;
+        border-radius: 9px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #screen-results .review-block-title {
+        font-size: 10.5px !important;
+        margin-bottom: 3px !important;
+      }
+      #screen-results .review-grid-ex1 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+      }
+      #screen-results .review-grid-ex2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+      }
+      #screen-results .review-grid-ex3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+      }
+      #screen-results .review-item-pill {
+        padding: 2px 5px !important;
+        border-radius: 6px !important;
+        font-size: 9.5px !important;
+        line-height: 1.2 !important;
+      }
+
+      #full-print-sheet:not(.hidden) {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      #full-print-sheet .fp-header {
+        border: 1.5px solid #bfe0fc !important;
+        border-radius: 12px !important;
+        background: #f4faff !important;
+        padding: 8px 12px !important;
+        margin-bottom: 7px !important;
+      }
+      #full-print-sheet .fp-header h2 {
+        font-size: 15px !important;
+        line-height: 1.2 !important;
+      }
+      #full-print-sheet .fp-grades-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin-bottom: 7px !important;
+      }
+      #full-print-sheet .fp-grade-card {
+        padding: 6px 6px !important;
+        border-radius: 10px !important;
+      }
+      #full-print-sheet .fp-signature-box {
+        padding: 8px 12px !important;
+        margin-bottom: 8px !important;
+        border-radius: 10px !important;
+        font-size: 11px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #full-print-sheet .fp-skill-block {
+        padding: 8px 10px !important;
+        margin-bottom: 8px !important;
+        border-radius: 12px !important;
+        border-width: 1.5px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #full-print-sheet .fp-skill-header {
+        font-size: 12.5px !important;
+        padding-bottom: 5px !important;
+        border-bottom: 1.5px solid #bfe0fc !important;
+        margin-bottom: 6px !important;
+      }
+      #full-print-sheet .fp-ex-group {
+        background: #ffffff !important;
+        border: 1px solid #d0ebff !important;
+        border-radius: 8px !important;
+        padding: 5px 7px !important;
+        margin-bottom: 6px !important;
+      }
+      #full-print-sheet .fp-ex-group:last-child {
+        margin-bottom: 0 !important;
+      }
+      #full-print-sheet .fp-ex-title {
+        font-size: 10px !important;
+        color: #1c7ed6 !important;
+        margin-bottom: 4px !important;
+        letter-spacing: 0.02em !important;
+      }
+      #full-print-sheet .fp-page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      #full-print-sheet .fp-grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 4px 6px !important;
+      }
+      #full-print-sheet .fp-grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 4px 6px !important;
+      }
+      #full-print-sheet .fp-grid-4 {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 4px 5px !important;
+      }
+      #full-print-sheet .fp-grid-5 {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 4px 5px !important;
+      }
+      #full-print-sheet .fp-pill {
+        padding: 3.5px 6px !important;
+        border-radius: 6px !important;
+        font-size: 9.5px !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+
+      #teacher-modal-backdrop {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      #teacher-modal-card {
+        max-height: none !important;
+        overflow: visible !important;
+        border: 1.5px solid #bfe0fc !important;
+        padding: 8px !important;
+      }
+      #teacher-modal-card table {
+        font-size: 9.5px !important;
+      }
+      #teacher-modal-card th,
+      #teacher-modal-card td {
+        padding: 3px 5px !important;
+      }
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="no-print max-w-5xl mx-auto mb-3 bg-white rounded-[22px] border-2 border-[#bfe0fc] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <button type="button" onclick="goToSkillHub()" title="Torna alla scelta delle 4 abilità" class="w-10 h-10 rounded-2xl bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white flex items-center justify-center text-xl cursor-pointer btn-kids">
+        🇬🇧
+      </button>
+      <div>
+        <div class="text-xs text-[#1c7ed6] tracking-wide uppercase">
+          INGLESE • CLASSE 2ª PRIMARIA
+        </div>
+        <h1 id="app-main-title" class="text-base sm:text-xl text-[#183a5a] leading-tight uppercase">
+          UNIT 2: ENGLISH SKILLS TEST
+        </h1>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <button type="button" id="active-skill-pill" onclick="goToSkillHub()" class="hidden btn-kids bg-[#e7f5ff] border-2 border-[#339af0] text-[#1c7ed6] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+        🏠 MENU ABILITÀ
+      </button>
+
+      <button type="button" id="student-badge" onclick="goToSkillHub(true)" title="Dati alunno della postazione" class="hidden btn-kids bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm items-center gap-1.5 cursor-pointer uppercase">
+        <span>👤</span>
+        <span id="student-badge-text">ALUNNO</span>
+      </button>
+
+      <button type="button" id="btn-speed" onclick="toggleSpeechSpeed()" title="Cambia velocità voce inglese" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+        🔊 1.0X
+      </button>
+
+      <button type="button" onclick="openTeacherPinModal('REGISTER')" title="Area riservata docente" class="btn-kids bg-[#f8fbff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+        🔐
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="main-shell" class="max-w-5xl mx-auto">
+
+    <!-- =========================================================
+         SCHERMATA 0: DATI ALUNNO & SCELTA MACRO-CATEGORIA (4 ABILITÀ)
+         ========================================================= -->
+    <section id="screen-hub" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+      <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-[20px] p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎒</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">I TUOI DATI (POSTAZIONE ASSEGNATA)</h2>
+          </div>
+          <span class="text-xs sm:text-sm text-[#1c7ed6] bg-white border border-[#bfe0fc] px-3 py-1 rounded-xl">
+            SALVATI IN AUTOMATICO SU QUESTO PC
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="input-nome" class="block text-sm text-[#183a5a] mb-1 uppercase">NOME *</label>
+            <input type="text" id="input-nome" placeholder="ES. GIULIA" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+
+          <div>
+            <label for="input-cognome" class="block text-sm text-[#183a5a] mb-1 uppercase">COGNOME *</label>
+            <input type="text" id="input-cognome" placeholder="ES. ROSSI" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+
+          <div>
+            <label for="input-classe" class="block text-sm text-[#183a5a] mb-1 uppercase">CLASSE *</label>
+            <input type="text" id="input-classe" value="2A" placeholder="ES. 2A" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+        </div>
+
+        <div id="hub-error" class="hidden mt-3 bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2 rounded-2xl text-sm text-center uppercase">
+          ⚠️ SCRIVI IL TUO NOME, COGNOME E CLASSE PRIMA DI APRIRE UNA SEZIONE!
+        </div>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">SCEGLI L'ABILITÀ DA SVOLGERE</h2>
+        <p class="text-sm text-[#1c7ed6]">OGNI ABILITÀ VIENE VALUTATA IN DECIMI (0 – 10). UNA VOLTA CONSEGNATA, È SBLOCCABILE SOLO DAL DOCENTE.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 1. LISTENING -->
+        <button type="button" id="hub-card-LISTENING" onclick="openSkillCategory('LISTENING')" class="btn-kids text-left bg-[#e7f5ff] hover:bg-[#d0ebff] border-2 border-b-[6px] border-[#339af0] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#339af0] text-white flex items-center justify-center text-3xl shrink-0">
+              🎧
+            </div>
+            <div>
+              <div class="text-xs text-[#1c7ed6] uppercase">ABILITÀ 1 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">LISTENING</div>
+              <div id="hub-sub-LISTENING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">ASCOLTA, COLORA, NUMERA E TRUE/FALSE</div>
+            </div>
+          </div>
+          <span id="hub-badge-LISTENING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">
+            APRI ➡️
+          </span>
+        </button>
+
+        <!-- 2. SPEAKING -->
+        <button type="button" id="hub-card-SPEAKING" onclick="openSkillCategory('SPEAKING')" class="btn-kids text-left bg-[#fff9db] hover:bg-[#fff3bf] border-2 border-b-[6px] border-[#fcc419] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#fcc419] text-[#183a5a] flex items-center justify-center text-3xl shrink-0">
+              🗣️
+            </div>
+            <div>
+              <div class="text-xs text-[#b07d00] uppercase">ABILITÀ 2 • 16 DOMANDE ORALI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">SPEAKING</div>
+              <div id="hub-sub-SPEAKING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">OSSERVA LA STANZA DELLE ZUCCHE E RISPONDI</div>
+            </div>
+          </div>
+          <span id="hub-badge-SPEAKING" class="bg-[#fcc419] text-[#183a5a] text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">
+            APRI ➡️
+          </span>
+        </button>
+
+        <!-- 3. READING -->
+        <button type="button" id="hub-card-READING" onclick="openSkillCategory('READING')" class="btn-kids text-left bg-[#e3f7ed] hover:bg-[#d3f9d8] border-2 border-b-[6px] border-[#52b080] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#40c057] text-white flex items-center justify-center text-3xl shrink-0">
+              📖
+            </div>
+            <div>
+              <div class="text-xs text-[#1b5e3c] uppercase">ABILITÀ 3 • 2 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">READING</div>
+              <div id="hub-sub-READING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">COLLEGA EMOZIONI E DIALOGHI</div>
+            </div>
+          </div>
+          <span id="hub-badge-READING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">
+            APRI ➡️
+          </span>
+        </button>
+
+        <!-- 4. WRITING -->
+        <button type="button" id="hub-card-WRITING" onclick="openSkillCategory('WRITING')" class="btn-kids text-left bg-[#f3f0ff] hover:bg-[#e5dbff] border-2 border-b-[6px] border-[#9775fa] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#845ef7] text-white flex items-center justify-center text-3xl shrink-0">
+              ✏️
+            </div>
+            <div>
+              <div class="text-xs text-[#5f3dc4] uppercase">ABILITÀ 4 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">WRITING</div>
+              <div id="hub-sub-WRITING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">CRUCIVERBA, COMPLETA E RISPONDI</div>
+            </div>
+          </div>
+          <span id="hub-badge-WRITING" class="bg-[#845ef7] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">
+            APRI ➡️
+          </span>
+        </button>
+      </div>
+
+      <!-- PULSANTE ESTERNO PER STAMPARE TUTTI I RISULTATI INSIEME -->
+      <div class="mt-5 pt-4 border-t-2 border-[#e3f2fd] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#1c7ed6] text-center sm:text-left uppercase">
+          📄 HAI COMPLETATO LE ABILITÀ? STAMPA IL RIEPILOGO GENERALE (MAX 2 PAGINE A4).
+        </div>
+        <button type="button" onclick="printAllSkillsSummary()" class="btn-kids w-full sm:w-auto bg-[#339af0] hover:bg-[#228be6] border-b-[5px] border-[#1c7ed6] text-white text-base sm:text-lg px-6 py-3 rounded-2xl flex items-center justify-center gap-2 cursor-pointer uppercase shrink-0">
+          <span>🖨️</span>
+          <span>STAMPA TUTTI I RISULTATI</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 1: LISTENING (3 ESERCIZI - 19 PUNTI)
+         ========================================================= -->
+    <div id="skill-section-listening" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎧</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: LISTENING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+          ⬅️ TORNA ALLE 4 ABILITÀ
+        </button>
+      </div>
+
+      <nav class="no-print grid grid-cols-3 gap-2 mb-3">
+        <button type="button" id="tab-btn-1" onclick="goToStep(1)" class="btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer">
+          <span class="bg-white text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">1</span>
+          <span>LISTEN &amp; COLOUR</span>
+        </button>
+
+        <button type="button" id="tab-btn-2" onclick="goToStep(2)" class="btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">2</span>
+          <span>LISTEN &amp; NUMBER</span>
+        </button>
+
+        <button type="button" id="tab-btn-3" onclick="goToStep(3)" class="btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">3</span>
+          <span>TRUE / FALSE</span>
+        </button>
+      </nav>
+
+      <!-- LISTENING STEP 1: LISTEN AND COLOUR (6 FACCE) -->
+      <section id="step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LISTEN AND COLOUR.</h2>
+              <p class="text-sm text-[#1c7ed6]">ASCOLTA L'AUDIO (MAX 2 VOLTE), SCEGLI IL COLORE E COLORA OGNI FACCINA.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex1" onclick="playAllEx1()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base flex items-center gap-2 cursor-pointer uppercase">
+              <span>🔊</span>
+              <span>ASCOLTA TUTTO (2 RIMASTI)</span>
+            </button>
+            <button type="button" id="btn-unlock-ex1" onclick="openTeacherPinModal('UNLOCK_EX1')" title="Sblocca un terzo ascolto (codice docente)" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1 cursor-pointer uppercase">
+              <span>🔓</span>
+              <span>+1 ASCOLTO</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sticky top-2 z-20 bg-white border-2 border-[#bfe0fc] rounded-[20px] p-2.5 mb-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <span class="text-sm text-[#183a5a] mr-1 uppercase">🎨 PENNELLO:</span>
+          <div id="color-palette" class="flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+
+        <div id="ex1-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>VAI ALL'ESERCIZIO 2</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- LISTENING STEP 2: WHO IS SPEAKING? LISTEN AND NUMBER (1-4) -->
+      <section id="step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">2</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">WHO IS SPEAKING? LISTEN AND NUMBER.</h2>
+              <p class="text-sm text-[#1c7ed6]">ASCOLTA L'AUDIO (MAX 2 VOLTE) E TOCCA L'IMMAGINE GIUSTA PER OGNI NUMERO.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex2" onclick="playAllEx2()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base flex items-center gap-2 cursor-pointer uppercase">
+              <span>🔊</span>
+              <span>ASCOLTA TUTTO (2 RIMASTI)</span>
+            </button>
+            <button type="button" id="btn-unlock-ex2" onclick="openTeacherPinModal('UNLOCK_EX2')" title="Sblocca un terzo ascolto (codice docente)" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1 cursor-pointer uppercase">
+              <span>🔓</span>
+              <span>+1 ASCOLTO</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm text-[#183a5a] uppercase">🔢 SCEGLI IL NUMERO DA INSERIRE (POI TOCCA LA VIGNETTA):</span>
+            <span id="ex2-active-hint" class="text-xs sm:text-sm bg-[#339af0] text-white px-3 py-1 rounded-xl uppercase">
+              NUMERO ATTIVO: 1
+            </span>
+          </div>
+          <div id="ex2-audio-bar" class="grid grid-cols-4 gap-2 max-w-md"></div>
+        </div>
+
+        <div id="ex2-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base sm:text-lg px-5 py-2.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>⬅️</span>
+            <span>ESERCIZIO 1</span>
+          </button>
+
+          <button type="button" onclick="goToStep(3)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>VAI ALL'ESERCIZIO 3</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- LISTENING STEP 3: LISTEN AND CIRCLE T OR F (9 IMMAGINI) -->
+      <section id="step-3" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">3</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LISTEN AND CIRCLE T (TRUE) OR F (FALSE).</h2>
+              <p class="text-sm text-[#1c7ed6]">ASCOLTA L'AUDIO (MAX 2 VOLTE) E CERCHIA T (VERO) OPPURE F (FALSO).</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex3" onclick="playAllEx3()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base flex items-center gap-2 cursor-pointer uppercase">
+              <span>🔊</span>
+              <span>ASCOLTA TUTTO (2 RIMASTI)</span>
+            </button>
+            <button type="button" id="btn-unlock-ex3" onclick="openTeacherPinModal('UNLOCK_EX3')" title="Sblocca un terzo ascolto (codice docente)" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1 cursor-pointer uppercase">
+              <span>🔓</span>
+              <span>+1 ASCOLTO</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="ex3-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToStep(2)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base sm:text-lg px-5 py-2.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>⬅️</span>
+            <span>ESERCIZIO 2</span>
+          </button>
+
+          <button type="button" onclick="submitTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-2xl px-7 py-3.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>✅</span>
+            <span>CONSEGNA LISTENING</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         CATEGORIA 2: SPEAKING (IMMAGINE SCENA + 16 DOMANDE ORALI)
+         ========================================================= -->
+    <section id="skill-section-speaking" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🗣️</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: SPEAKING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+          ⬅️ TORNA ALLE 4 ABILITÀ
+        </button>
+      </div>
+
+      <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#fcc419] text-[#183a5a] text-xl flex items-center justify-center">🗣️</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LOOK, LISTEN AND ANSWER.</h2>
+              <p class="text-sm text-[#1c7ed6]">OSSERVA LA SCENA, ASCOLTA LE DOMANDE IN INGLESE E RISPONDI A VOCE.</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="playAllSpeakingQuestions()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base flex items-center gap-2 cursor-pointer uppercase">
+            <span>🔊</span>
+            <span>ASCOLTA TUTTE LE DOMANDE</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-6 lg:sticky lg:top-3 bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-[24px] p-2.5 sm:p-3">
+            <div class="flex items-center justify-between gap-2 mb-2 px-1">
+              <span class="text-xs sm:text-sm text-[#183a5a] uppercase">🖼️ IMMAGINE DELLA STANZA (CLICCA UN ELEMENTO PER EVIDENZIARLO)</span>
+              <button type="button" id="btn-clear-speaking-highlight" onclick="clearSpeakingHighlight()" class="hidden btn-kids bg-[#fff3bf] border border-[#fcc419] text-[#8a6100] px-2.5 py-0.5 rounded-lg text-xs cursor-pointer uppercase">
+                PULISCI
+              </button>
+            </div>
+            <div id="speaking-scene-container" class="w-full rounded-2xl overflow-hidden border-2 border-[#bfe0fc] bg-white"></div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-2.5">
+            <div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-[#8a6100] flex items-center justify-between gap-2 uppercase">
+              <span>👩‍🏫 VALUTAZIONE ORALE (16 DOMANDE):</span>
+              <span id="speaking-live-counter">0 / 16 VALUTATE</span>
+            </div>
+
+            <div id="speaking-questions-list" class="space-y-2.5"></div>
+
+            <div class="mt-4 pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base px-5 py-2.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+                <span>⬅️</span>
+                <span>MENU ABILITÀ</span>
+              </button>
+
+              <button type="button" onclick="submitSpeakingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-6 py-3.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+                <span>✅</span>
+                <span>CONSEGNA SPEAKING</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 3: READING (2 ESERCIZI - 15 PUNTI)
+         ========================================================= -->
+    <div id="skill-section-reading" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📖</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: READING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+          ⬅️ TORNA ALLE 4 ABILITÀ
+        </button>
+      </div>
+
+      <nav class="no-print grid grid-cols-2 gap-2 mb-3">
+        <button type="button" id="read-tab-btn-1" onclick="goToReadingStep(1)" class="btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer">
+          <span class="bg-white text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">1</span>
+          <span>MATCH EMOTIONS</span>
+        </button>
+
+        <button type="button" id="read-tab-btn-2" onclick="goToReadingStep(2)" class="btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">2</span>
+          <span>MATCH DIALOGUES</span>
+        </button>
+      </nav>
+
+      <!-- READING STEP 1: READ AND MATCH (10 EMOZIONI) -->
+      <section id="read-step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">READ AND MATCH.</h2>
+              <p class="text-sm text-[#1c7ed6]">OSSERVA OGNI FACCINA (1–10) E SCEGLI LA FRASE GIUSTA.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="read-ex1-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToReadingStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>VAI ALL'ESERCIZIO 2</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- READING STEP 2: READ AND MATCH DIALOGUES (5 COPPIE) -->
+      <section id="read-step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">2</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">READ AND MATCH.</h2>
+              <p class="text-sm text-[#1c7ed6]">ABBINA OGNI FRASE DEL PRIMO FUMETTO ALLA RISPOSTA CORRETTA.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="read-ex2-list" class="space-y-3"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToReadingStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base sm:text-lg px-5 py-2.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>⬅️</span>
+            <span>ESERCIZIO 1</span>
+          </button>
+
+          <button type="button" onclick="submitReadingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-2xl px-7 py-3.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>✅</span>
+            <span>CONSEGNA READING</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         CATEGORIA 4: WRITING (3 ESERCIZI - 18 PUNTI)
+         ========================================================= -->
+    <div id="skill-section-writing" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">✏️</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: WRITING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+          ⬅️ TORNA ALLE 4 ABILITÀ
+        </button>
+      </div>
+
+      <nav class="no-print grid grid-cols-3 gap-2 mb-3">
+        <button type="button" id="write-tab-btn-1" onclick="goToWritingStep(1)" class="btn-kids py-2.5 px-2 sm:px-3 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-[#845ef7] border-[#5f3dc4] text-white cursor-pointer">
+          <span class="bg-white text-[#5f3dc4] w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span>
+          <span>CROSSWORD</span>
+        </button>
+
+        <button type="button" id="write-tab-btn-2" onclick="goToWritingStep(2)" class="btn-kids py-2.5 px-2 sm:px-3 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#f3f0ff] text-[#5f3dc4] w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span>
+          <span>COMPLETE</span>
+        </button>
+
+        <button type="button" id="write-tab-btn-3" onclick="goToWritingStep(3)" class="btn-kids py-2.5 px-2 sm:px-3 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#f3f0ff] text-[#5f3dc4] w-6 h-6 rounded-full flex items-center justify-center text-sm">3</span>
+          <span>ANSWER</span>
+        </button>
+      </nav>
+
+      <!-- WRITING STEP 1: COMPLETE THE CROSSWORD (10 PAROLE) -->
+      <section id="write-step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">COMPLETE THE CROSSWORD.</h2>
+              <p class="text-sm text-[#1c7ed6]">OSSERVA OGNI FACCINA (1–10) E SCRIVI LA PAROLA INGLESE CORRISPONDENTE.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="write-ex1-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToWritingStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>VAI ALL'ESERCIZIO 2</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- WRITING STEP 2: COMPLETE (6 BAMBINI "I'M ...") -->
+      <section id="write-step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">2</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">COMPLETE.</h2>
+              <p class="text-sm text-[#1c7ed6]">OSSERVA L'ESPRESSIONE DI OGNI BAMBINO E COMPLETA IL FUMETTO "I'M ...".</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="write-ex2-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToWritingStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base sm:text-lg px-5 py-2.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>⬅️</span>
+            <span>ESERCIZIO 1</span>
+          </button>
+
+          <button type="button" onclick="goToWritingStep(3)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>VAI ALL'ESERCIZIO 3</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- WRITING STEP 3: ANSWER (2 DOMANDE "ARE YOU ...?") -->
+      <section id="write-step-3" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">3</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">ANSWER.</h2>
+              <p class="text-sm text-[#1c7ed6]">LEGGI LA DOMANDA E RISPONDI ("YES, I AM." / "NO, I'M NOT.").</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="write-ex3-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToWritingStep(2)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base sm:text-lg px-5 py-2.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>⬅️</span>
+            <span>ESERCIZIO 2</span>
+          </button>
+
+          <button type="button" onclick="submitWritingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-2xl px-7 py-3.5 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+            <span>✅</span>
+            <span>CONSEGNA WRITING</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         SCHERMATA RISULTATI FINALI & VALUTAZIONE IN DECIMI
+         ========================================================= -->
+    <section id="screen-results" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-5 sm:p-7">
+      <div class="res-hero-header flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <div class="res-trophy text-4xl sm:text-5xl">🏆</div>
+          <div>
+            <h2 id="res-title-text" class="res-main-title text-2xl sm:text-3xl text-[#183a5a] uppercase">VERIFICA COMPLETATA!</h2>
+            <p id="res-subtitle-text" class="res-subtitle text-sm sm:text-base text-[#1c7ed6] uppercase">ECCO LA TUA VALUTAZIONE E IL DETTAGLIO DELLE RISPOSTE.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-banner-row grid grid-cols-1 md:grid-cols-12 gap-3 mb-4 items-stretch">
+        <div id="student-summary-banner" class="md:col-span-6 bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-4 flex flex-col justify-center text-base sm:text-lg text-[#183a5a]"></div>
+
+        <div id="final-grade-box" class="md:col-span-6 bg-[#e3f7ed] border-2 border-[#52b080] rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+          <div class="text-xs text-[#1b5e3c] uppercase tracking-wider">VALUTAZIONE FINALE</div>
+          <div id="final-grade-value" class="text-3xl sm:text-4xl text-[#1b5e3c] mt-0.5">10 / 10</div>
+          <div id="final-grade-label" class="text-xl sm:text-2xl text-[#1b5e3c] uppercase mt-0.5">OTTIMO</div>
+          <div id="final-raw-errors" class="text-xs sm:text-sm text-[#1b5e3c] mt-1">19 SU 19 PUNTI • 0 ERRORI</div>
+        </div>
+      </div>
+
+      <div id="cloud-sync-banner" class="no-print mb-5 rounded-2xl border-2 px-4 py-3 text-sm sm:text-base flex flex-wrap items-center justify-between gap-2 bg-[#f4faff] border-[#bfe0fc] text-[#183a5a]">
+        <span id="cloud-sync-text">☁️ SALVATAGGIO SUL REGISTRO IN CORSO...</span>
+        <button type="button" id="btn-retry-sync" onclick="retryLastCloudSync()" class="hidden btn-kids bg-[#339af0] text-white px-3 py-1 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+          🔄 RIPROVA INVIO
+        </button>
+      </div>
+
+      <div id="res-partial-grid" class="res-partial-grid grid grid-cols-3 gap-3 mb-5">
+        <div id="score-card-1" class="res-partial-card bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 text-center">
+          <div id="score-label-1" class="res-partial-label text-xs sm:text-sm text-[#1c7ed6] uppercase">1. LISTEN &amp; COLOUR</div>
+          <div id="score-ex1" class="res-partial-score text-2xl sm:text-3xl text-[#183a5a] mt-1">0 / 6</div>
+        </div>
+
+        <div id="score-card-2" class="res-partial-card bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 text-center">
+          <div id="score-label-2" class="res-partial-label text-xs sm:text-sm text-[#1c7ed6] uppercase">2. LISTEN &amp; NUMBER</div>
+          <div id="score-ex2" class="res-partial-score text-2xl sm:text-3xl text-[#183a5a] mt-1">0 / 4</div>
+        </div>
+
+        <div id="score-card-3" class="res-partial-card bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 text-center">
+          <div id="score-label-3" class="res-partial-label text-xs sm:text-sm text-[#1c7ed6] uppercase">3. TRUE / FALSE</div>
+          <div id="score-ex3" class="res-partial-score text-2xl sm:text-3xl text-[#183a5a] mt-1">0 / 9</div>
+        </div>
+
+        <div id="score-card-4" class="hidden res-partial-card bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 text-center">
+          <div id="score-label-4" class="res-partial-label text-xs sm:text-sm text-[#1c7ed6] uppercase">4. ANSWER</div>
+          <div id="score-ex4" class="res-partial-score text-2xl sm:text-3xl text-[#183a5a] mt-1">0 / 2</div>
+        </div>
+      </div>
+
+      <div class="res-details-wrap bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-[20px] p-4 mb-5">
+        <h3 class="res-details-heading text-lg sm:text-xl text-[#183a5a] mb-3 uppercase">📋 RIEPILOGO RISPOSTE ED ERRORI:</h3>
+        <div id="detailed-review" class="space-y-4"></div>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="window.print()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+          <span>🖨️</span>
+          <span>STAMPA SCHEDA (1 PAGINA)</span>
+        </button>
+
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-base sm:text-lg px-6 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase">
+          <span>🎯</span>
+          <span>TORNA ALLE 4 ABILITÀ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCHEDA STAMPA UNIFICATA (TUTTE E 4 LE ABILITÀ - MAX 2 PAGINE A4)
+         ========================================================= -->
+    <section id="full-print-sheet" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6"></section>
+
+  </main>
+
+  <!-- =========================================================
+       FINESTRA CODICE PIN DOCENTE (CODICE: 2908)
+       ========================================================= -->
+  <div id="pin-modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#183a5a]/60 p-4 flex items-center justify-center">
+    <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] w-full max-w-xs p-5 text-center">
+      <div class="text-3xl mb-1">🔐</div>
+      <h3 id="pin-modal-title" class="text-xl text-[#183a5a] uppercase">AREA DOCENTE</h3>
+      <p id="pin-modal-desc" class="text-xs text-[#1c7ed6] mb-3 uppercase">INSERISCI IL CODICE PIN PER APRIRE IL REGISTRO</p>
+
+      <input type="password" id="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyTeacherPin()" class="w-full text-center text-2xl tracking-[0.35em] px-4 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-[#f4faff] text-[#183a5a] focus:border-[#339af0] focus:outline-none mb-2" />
+
+      <div id="pin-error-msg" class="hidden text-xs text-[#9c3838] bg-[#fdeeee] border border-[#e06c75] rounded-xl py-1.5 px-2 mb-2 uppercase">
+        ❌ CODICE ERRATO! RIPROVA.
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <button type="button" onclick="appendPinDigit('1')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">1</button>
+        <button type="button" onclick="appendPinDigit('2')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">2</button>
+        <button type="button" onclick="appendPinDigit('3')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">3</button>
+        <button type="button" onclick="appendPinDigit('4')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">4</button>
+        <button type="button" onclick="appendPinDigit('5')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">5</button>
+        <button type="button" onclick="appendPinDigit('6')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">6</button>
+        <button type="button" onclick="appendPinDigit('7')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">7</button>
+        <button type="button" onclick="appendPinDigit('8')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">8</button>
+        <button type="button" onclick="appendPinDigit('9')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">9</button>
+        <button type="button" onclick="clearPinInput()" class="btn-kids py-2.5 rounded-xl bg-[#fdeeee] border-2 border-[#e06c75] text-sm text-[#9c3838] cursor-pointer uppercase">CANC</button>
+        <button type="button" onclick="appendPinDigit('0')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg text-[#183a5a] cursor-pointer">0</button>
+        <button type="button" onclick="verifyTeacherPin()" class="btn-kids py-2.5 rounded-xl bg-[#40c057] border-b-[3px] border-[#2b8a3e] text-sm text-white cursor-pointer uppercase">OK</button>
+      </div>
+
+      <button type="button" onclick="closeTeacherPinModal()" class="btn-kids w-full py-2 rounded-xl bg-white border border-[#bfe0fc] text-xs text-[#183a5a] cursor-pointer uppercase">
+        ANNULLA
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE REGISTRO CLASSE RISERVATO DOCENTE
+       ========================================================= -->
+  <div id="teacher-modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#183a5a]/60 p-2 sm:p-4 flex items-center justify-center">
+    <div id="teacher-modal-card" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] w-full max-w-5xl max-h-[92vh] overflow-y-auto p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">📊 REGISTRO CLASSE • 5 RISULTATI PER ALUNNO</h2>
+          <p class="text-xs sm:text-sm text-[#1c7ed6] uppercase">VALUTAZIONI IN DECIMI (0–10) PER LISTENING, SPEAKING, READING, WRITING E MEDIA TOTALE.</p>
+        </div>
+        <button type="button" onclick="closeTeacherModal()" class="no-print btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2 rounded-2xl text-sm cursor-pointer uppercase">
+          ✖️ CHIUDI
+        </button>
+      </div>
+
+      <div class="no-print bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-sm text-[#183a5a] uppercase">☁️ COLLEGAMENTO FOGLIO GOOGLE (APPS SCRIPT URL):</span>
+          <span id="sheet-config-badge" class="text-xs px-2.5 py-0.5 rounded-lg bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] uppercase">
+            ATTIVO
+          </span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="input-google-sheet-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-xs sm:text-sm focus:border-[#339af0] focus:outline-none" style="text-transform:none;" />
+          <button type="button" onclick="saveGoogleSheetUrl()" class="btn-kids bg-[#40c057] border-b-[3px] border-[#2b8a3e] text-white px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+            💾 SALVA URL
+          </button>
+          <button type="button" onclick="testGoogleSheetConnection()" class="btn-kids bg-[#339af0] border-b-[3px] border-[#1c7ed6] text-white px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+            🧪 TEST CONNESSIONE
+          </button>
+        </div>
+        <div id="sheet-test-feedback" class="hidden mt-2 text-xs px-3 py-1.5 rounded-xl uppercase"></div>
+      </div>
+
+      <div class="no-print bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl p-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs sm:text-sm text-[#8a6100] uppercase">🔑 CAMBIA CODICE PIN DOCENTE:</span>
+        <div class="flex items-center gap-2">
+          <input type="text" id="input-new-pin" maxlength="8" inputmode="numeric" placeholder="NUOVO PIN" class="w-28 text-center px-2.5 py-1.5 rounded-xl border-2 border-[#fcc419] bg-white text-[#183a5a] text-sm focus:outline-none" />
+          <button type="button" onclick="saveNewTeacherPin()" class="btn-kids bg-[#fcc419] text-[#183a5a] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+            AGGIORNA PIN
+          </button>
+        </div>
+      </div>
+
+      <div id="class-stats-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+
+      <div class="no-print flex flex-wrap items-center gap-2.5 mb-4">
+        <button type="button" onclick="exportClassCSV()" class="btn-kids bg-[#40c057] border-b-[4px] border-[#2b8a3e] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+          <span>📥</span>
+          <span>SCARICA EXCEL / CSV</span>
+        </button>
+
+        <button type="button" onclick="printClassReport()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+          <span>🖨️</span>
+          <span>STAMPA TABELLA CLASSE</span>
+        </button>
+
+        <button type="button" id="btn-clear-class" onclick="handleClearClassClick()" class="btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer ml-auto uppercase">
+          <span>🗑️</span>
+          <span id="btn-clear-class-text">SVUOTA REGISTRO LOCALE (FINE ANNO)</span>
+        </button>
+      </div>
+
+      <div class="overflow-x-auto border-2 border-[#bfe0fc] rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#e7f5ff] text-[#183a5a] border-b-2 border-[#bfe0fc] uppercase">
+              <th class="p-2.5">COGNOME</th>
+              <th class="p-2.5">NOME</th>
+              <th class="p-2.5">CLASSE</th>
+              <th class="p-2.5 text-center">LISTENING (/10)</th>
+              <th class="p-2.5 text-center">SPEAKING (/10)</th>
+              <th class="p-2.5 text-center">READING (/10)</th>
+              <th class="p-2.5 text-center">WRITING (/10)</th>
+              <th class="p-2.5 text-center">MEDIA TOTALE (/10)</th>
+            </tr>
+          </thead>
+          <tbody id="class-records-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. CONFIGURAZIONE GENERALE, PIN DOCENTE & FOGLIO GOOGLE
+    // =========================================================
+    const DEFAULT_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzVzC1Gpeofkt-jxryFDWdYsakaD0yZE5Wx4sHMeWuiRBlBgvfD2GDTEDczkEmViP710Q/exec';
+    const DEFAULT_TEACHER_PIN = '2908';
+    const STORAGE_KEY = 'english_unit2_skills_records_v3';
+    const STUDENT_PROFILE_KEY = 'english_pc_assigned_student_v1';
+    const SHEET_URL_STORAGE_KEY = 'english_unit2_google_sheet_url';
+    const PIN_STORAGE_KEY = 'english_unit2_teacher_pin';
+
+    let activeSkillCategory = null;
+    let lastSubmittedPayload = null;
+    let currentStudentSkillDetails = {};
+    let currentPinAction = 'REGISTER';
+
+    let teacherUnlockedSkills = {
+      LISTENING: false,
+      SPEAKING: false,
+      READING: false,
+      WRITING: false
+    };
+
+    let sessionSubmittedSkills = {
+      LISTENING: false,
+      SPEAKING: false,
+      READING: false,
+      WRITING: false
+    };
+
+    let listeningPlayState = {
+      1: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      2: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      3: { playsUsed: 0, maxPlays: 2, extraUnlocked: false }
+    };
+
+    function getGoogleSheetUrl() {
+      try {
+        const saved = localStorage.getItem(SHEET_URL_STORAGE_KEY);
+        if (saved && saved.trim() !== '') return saved.trim();
+      } catch (e) {}
+      return DEFAULT_GOOGLE_SHEET_URL;
+    }
+
+    function getTeacherPin() {
+      try {
+        const saved = localStorage.getItem(PIN_STORAGE_KEY);
+        if (saved && saved.trim() !== '') return saved.trim();
+      } catch (e) {}
+      return DEFAULT_TEACHER_PIN;
+    }
+
+    function saveAssignedStudentToPC(nome, cognome, classe) {
+      try {
+        if (nome || cognome) {
+          localStorage.setItem(STUDENT_PROFILE_KEY, JSON.stringify({ nome, cognome, classe }));
+        }
+      } catch (e) {}
+    }
+
+    function restoreAssignedStudentFromPC() {
+      try {
+        const raw = localStorage.getItem(STUDENT_PROFILE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data.nome) document.getElementById('input-nome').value = data.nome.toUpperCase();
+        if (data.cognome) document.getElementById('input-cognome').value = data.cognome.toUpperCase();
+        if (data.classe) document.getElementById('input-classe').value = data.classe.toUpperCase();
+        syncStudentInputs(false);
+      } catch (e) {}
+    }
+
+    function isSkillSubmittedForCurrentStudent(skillName) {
+      if (teacherUnlockedSkills[skillName]) return false;
+      if (sessionSubmittedSkills[skillName]) return true;
+
+      const nome = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const cognome = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const classe = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (!nome || !cognome || !classe) return false;
+
+      const records = loadClassRecords();
+      const rec = records.find(r => r.cognome === cognome && r.nome === nome && r.classe === classe);
+      if (!rec) return false;
+
+      const fieldMap = {
+        LISTENING: rec.listening,
+        SPEAKING: rec.speaking,
+        READING: rec.reading,
+        WRITING: rec.writing
+      };
+      const val = fieldMap[skillName];
+      return val !== '' && val !== null && val !== undefined;
+    }
+
+    function getSavedSkillGradeForCurrentStudent(skillName) {
+      const nome = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const cognome = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const classe = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (!nome || !cognome || !classe) return null;
+
+      const records = loadClassRecords();
+      const rec = records.find(r => r.cognome === cognome && r.nome === nome && r.classe === classe);
+      if (!rec) return null;
+
+      const fieldMap = {
+        LISTENING: rec.listening,
+        SPEAKING: rec.speaking,
+        READING: rec.reading,
+        WRITING: rec.writing
+      };
+      const val = fieldMap[skillName];
+      return (val !== '' && val !== null && val !== undefined) ? val : null;
+    }
+
+    function updateHubCardsLockState() {
+      const skillsConfig = [
+        {
+          key: 'LISTENING',
+          defaultSub: 'ASCOLTA, COLORA, NUMERA E TRUE/FALSE',
+          openCardClass: 'btn-kids text-left bg-[#e7f5ff] hover:bg-[#d0ebff] border-2 border-b-[6px] border-[#339af0] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer',
+          openBadgeClass: 'bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase'
+        },
+        {
+          key: 'SPEAKING',
+          defaultSub: 'OSSERVA LA STANZA DELLE ZUCCHE E RISPONDI',
+          openCardClass: 'btn-kids text-left bg-[#fff9db] hover:bg-[#fff3bf] border-2 border-b-[6px] border-[#fcc419] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer',
+          openBadgeClass: 'bg-[#fcc419] text-[#183a5a] text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase'
+        },
+        {
+          key: 'READING',
+          defaultSub: 'COLLEGA EMOZIONI E DIALOGHI',
+          openCardClass: 'btn-kids text-left bg-[#e3f7ed] hover:bg-[#d3f9d8] border-2 border-b-[6px] border-[#52b080] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer',
+          openBadgeClass: 'bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase'
+        },
+        {
+          key: 'WRITING',
+          defaultSub: 'CRUCIVERBA, COMPLETA E RISPONDI',
+          openCardClass: 'btn-kids text-left bg-[#f3f0ff] hover:bg-[#e5dbff] border-2 border-b-[6px] border-[#9775fa] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer',
+          openBadgeClass: 'bg-[#845ef7] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase'
+        }
+      ];
+
+      skillsConfig.forEach(cfg => {
+        const card = document.getElementById(`hub-card-${cfg.key}`);
+        const sub = document.getElementById(`hub-sub-${cfg.key}`);
+        const badge = document.getElementById(`hub-badge-${cfg.key}`);
+        if (!card || !sub || !badge) return;
+
+        const locked = isSkillSubmittedForCurrentStudent(cfg.key);
+        const savedGrade = getSavedSkillGradeForCurrentStudent(cfg.key);
+
+        if (locked) {
+          card.className = 'btn-kids text-left bg-[#f1f5f9] border-2 border-b-[6px] border-[#94a3b8] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer opacity-90';
+          sub.textContent = savedGrade !== null
+            ? `✅ GIÀ CONSEGNATA • VOTO: ${savedGrade} / 10 (SBLOCCABILE CON PIN DOCENTE)`
+            : '✅ GIÀ CONSEGNATA (SBLOCCABILE SOLO CON PIN DOCENTE)';
+          badge.className = 'bg-[#64748b] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase';
+          badge.textContent = '🔒 CONSEGNATA';
+        } else {
+          card.className = cfg.openCardClass;
+          sub.textContent = cfg.defaultSub;
+          badge.className = cfg.openBadgeClass;
+          badge.textContent = 'APRI ➡️';
+        }
+      });
+    }
+
+    function openTeacherPinModal(action = 'REGISTER') {
+      stopAllSpeech();
+      currentPinAction = action;
+      const titleEl = document.getElementById('pin-modal-title');
+      const descEl = document.getElementById('pin-modal-desc');
+
+      if (action && action.startsWith('UNLOCK_EX')) {
+        const exNum = action.replace('UNLOCK_EX', '');
+        titleEl.textContent = 'SBLOCCA 3° ASCOLTO';
+        descEl.textContent = `CODICE DOCENTE PER SBLOCCARE 1 ASCOLTO EXTRA (ESERCIZIO ${exNum})`;
+      } else if (action && action.startsWith('UNLOCK_SKILL_')) {
+        const skillName = action.replace('UNLOCK_SKILL_', '');
+        titleEl.textContent = `SBLOCCA ${skillName}`;
+        descEl.textContent = `PROVA GIÀ CONSEGNATA. INSERISCI IL CODICE DOCENTE (2908) PER RIAPRIRLA E MODIFICARLA.`;
+      } else {
+        titleEl.textContent = 'AREA DOCENTE';
+        descEl.textContent = 'INSERISCI IL CODICE PIN PER APRIRE IL REGISTRO';
+      }
+
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error-msg').classList.add('hidden');
+      document.getElementById('pin-modal-backdrop').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pin-input').focus(), 60);
+    }
+
+    function closeTeacherPinModal() {
+      document.getElementById('pin-modal-backdrop').classList.add('hidden');
+    }
+
+    function appendPinDigit(digit) {
+      const inp = document.getElementById('pin-input');
+      if (inp.value.length < 8) {
+        inp.value += digit;
+        playPopSound();
+      }
+      document.getElementById('pin-error-msg').classList.add('hidden');
+    }
+
+    function clearPinInput() {
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error-msg').classList.add('hidden');
+    }
+
+    function verifyTeacherPin() {
+      const entered = (document.getElementById('pin-input').value || '').trim();
+      if (entered === getTeacherPin()) {
+        closeTeacherPinModal();
+        if (currentPinAction && currentPinAction.startsWith('UNLOCK_EX')) {
+          const exNum = Number(currentPinAction.replace('UNLOCK_EX', ''));
+          unlockThirdListen(exNum);
+        } else if (currentPinAction && currentPinAction.startsWith('UNLOCK_SKILL_')) {
+          const skillName = currentPinAction.replace('UNLOCK_SKILL_', '');
+          unlockSkillByTeacher(skillName);
+        } else {
+          openTeacherModal();
+        }
+      } else {
+        document.getElementById('pin-error-msg').classList.remove('hidden');
+        document.getElementById('pin-input').value = '';
+      }
+    }
+
+    function unlockSkillByTeacher(skillName) {
+      teacherUnlockedSkills[skillName] = true;
+      sessionSubmittedSkills[skillName] = false;
+
+      if (skillName === 'LISTENING') {
+        listeningPlayState = {
+          1: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+          2: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+          3: { playsUsed: 0, maxPlays: 2, extraUnlocked: false }
+        };
+        updateAllListeningAudioControls();
+      }
+
+      updateHubCardsLockState();
+      openSkillCategory(skillName);
+    }
+
+    function unlockThirdListen(exNum) {
+      const st = listeningPlayState[exNum];
+      if (!st || st.extraUnlocked) return;
+      st.extraUnlocked = true;
+      st.maxPlays = 3;
+      playPopSound();
+      updateListeningAudioControls(exNum);
+    }
+
+    function updateListeningAudioControls(exNum) {
+      const st = listeningPlayState[exNum];
+      const playBtn = document.getElementById(`btn-play-ex${exNum}`);
+      const unlockBtn = document.getElementById(`btn-unlock-ex${exNum}`);
+      if (!st || !playBtn) return;
+
+      const remaining = Math.max(0, st.maxPlays - st.playsUsed);
+      const labelWord = remaining === 1 ? '1 RIMASTO' : `${remaining} RIMASTI`;
+
+      if (remaining > 0) {
+        playBtn.disabled = false;
+        playBtn.className = 'btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base flex items-center gap-2 cursor-pointer uppercase';
+        playBtn.innerHTML = `<span>🔊</span><span>ASCOLTA TUTTO (${labelWord})</span>`;
+      } else {
+        playBtn.disabled = true;
+        playBtn.className = 'bg-[#e2e8f0] border-b-[4px] border-[#cbd5e1] text-[#64748b] px-4 py-2.5 rounded-2xl text-sm sm:text-base flex items-center gap-2 cursor-not-allowed uppercase';
+        playBtn.innerHTML = `<span>🔇</span><span>ASCOLTI TERMINATI (0/${st.maxPlays})</span>`;
+      }
+
+      if (unlockBtn) {
+        if (st.extraUnlocked) {
+          unlockBtn.disabled = true;
+          unlockBtn.className = 'bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] px-3 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1 cursor-default uppercase';
+          unlockBtn.innerHTML = `<span>✅</span><span>3° ASCOLTO SBLOCCATO</span>`;
+        } else {
+          unlockBtn.disabled = false;
+          unlockBtn.className = remaining === 0
+            ? 'btn-kids bg-[#fcc419] border-2 border-[#f59f00] text-[#183a5a] px-3 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1 cursor-pointer uppercase'
+            : 'btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1 cursor-pointer uppercase';
+          unlockBtn.innerHTML = `<span>🔓</span><span>+1 ASCOLTO (DOCENTE)</span>`;
+        }
+      }
+    }
+
+    function updateAllListeningAudioControls() {
+      [1, 2, 3].forEach(n => updateListeningAudioControls(n));
+    }
+
+    function saveNewTeacherPin() {
+      const newPin = (document.getElementById('input-new-pin').value || '').trim();
+      if (newPin.length >= 4) {
+        try {
+          localStorage.setItem(PIN_STORAGE_KEY, newPin);
+          document.getElementById('input-new-pin').value = '';
+          showSheetTestFeedback(`✅ NUOVO CODICE PIN SALVATO (${newPin})!`, true);
+        } catch (e) {}
+      } else {
+        showSheetTestFeedback('⚠️ INSERISCI ALMENO 4 CIFRE PER IL PIN.', false);
+      }
+    }
+
+    // =========================================================
+    // 2. VALUTAZIONE IN DECIMI E GIUDIZIO ITALIANO
+    // =========================================================
+    function calculateGrade10(correctCount, totalCount) {
+      if (!totalCount || totalCount <= 0) return 0;
+      return Math.round((correctCount / totalCount) * 10);
+    }
+
+    function getItalianGradeEvaluation(grade10) {
+      const g = Number(grade10);
+      if (g <= 5) {
+        return {
+          label: 'NON SUFFICIENTE',
+          textColor: 'text-[#9c3838]',
+          bgClass: 'bg-[#fdeeee]',
+          borderClass: 'border-[#e06c75]',
+          badgeBg: 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'
+        };
+      }
+      if (g === 6) {
+        return {
+          label: 'SUFFICIENTE',
+          textColor: 'text-[#8a6100]',
+          bgClass: 'bg-[#fff9db]',
+          borderClass: 'border-[#fcc419]',
+          badgeBg: 'bg-[#fff9db] border-[#fcc419] text-[#8a6100]'
+        };
+      }
+      if (g === 7) {
+        return {
+          label: 'DISCRETO',
+          textColor: 'text-[#1c7ed6]',
+          bgClass: 'bg-[#e7f5ff]',
+          borderClass: 'border-[#339af0]',
+          badgeBg: 'bg-[#e7f5ff] border-[#339af0] text-[#1c7ed6]'
+        };
+      }
+      if (g === 8) {
+        return {
+          label: 'BUONO',
+          textColor: 'text-[#1b5e3c]',
+          bgClass: 'bg-[#e3f7ed]',
+          borderClass: 'border-[#52b080]',
+          badgeBg: 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]'
+        };
+      }
+      if (g === 9) {
+        return {
+          label: 'DISTINTO',
+          textColor: 'text-[#1b5e3c]',
+          bgClass: 'bg-[#d3f9d8]',
+          borderClass: 'border-[#40c057]',
+          badgeBg: 'bg-[#d3f9d8] border-[#40c057] text-[#1b5e3c]'
+        };
+      }
+      return {
+        label: 'OTTIMO',
+        textColor: 'text-[#1b5e3c]',
+        bgClass: 'bg-[#d3f9d8]',
+        borderClass: 'border-[#2b8a3e]',
+        badgeBg: 'bg-[#d3f9d8] border-[#2b8a3e] text-[#1b5e3c]'
+      };
+    }
+
+    function computeStudentAverage(rec) {
+      const vals = [rec.listening, rec.speaking, rec.reading, rec.writing]
+        .filter(v => v !== '' && v !== null && v !== undefined && !isNaN(Number(v)))
+        .map(Number);
+      if (vals.length === 0) return null;
+      const sum = vals.reduce((a, b) => a + b, 0);
+      return Math.round((sum / vals.length) * 10) / 10;
+    }
+
+    // =========================================================
+    // 3. MOTORE AUDIO BRITISH ENGLISH
+    // =========================================================
+    let speechRate = 1.0;
+    let isSlowMode = false;
+    let sequenceTimer = null;
+    let activeSpeakingBtn = null;
+    let britishVoice = null;
+    let currentUtterance = null;
+    let activeAudio = null;
+    let playToken = 0;
+    let lastSpeakTrigger = 0;
+    let lastSpokenWord = '';
+    let sharedAudioCtx = null;
+
+    const PRELOAD_POOL = {};
+    const EXTRA_WORDS = [
+      'happy', 'angry', 'sad', 'scared', 'disgusted', 'surprised', 'tired', 'hot', 'cold', 'hungry', 'thirsty',
+      'orange', 'red', 'blue', 'green', 'purple', 'yellow', 'i', 'am',
+      'what', 'can', 'you', 'see', 'pumpkin', 'pumpkins', 'where', 'is', 'it', 'the', 'girl',
+      'plane', 'on', 'bed', 'books', 'shelf', 'book', 'desk', 'school', 'bag', 'number', 'seven', 'fish',
+      'point', 'to', 'and', 'name', 'toys', 'numbers', 'pets', 'school', 'things', 'count', 'four', 'there', 'are'
+    ];
+
+    function getDictionaryUrl(word) {
+      return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=1`;
+    }
+
+    function warmWordCache(word) {
+      const key = String(word || '').trim().toLowerCase();
+      if (!key || PRELOAD_POOL[key]) return PRELOAD_POOL[key];
+      const a = new Audio();
+      a.referrerPolicy = 'no-referrer';
+      a.preload = 'auto';
+      a.src = getDictionaryUrl(key);
+      PRELOAD_POOL[key] = a;
+      return a;
+    }
+
+    EXTRA_WORDS.forEach(w => warmWordCache(w));
+
+    function unlockAudioOnLim() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+          if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        }
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('pointerdown', unlockAudioOnLim, { passive: true });
+
+    const MALE_VOICE_REGEX = /\b(male|daniel|george|arthur|oliver|ryan|thomas|harry|jack|james|william|charlie|alfie|fred|alex|david|mark|paul|richard|lee|rishi|aaron|gordon|reed|rocko|grandpa|eddy|junior|albert|ralph|bruce|jester|organ|cellos|zarvox|whisper)\b/i;
+    const FEMALE_VOICE_REGEX = /\b(female|libby|sonia|serena|kate|stephanie|martha|hazel|susan|amy|emma|fiona|samantha|karen|moira|tessa|zira|jenny|aria|michelle|ana|ava|allison|victoria|nicky|shelley|sandy|flo|grandma)\b/i;
+
+    function findBestBritishFemaleVoice() {
+      try {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const enVoices = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('en'));
+        const nonMale = enVoices.filter(v => !MALE_VOICE_REGEX.test(v.name || ''));
+        const candidateList = nonMale.length > 0 ? nonMale : (enVoices.length > 0 ? enVoices : voices);
+
+        const explicitFemale = candidateList.filter(v => FEMALE_VOICE_REGEX.test(v.name || ''));
+        const pool = explicitFemale.length > 0 ? explicitFemale : candidateList;
+
+        pool.sort((a, b) => {
+          const score = (v) => {
+            const n = (v.name || '').toLowerCase();
+            const l = (v.lang || '').toLowerCase().replace('_', '-');
+            let s = 0;
+            if (FEMALE_VOICE_REGEX.test(n)) s += 90;
+            if (l === 'en-gb' || l.startsWith('en-gb-')) s += 45;
+            if (l.startsWith('en')) s += 20;
+            if (n.includes('google uk english female')) s += 65;
+            if (n.includes('libby') || n.includes('sonia') || n.includes('serena') || n.includes('kate')) s += 55;
+            if (n.includes('natural') || n.includes('enhanced') || n.includes('premium')) s += 30;
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        return pool[0] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    try {
+      if ('speechSynthesis' in window) {
+        britishVoice = findBestBritishFemaleVoice();
+        if ('onvoiceschanged' in window.speechSynthesis) {
+          window.speechSynthesis.onvoiceschanged = () => {
+            britishVoice = findBestBritishFemaleVoice();
+          };
+        }
+      }
+    } catch (e) {}
+
+    function destroyActiveAudio() {
+      if (!activeAudio) return;
+      try {
+        activeAudio.onplay = null;
+        activeAudio.onended = null;
+        activeAudio.onerror = null;
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      } catch (e) {}
+      activeAudio = null;
+    }
+
+    function stopSpeech() {
+      playToken++;
+      destroyActiveAudio();
+      try {
+        if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      if (activeSpeakingBtn) {
+        activeSpeakingBtn.classList.remove('speaking-pulse');
+        activeSpeakingBtn = null;
+      }
+    }
+
+    function stopAllSpeech() {
+      if (sequenceTimer) {
+        clearTimeout(sequenceTimer);
+        sequenceTimer = null;
+      }
+      stopSpeech();
+    }
+
+    function speakOfflineFallback(cleanText, words, token, btnElement, onDone) {
+      if (token !== playToken) return;
+      destroyActiveAudio();
+      try {
+        if (!('speechSynthesis' in window)) {
+          if (btnElement) btnElement.classList.remove('speaking-pulse');
+          if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+          if (onDone) onDone();
+          return;
+        }
+        britishVoice = findBestBritishFemaleVoice() || britishVoice;
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        currentUtterance = utter;
+        if (britishVoice) {
+          utter.voice = britishVoice;
+          utter.lang = britishVoice.lang || 'en-GB';
+        } else {
+          utter.lang = 'en-GB';
+        }
+        utter.volume = 1.0;
+        utter.pitch = 1.05;
+        utter.rate = speechRate === 1.0 ? 0.92 : 0.76;
+
+        utter.onend = () => {
+          currentUtterance = null;
+          if (token === playToken) {
+            if (btnElement) btnElement.classList.remove('speaking-pulse');
+            if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+            if (onDone) onDone();
+          }
+        };
+        utter.onerror = () => {
+          if (token === playToken) {
+            if (btnElement) btnElement.classList.remove('speaking-pulse');
+            if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+            if (onDone) onDone();
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (token === playToken) {
+          if (btnElement) btnElement.classList.remove('speaking-pulse');
+          if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+          if (onDone) onDone();
+        }
+      }
+    }
+
+    function speakEnglish(text, force = true, btnElement = null, onDone = null) {
+      if (!text) {
+        if (onDone) onDone();
+        return;
+      }
+      const cleanText = String(text).trim().toLowerCase().replace(/[.!?]+$/g, '');
+      const words = cleanText
+        .replace(/[.,!?;:()"]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+
+      if (!words.length) {
+        if (onDone) onDone();
+        return;
+      }
+
+      const now = Date.now();
+      if (!force && cleanText === lastSpokenWord && (now - lastSpeakTrigger) < 500) {
+        return;
+      }
+      if (force && (now - lastSpeakTrigger) < 250) {
+        return;
+      }
+      lastSpeakTrigger = now;
+      lastSpokenWord = cleanText;
+
+      stopSpeech();
+
+      if (btnElement) {
+        activeSpeakingBtn = btnElement;
+        btnElement.classList.add('speaking-pulse');
+      }
+
+      const token = playToken;
+      const wordRate = speechRate === 1.0 ? 1.03 : 0.82;
+      let idx = 0;
+
+      const playNextWord = () => {
+        if (token !== playToken) return;
+        if (idx >= words.length) {
+          if (btnElement) btnElement.classList.remove('speaking-pulse');
+          if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+          if (onDone) onDone();
+          return;
+        }
+
+        const currentIdx = idx++;
+        const word = words[currentIdx];
+        let settled = false;
+        let started = false;
+        let watchdog = null;
+
+        const onWordFail = () => {
+          if (watchdog) clearTimeout(watchdog);
+          if (settled || started || token !== playToken) return;
+          settled = true;
+          speakOfflineFallback(cleanText, words, token, btnElement, onDone);
+        };
+
+        try {
+          const audio = warmWordCache(word) || new Audio();
+          audio.onplay = null;
+          audio.onended = null;
+          audio.onerror = null;
+          audio.pause();
+          audio.currentTime = 0;
+          activeAudio = audio;
+
+          watchdog = setTimeout(() => {
+            if (!started && !settled && token === playToken) {
+              onWordFail();
+            }
+          }, 1600);
+
+          audio.onplay = () => {
+            if (watchdog) clearTimeout(watchdog);
+            if (token === playToken) {
+              started = true;
+            }
+          };
+          audio.onended = () => {
+            if (watchdog) clearTimeout(watchdog);
+            if (settled || token !== playToken) return;
+            settled = true;
+            playNextWord();
+          };
+          audio.onerror = onWordFail;
+          audio.playbackRate = wordRate;
+
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(onWordFail);
+          }
+        } catch (e) {
+          onWordFail();
+        }
+      };
+
+      playNextWord();
+    }
+
+    function speakSingle(text, btnElement = null, onDone = null) {
+      if (sequenceTimer) {
+        clearTimeout(sequenceTimer);
+        sequenceTimer = null;
+      }
+      speakEnglish(text, true, btnElement, onDone);
+    }
+
+    function speakSequence(phrases, pauseMs = 1150) {
+      stopAllSpeech();
+      let idx = 0;
+      function next() {
+        if (idx >= phrases.length) return;
+        const currentText = phrases[idx];
+        idx++;
+        speakEnglish(currentText, true, null, () => {
+          sequenceTimer = setTimeout(next, pauseMs);
+        });
+      }
+      next();
+    }
+
+    function playPopSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        const osc = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, sharedAudioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(760, sharedAudioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.08, sharedAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+        osc.start();
+        osc.stop(sharedAudioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    function toggleSpeechSpeed() {
+      isSlowMode = !isSlowMode;
+      speechRate = isSlowMode ? 0.8 : 1.0;
+      const btn = document.getElementById('btn-speed');
+      btn.textContent = isSlowMode ? '🐢 0.8X' : '🔊 1.0X';
+      btn.className = isSlowMode
+        ? 'btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase'
+        : 'btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase';
+      playPopSound();
+    }
+
+    // =========================================================
+    // 4. ILLUSTRAZIONI SVG PER EMOZIONI & SENSAZIONI (UNIT 2)
+    // =========================================================
+    function getEmotionSVG(emotion, fillHex = '#ffffff') {
+      const s = '#183a5a';
+      switch (emotion) {
+        case 'disgusted':
+          return `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="46" fill="${fillHex}" stroke="${s}" stroke-width="3.5"/>
+            <circle cx="44" cy="46" r="5" fill="${s}"/>
+            <circle cx="76" cy="46" r="5" fill="${s}"/>
+            <line x1="36" y1="68" x2="84" y2="68" stroke="${s}" stroke-width="4" stroke-linecap="round"/>
+            <path d="M56,68 L56,82 A10,10 0 0,0 76,82 L76,68 Z" fill="#ff8787" stroke="${s}" stroke-width="3"/>
+          </svg>`;
+
+        case 'happy':
+          return `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="46" fill="${fillHex}" stroke="${s}" stroke-width="3.5"/>
+            <circle cx="44" cy="46" r="5" fill="${s}"/>
+            <circle cx="76" cy="46" r="5" fill="${s}"/>
+            <path d="M38,68 Q60,92 82,68" fill="none" stroke="${s}" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>`;
+
+        case 'angry':
+          return `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="46" fill="${fillHex}" stroke="${s}" stroke-width="3.5"/>
+            <line x1="36" y1="38" x2="54" y2="47" stroke="${s}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="84" y1="38" x2="66" y2="47" stroke="${s}" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="45" cy="52" r="4.5" fill="${s}"/>
+            <circle cx="75" cy="52" r="4.5" fill="${s}"/>
+            <path d="M38,82 Q60,64 82,82" fill="none" stroke="${s}" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>`;
+
+        case 'scared':
+          return `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="46" fill="${fillHex}" stroke="${s}" stroke-width="3.5"/>
+            <circle cx="44" cy="48" r="5.5" fill="${s}"/>
+            <circle cx="76" cy="48" r="5.5" fill="${s}"/>
+            <path d="M36,74 Q48,64 60,74 T84,74" fill="none" stroke="${s}" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>`;
+
+        case 'surprised':
+          return `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="46" fill="${fillHex}" stroke="${s}" stroke-width="3.5"/>
+            <circle cx="46" cy="46" r="5.5" fill="${s}"/>
+            <circle cx="74" cy="46" r="5.5" fill="${s}"/>
+            <circle cx="60" cy="76" r="7" fill="${s}"/>
+          </svg>`;
+
+        case 'sad':
+          return `<svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="46" fill="${fillHex}" stroke="${s}" stroke-width="3.5"/>
+            <circle cx="44" cy="48" r="5" fill="${s}"/>
+            <circle cx="76" cy="48" r="5" fill="${s}"/>
+            <path d="M38,82 Q60,60 82,82" fill="none" stroke="${s}" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>`;
+
+        case 'hot':
+          return `<svg viewBox="0 0 140 110" class="w-full h-full">
+            <circle cx="112" cy="24" r="14" fill="#ffd43b" stroke="${s}" stroke-width="2.5"/>
+            <line x1="112" y1="4" x2="112" y2="8" stroke="#f59f00" stroke-width="2.5"/>
+            <line x1="92" y1="24" x2="96" y2="24" stroke="#f59f00" stroke-width="2.5"/>
+            <line x1="98" y1="10" x2="101" y2="13" stroke="#f59f00" stroke-width="2.5"/>
+            <circle cx="62" cy="58" r="34" fill="#ffec99" stroke="${s}" stroke-width="3"/>
+            <line x1="48" y1="50" x2="56" y2="50" stroke="${s}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="68" y1="50" x2="76" y2="50" stroke="${s}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="62" cy="70" r="4" fill="#ff6b6b" stroke="${s}" stroke-width="2"/>
+            <path d="M34,42 Q30,52 34,56 Q38,52 34,42 Z" fill="#74c0fc" stroke="${s}" stroke-width="1.8"/>
+            <path d="M90,46 Q86,56 90,60 Q94,56 90,46 Z" fill="#74c0fc" stroke="${s}" stroke-width="1.8"/>
+          </svg>`;
+
+        case 'thirsty':
+          return `<svg viewBox="0 0 140 110" class="w-full h-full">
+            <circle cx="82" cy="58" r="32" fill="#ffe8cc" stroke="${s}" stroke-width="3"/>
+            <circle cx="72" cy="52" r="4" fill="${s}"/>
+            <circle cx="92" cy="52" r="4" fill="${s}"/>
+            <path d="M72,72 Q82,62 92,72" fill="#ff8787" stroke="${s}" stroke-width="2.5"/>
+            <ellipse cx="32" cy="36" rx="22" ry="20" fill="#ffffff" stroke="${s}" stroke-width="2.5"/>
+            <rect x="23" y="24" width="18" height="24" rx="4" fill="#74c0fc" stroke="${s}" stroke-width="2.2"/>
+            <rect x="26" y="19" width="12" height="5" rx="1" fill="#339af0" stroke="${s}" stroke-width="2"/>
+          </svg>`;
+
+        case 'hungry':
+          return `<svg viewBox="0 0 140 110" class="w-full h-full">
+            <circle cx="52" cy="58" r="32" fill="#ffe8cc" stroke="${s}" stroke-width="3"/>
+            <circle cx="42" cy="50" r="4" fill="${s}"/>
+            <circle cx="62" cy="50" r="4" fill="${s}"/>
+            <path d="M38,68 Q52,82 66,68" fill="none" stroke="${s}" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="106" cy="38" rx="24" ry="20" fill="#ffffff" stroke="${s}" stroke-width="2.5"/>
+            <path d="M88,40 Q106,24 124,40 Z" fill="#f59f00" stroke="${s}" stroke-width="2"/>
+            <rect x="88" y="40" width="36" height="5" rx="2" fill="#51cf66" stroke="${s}" stroke-width="1.8"/>
+            <rect x="88" y="45" width="36" height="6" rx="2" fill="#a97142" stroke="${s}" stroke-width="1.8"/>
+          </svg>`;
+
+        case 'cold':
+          return `<svg viewBox="0 0 140 110" class="w-full h-full">
+            <circle cx="70" cy="58" r="32" fill="#d0ebff" stroke="${s}" stroke-width="3"/>
+            <circle cx="60" cy="50" r="4" fill="${s}"/>
+            <circle cx="80" cy="50" r="4" fill="${s}"/>
+            <path d="M56,72 L62,68 L68,72 L74,68 L80,72 L84,68" fill="none" stroke="${s}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="26" cy="36" r="5" fill="#74c0fc" stroke="${s}" stroke-width="1.8"/>
+            <circle cx="114" cy="34" r="5" fill="#74c0fc" stroke="${s}" stroke-width="1.8"/>
+            <circle cx="28" cy="74" r="4" fill="#a5d8ff" stroke="${s}" stroke-width="1.8"/>
+            <circle cx="112" cy="72" r="4" fill="#a5d8ff" stroke="${s}" stroke-width="1.8"/>
+            <path d="M50,28 Q70,8 90,28 Z" fill="#339af0" stroke="${s}" stroke-width="2.5"/>
+            <circle cx="70" cy="12" r="5" fill="#ffffff" stroke="${s}" stroke-width="2"/>
+          </svg>`;
+
+        default:
+          return '';
+      }
+    }
+
+    // =========================================================
+    // 5. DATI & LOGICA CATEGORIA 1: LISTENING (3 ESERCIZI - 19 PUNTI)
+    // =========================================================
+    const colorPaletteList = [
+      { id: 'orange', hex: '#ff922b' },
+      { id: 'red', hex: '#ff6b6b' },
+      { id: 'blue', hex: '#339af0' },
+      { id: 'green', hex: '#51cf66' },
+      { id: 'purple', hex: '#9775fa' },
+      { id: 'yellow', hex: '#ffd43b' }
+    ];
+
+    const ex1Items = [
+      { pos: 1, type: 'disgusted', label: 'DISGUSTED', correctColor: 'purple', audioText: 'Disgusted. Purple.' },
+      { pos: 2, type: 'happy', label: 'HAPPY', correctColor: 'orange', audioText: 'Happy. Orange.' },
+      { pos: 3, type: 'angry', label: 'ANGRY', correctColor: 'red', audioText: 'Angry. Red.' },
+      { pos: 4, type: 'scared', label: 'SCARED', correctColor: 'green', audioText: 'Scared. Green.' },
+      { pos: 5, type: 'surprised', label: 'SURPRISED', correctColor: 'yellow', audioText: 'Surprised. Yellow.' },
+      { pos: 6, type: 'sad', label: 'SAD', correctColor: 'blue', audioText: 'Sad. Blue.' }
+    ];
+
+    const ex2Items = [
+      { id: 'A', type: 'hot', correctNum: 1, audioText: "Number 1. I'm hot." },
+      { id: 'B', type: 'thirsty', correctNum: 3, audioText: "Number 3. I'm thirsty." },
+      { id: 'C', type: 'hungry', correctNum: 2, audioText: "Number 2. I'm hungry." },
+      { id: 'D', type: 'cold', correctNum: 4, audioText: "Number 4. I'm cold." }
+    ];
+
+    const ex3Items = [
+      { num: 1, type: 'scared', audioText: 'Number 1. Happy.', correct: 'F' },
+      { num: 2, type: 'angry', audioText: 'Number 2. Angry.', correct: 'T' },
+      { num: 3, type: 'happy', audioText: 'Number 3. Sad.', correct: 'F' },
+      { num: 4, type: 'thirsty', audioText: 'Number 4. Tired.', correct: 'F' },
+      { num: 5, type: 'sad', audioText: 'Number 5. Surprised.', correct: 'F' },
+      { num: 6, type: 'surprised', audioText: 'Number 6. Cold.', correct: 'F' },
+      { num: 7, type: 'hot', audioText: 'Number 7. Hot.', correct: 'T' },
+      { num: 8, type: 'hungry', audioText: 'Number 8. Hungry.', correct: 'T' },
+      { num: 9, type: 'cold', audioText: 'Number 9. Thirsty.', correct: 'F' }
+    ];
+
+    let ex1Answers = {};
+    let selectedBrushColor = 'orange';
+    let ex2Answers = {};
+    let ex2CurrentAudioNum = 1;
+    let ex3Answers = {};
+
+    function playAllEx1() {
+      const st = listeningPlayState[1];
+      if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++;
+      updateListeningAudioControls(1);
+      speakSequence([
+        'Happy. Orange.',
+        'Angry. Red.',
+        'Sad. Blue.',
+        'Scared. Green.',
+        'Disgusted. Purple.',
+        'Surprised. Yellow.'
+      ], 1200);
+    }
+
+    function paintEx1Item(pos) {
+      if (selectedBrushColor === 'eraser') {
+        delete ex1Answers[pos];
+      } else {
+        ex1Answers[pos] = selectedBrushColor;
+      }
+      playPopSound();
+      renderEx1();
+    }
+
+    function renderEx1() {
+      const paletteDiv = document.getElementById('color-palette');
+      if (paletteDiv) {
+        paletteDiv.innerHTML = '';
+        colorPaletteList.forEach(col => {
+          const isSelected = selectedBrushColor === col.id;
+          const swatch = document.createElement('button');
+          swatch.type = 'button';
+          swatch.title = col.id.toUpperCase();
+          swatch.onclick = () => {
+            selectedBrushColor = col.id;
+            playPopSound();
+            renderEx1();
+          };
+          swatch.className = `btn-kids w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 cursor-pointer flex items-center justify-center ${
+            isSelected ? 'border-[#183a5a] scale-110 ring-2 ring-[#339af0]' : 'border-white'
+          }`;
+          swatch.style.backgroundColor = col.hex;
+          swatch.innerHTML = isSelected ? `<span class="text-white text-sm drop-shadow">✔</span>` : '';
+          paletteDiv.appendChild(swatch);
+        });
+
+        const eraserBtn = document.createElement('button');
+        eraserBtn.type = 'button';
+        eraserBtn.title = 'GOMMA';
+        eraserBtn.onclick = () => {
+          selectedBrushColor = 'eraser';
+          playPopSound();
+          renderEx1();
+        };
+        eraserBtn.className = `btn-kids w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 cursor-pointer flex items-center justify-center text-base ${
+          selectedBrushColor === 'eraser' ? 'bg-[#fdeeee] border-[#e06c75] scale-110' : 'bg-[#f8fbff] border-[#bfe0fc]'
+        }`;
+        eraserBtn.innerHTML = '🧽';
+        paletteDiv.appendChild(eraserBtn);
+      }
+
+      const grid = document.getElementById('ex1-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      ex1Items.forEach((item, idx) => {
+        const appliedColor = ex1Answers[item.pos] || '';
+        const colObj = colorPaletteList.find(c => c.id === appliedColor);
+        const hex = colObj ? colObj.hex : '#ffffff';
+        const boxLetter = String.fromCharCode(65 + idx);
+
+        const card = document.createElement('div');
+        card.onclick = () => paintEx1Item(item.pos);
+        card.className = `colourable-svg rounded-[22px] border-2 border-b-[5px] p-3 flex flex-col items-center justify-between gap-2 ${
+          colObj ? 'bg-[#f4faff] border-[#339af0]' : 'bg-[#f8fbff] border-[#bfe0fc]'
+        }`;
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="w-7 h-7 rounded-lg bg-[#e7f5ff] border-2 border-[#339af0] text-[#1c7ed6] text-sm flex items-center justify-center">
+              ${boxLetter}
+            </span>
+            <span class="text-xs text-[#183a5a]/70 uppercase">
+              ${appliedColor ? appliedColor.toUpperCase() : 'TOCCA PER COLORARE'}
+            </span>
+          </div>
+          <div class="w-full h-28 bg-white rounded-2xl border border-[#e3f2fd] p-2 flex items-center justify-center">
+            ${getEmotionSVG(item.type, hex)}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function selectEx2ActiveNumber(num) {
+      ex2CurrentAudioNum = num;
+      playPopSound();
+      renderEx2();
+    }
+
+    function playAllEx2() {
+      const st = listeningPlayState[2];
+      if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++;
+      updateListeningAudioControls(2);
+      const ordered = [...ex2Items].sort((a, b) => a.correctNum - b.correctNum);
+      speakSequence(ordered.map(x => x.audioText), 1200);
+    }
+
+    function clearEx2CardAnswer(itemId, event) {
+      if (event) event.stopPropagation();
+      const removedNum = ex2Answers[itemId];
+      if (removedNum !== undefined) {
+        delete ex2Answers[itemId];
+        ex2CurrentAudioNum = removedNum;
+        playPopSound();
+        renderEx2();
+      }
+    }
+
+    function handleEx2CardClick(itemId) {
+      const currentAssigned = ex2Answers[itemId];
+      if (currentAssigned === ex2CurrentAudioNum) {
+        delete ex2Answers[itemId];
+      } else {
+        Object.keys(ex2Answers).forEach(k => {
+          if (ex2Answers[k] === ex2CurrentAudioNum) delete ex2Answers[k];
+        });
+        ex2Answers[itemId] = ex2CurrentAudioNum;
+
+        const usedNums = new Set(Object.values(ex2Answers));
+        for (let offset = 1; offset <= 4; offset++) {
+          const candidate = ((ex2CurrentAudioNum - 1 + offset) % 4) + 1;
+          if (!usedNums.has(candidate)) {
+            ex2CurrentAudioNum = candidate;
+            break;
+          }
+        }
+      }
+      playPopSound();
+      renderEx2();
+    }
+
+    function renderEx2() {
+      const hintEl = document.getElementById('ex2-active-hint');
+      if (hintEl) hintEl.textContent = `NUMERO ATTIVO: ${ex2CurrentAudioNum}`;
+
+      const audioBar = document.getElementById('ex2-audio-bar');
+      if (audioBar) {
+        audioBar.innerHTML = '';
+        const usedNums = new Set(Object.values(ex2Answers));
+        for (let n = 1; n <= 4; n++) {
+          const isActive = ex2CurrentAudioNum === n;
+          const isUsed = usedNums.has(n);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => selectEx2ActiveNumber(n);
+          btn.className = `btn-kids py-2 px-1 rounded-xl border-2 text-base flex items-center justify-center cursor-pointer ${
+            isActive
+              ? 'bg-[#339af0] border-[#1c7ed6] text-white ring-2 ring-[#74c0fc]'
+              : isUsed
+                ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]'
+                : 'bg-white border-[#bfe0fc] text-[#183a5a]'
+          }`;
+          btn.textContent = String(n);
+          audioBar.appendChild(btn);
+        }
+      }
+
+      const grid = document.getElementById('ex2-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      ex2Items.forEach(item => {
+        const assignedNum = ex2Answers[item.id];
+        const card = document.createElement('div');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.onclick = () => handleEx2CardClick(item.id);
+        card.className = `btn-kids relative rounded-[22px] border-2 border-b-[5px] p-3.5 flex flex-col items-center gap-2 cursor-pointer select-none ${
+          assignedNum
+            ? 'bg-[#e3f7ed] border-[#52b080]'
+            : 'bg-[#f8fbff] hover:bg-[#e7f5ff] border-[#bfe0fc]'
+        }`;
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-[#e7f5ff] border border-[#339af0] text-[#1c7ed6] text-sm uppercase">${item.id}</span>
+            <div class="flex items-center gap-1.5">
+              <span class="w-9 h-9 rounded-xl border-2 flex items-center justify-center text-lg ${
+                assignedNum
+                  ? 'bg-[#40c057] border-[#2b8a3e] text-white'
+                  : 'bg-white border-dashed border-[#339af0] text-[#339af0]'
+              }">${assignedNum || '?'}</span>
+              ${
+                assignedNum
+                  ? `<button type="button" onclick="clearEx2CardAnswer('${item.id}', event)" class="btn-kids w-8 h-8 rounded-xl bg-[#fa5252] text-white text-sm flex items-center justify-center cursor-pointer">✖</button>`
+                  : `<span class="text-xs text-[#1c7ed6] uppercase">METTI ${ex2CurrentAudioNum}</span>`
+              }
+            </div>
+          </div>
+          <div class="w-full h-28 bg-white rounded-2xl border border-[#e3f2fd] p-2 flex items-center justify-center">
+            ${getEmotionSVG(item.type, '#ffffff')}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function playAllEx3() {
+      const st = listeningPlayState[3];
+      if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++;
+      updateListeningAudioControls(3);
+      speakSequence(ex3Items.map(q => q.audioText), 1300);
+    }
+
+    function selectEx3Option(qNum, val) {
+      ex3Answers[qNum] = val;
+      playPopSound();
+      renderEx3();
+    }
+
+    function renderEx3() {
+      const grid = document.getElementById('ex3-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      ex3Items.forEach(item => {
+        const chosen = ex3Answers[item.num] || '';
+        const card = document.createElement('div');
+        card.className = 'bg-[#f8fbff] border-2 border-b-[5px] border-[#bfe0fc] rounded-[22px] p-3 flex flex-col items-center gap-2.5';
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="w-7 h-7 rounded-lg bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] text-sm flex items-center justify-center">${item.num}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="selectEx3Option(${item.num}, 'T')" class="btn-kids w-9 h-9 rounded-xl border-2 text-base flex items-center justify-center cursor-pointer ${chosen === 'T' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#183a5a] text-[#183a5a]'}">T</button>
+              <button type="button" onclick="selectEx3Option(${item.num}, 'F')" class="btn-kids w-9 h-9 rounded-xl border-2 text-base flex items-center justify-center cursor-pointer ${chosen === 'F' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#183a5a] text-[#183a5a]'}">F</button>
+            </div>
+          </div>
+          <div class="w-full h-24 bg-white rounded-2xl border border-[#e3f2fd] p-2 flex items-center justify-center">
+            ${getEmotionSVG(item.type, '#ffffff')}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function submitTest() {
+      stopAllSpeech();
+      const student = getStudentInfo();
+      if (!student) return;
+
+      let score1 = 0;
+      let ex1Html = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">1. LISTEN AND COLOUR (6 PUNTI)</div>
+        <div class="review-grid-ex1 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">`;
+
+      ex1Items.forEach(item => {
+        const userCol = ex1Answers[item.pos] || '';
+        const isCorrect = userCol === item.correctColor;
+        if (isCorrect) score1++;
+        ex1Html += `
+          <div class="review-item-pill p-2 rounded-xl border ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'} uppercase">
+            ${isCorrect ? '✅' : '❌'} ${item.label}: ${userCol ? userCol.toUpperCase() : 'BIANCO'} (${item.correctColor.toUpperCase()})
+          </div>`;
+      });
+      ex1Html += `</div></div>`;
+
+      let score2 = 0;
+      let ex2Html = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">2. LISTEN AND NUMBER (4 PUNTI)</div>
+        <div class="review-grid-ex2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">`;
+
+      ex2Items.forEach(item => {
+        const userNum = ex2Answers[item.id];
+        const isCorrect = Number(userNum) === item.correctNum;
+        if (isCorrect) score2++;
+        ex2Html += `
+          <div class="review-item-pill p-2 rounded-xl border ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'} uppercase">
+            ${isCorrect ? '✅' : '❌'} ${item.id} (${item.type.toUpperCase()}): ${userNum || '-'} (${item.correctNum})
+          </div>`;
+      });
+      ex2Html += `</div></div>`;
+
+      let score3 = 0;
+      let ex3Html = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">3. LISTEN AND CIRCLE T OR F (9 PUNTI)</div>
+        <div class="review-grid-ex3 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">`;
+
+      ex3Items.forEach(item => {
+        const userAns = ex3Answers[item.num] || '';
+        const isCorrect = userAns === item.correct;
+        if (isCorrect) score3++;
+        ex3Html += `
+          <div class="review-item-pill p-2 rounded-xl border ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'} uppercase">
+            ${isCorrect ? '✅' : '❌'} N.${item.num}: ${userAns || '-'} (${item.correct})
+          </div>`;
+      });
+      ex3Html += `</div></div>`;
+
+      const totalCorrect = score1 + score2 + score3;
+      const maxScore = 19;
+      const errorsCount = maxScore - totalCorrect;
+      const votoDecimi = calculateGrade10(totalCorrect, maxScore);
+      const evaluation = getItalianGradeEvaluation(votoDecimi);
+
+      document.getElementById('res-title-text').textContent = 'LISTENING COMPLETATO!';
+      document.getElementById('res-subtitle-text').textContent = 'ECCO LA TUA VALUTAZIONE IN DECIMI PER LA PROVA DI LISTENING.';
+
+      const partialGrid = document.getElementById('res-partial-grid');
+      partialGrid.className = 'res-partial-grid grid grid-cols-3 gap-3 mb-5';
+      document.getElementById('score-card-3').classList.remove('hidden');
+      document.getElementById('score-card-4').classList.add('hidden');
+
+      document.getElementById('score-label-1').textContent = '1. LISTEN & COLOUR';
+      document.getElementById('score-ex1').textContent = `${score1} / 6`;
+      document.getElementById('score-label-2').textContent = '2. LISTEN & NUMBER';
+      document.getElementById('score-ex2').textContent = `${score2} / 4`;
+      document.getElementById('score-label-3').textContent = '3. TRUE / FALSE';
+      document.getElementById('score-ex3').textContent = `${score3} / 9`;
+
+      renderFinalResultsScreen({
+        student,
+        abilita: 'LISTENING',
+        votoDecimi,
+        evaluation,
+        totalCorrect,
+        maxScore,
+        errorsCount,
+        reviewHtml: ex1Html + ex2Html + ex3Html
+      });
+    }
+
+    // =========================================================
+    // 6B. DATI & LOGICA CATEGORIA 2: SPEAKING (16 DOMANDE ORALI)
+    // =========================================================
+    const speakingQuestions = [
+      { id: 1, question: 'WHAT CAN YOU SEE?', hint: 'A BEDROOM, PUMPKINS, A BOY, A GIRL, A BED, A PLANE, A FISH...' },
+      { id: 2, question: 'CAN YOU SEE AN ANGRY PUMPKIN?', hint: 'YES, I CAN.' },
+      { id: 3, question: 'WHERE IS IT?', hint: 'UNDER THE BED (OR ON THE SHELF).' },
+      { id: 4, question: 'WHERE IS THE HAPPY PUMPKIN?', hint: 'ON THE CHAIR / ON THE CUPBOARD.' },
+      { id: 5, question: 'POINT TO AND COUNT THE PUMPKINS.', hint: 'SEVEN (7) PUMPKINS.' },
+      { id: 6, question: 'WHERE IS THE GIRL?', hint: 'BEHIND THE DOOR.' },
+      { id: 7, question: 'IS THERE A PLANE ON THE BED?', hint: 'YES, THERE IS.' },
+      { id: 8, question: 'ARE THERE FOUR BOOKS ON THE SHELF?', hint: 'YES, THERE ARE.' },
+      { id: 9, question: 'IS THERE A BOOK ON THE DESK?', hint: 'NO, THERE ISN’T (THERE IS A LAPTOP/COMPUTER).' },
+      { id: 10, question: 'WHERE IS THE SCHOOL BAG?', hint: 'ON THE FLOOR / IN FRONT OF THE CUPBOARD.' },
+      { id: 11, question: 'IS NUMBER SEVEN GREEN?', hint: 'NO, IT IS WHITE.' },
+      { id: 12, question: 'WHERE IS THE FISH?', hint: 'IN THE BOWL / ON THE BEDSIDE TABLE.' },
+      { id: 13, question: 'POINT TO AND NAME THE TOYS.', hint: 'THE PLANE.' },
+      { id: 14, question: 'POINT TO AND NAME THE NUMBERS.', hint: '3, 4, 6, 7.' },
+      { id: 15, question: 'POINT TO AND NAME THE PETS.', hint: 'THE FISH.' },
+      { id: 16, question: 'POINT TO AND NAME THE SCHOOL THINGS.', hint: 'SCHOOL BAG, BOOKS, DESK, CHAIR.' }
+    ];
+
+    let speakingGrades = {};
+    let speakingHighlightedLabel = '';
+
+    function getSpeakingPumpkinRoomSVG() {
+      const s = '#183a5a';
+      const pumpkin = (x, y, face, scale = 1) => `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <rect x="-3" y="-22" width="6" height="8" rx="2" fill="#51cf66" stroke="${s}" stroke-width="1.5"/>
+          <ellipse cx="0" cy="0" rx="22" ry="16" fill="#ff922b" stroke="${s}" stroke-width="2.2"/>
+          <ellipse cx="0" cy="0" rx="11" ry="16" fill="#ffa94d" stroke="${s}" stroke-width="1.5"/>
+          ${face === 'happy' ? `<circle cx="-7" cy="-3" r="2.2" fill="${s}"/><circle cx="7" cy="-3" r="2.2" fill="${s}"/><path d="M-8,5 Q0,13 8,5" fill="none" stroke="${s}" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+          ${face === 'angry' ? `<line x1="-11" y1="-7" x2="-3" y2="-3" stroke="${s}" stroke-width="2.2"/><line x1="11" y1="-7" x2="3" y2="-3" stroke="${s}" stroke-width="2.2"/><circle cx="-6" cy="-1" r="2" fill="${s}"/><circle cx="6" cy="-1" r="2" fill="${s}"/><path d="M-8,8 Q0,2 8,8" fill="none" stroke="${s}" stroke-width="2.2"/>` : ''}
+          ${face === 'sleepy' ? `<path d="M-10,-2 Q-6,2 -2,-2" fill="none" stroke="${s}" stroke-width="2"/><path d="M2,-2 Q6,2 10,-2" fill="none" stroke="${s}" stroke-width="2"/><circle cx="0" cy="7" r="2.5" fill="${s}"/>` : ''}
+          ${face === 'scared' ? `<circle cx="-7" cy="-3" r="3" fill="#fff" stroke="${s}" stroke-width="1.5"/><circle cx="7" cy="-3" r="3" fill="#fff" stroke="${s}" stroke-width="1.5"/><circle cx="0" cy="7" r="4" fill="${s}"/>` : ''}
+        </g>`;
+      return `
+        <svg viewBox="0 0 420 500" class="w-full h-auto block select-none">
+          <rect x="0" y="0" width="420" height="320" fill="#8ce99a"/>
+          <rect x="0" y="320" width="420" height="180" fill="#e6b98a"/>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('CUPBOARD & NUMBER 7 & HAPPY PUMPKIN')">
+            <rect x="14" y="68" width="110" height="220" fill="#0ca678" stroke="${s}" stroke-width="2.5"/>
+            <text x="68" y="185" text-anchor="middle" fill="#ffffff" font-size="64" stroke="${s}" stroke-width="2">7</text>
+            ${pumpkin(68, 52, 'happy', 0.95)}
+          </g>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('DOOR & GIRL BEHIND THE DOOR')">
+            <rect x="155" y="42" width="90" height="240" fill="#1864ab" stroke="${s}" stroke-width="2.5"/>
+            <rect x="200" y="42" width="45" height="240" fill="#fff9db" stroke="${s}" stroke-width="2"/>
+            <circle cx="222" cy="115" r="14" fill="#ffdebd" stroke="${s}" stroke-width="2"/>
+            <polygon points="208,104 222,74 236,104" fill="#339af0" stroke="${s}" stroke-width="2"/>
+            <rect x="210" y="130" width="24" height="58" rx="6" fill="#74c0fc" stroke="${s}" stroke-width="2"/>
+          </g>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('NUMBER 3, 4, 6 & SHELF & 4 BOOKS')">
+            <rect x="262" y="54" width="38" height="38" rx="4" fill="#ffd43b" stroke="${s}" stroke-width="2"/>
+            <text x="281" y="81" text-anchor="middle" fill="${s}" font-size="24">3</text>
+            <rect x="262" y="114" width="144" height="14" fill="#1864ab" stroke="${s}" stroke-width="2"/>
+            ${pumpkin(312, 98, 'angry', 0.85)}
+            <rect x="352" y="76" width="10" height="38" fill="#339af0" stroke="${s}" stroke-width="1.5"/>
+            <rect x="363" y="82" width="10" height="32" fill="#ffd43b" stroke="${s}" stroke-width="1.5"/>
+            <rect x="374" y="74" width="12" height="40" fill="#1864ab" stroke="${s}" stroke-width="1.5"/>
+            <rect x="387" y="86" width="10" height="28" fill="#ff6b6b" stroke="${s}" stroke-width="1.5"/>
+            <text x="330" y="180" text-anchor="middle" fill="#1c7ed6" font-size="48" stroke="${s}" stroke-width="1.5">46</text>
+          </g>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('SCHOOL BAG')">
+            <rect x="108" y="198" width="44" height="54" rx="10" fill="#ff922b" stroke="${s}" stroke-width="2.5"/>
+          </g>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('FISH IN THE BOWL')">
+            <rect x="234" y="218" width="70" height="62" fill="#d0ebff" stroke="${s}" stroke-width="2"/>
+            <ellipse cx="269" cy="202" rx="28" ry="20" fill="#e7f5ff" stroke="${s}" stroke-width="2"/>
+            <ellipse cx="269" cy="204" rx="9" ry="5" fill="#ff922b" stroke="${s}" stroke-width="1.5"/>
+          </g>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('BED & RED PLANE & SLEEPY PUMPKIN & ANGRY PUMPKIN UNDER')">
+            <rect x="172" y="286" width="224" height="132" rx="8" fill="#fff3bf" stroke="${s}" stroke-width="2.5"/>
+            <rect x="172" y="330" width="160" height="88" fill="#fcc419" stroke="${s}" stroke-width="2"/>
+            ${pumpkin(318, 294, 'sleepy', 0.9)}
+            ${pumpkin(322, 434, 'angry', 0.8)}
+            <polygon points="222,340 288,314 298,326 232,352" fill="#fa5252" stroke="${s}" stroke-width="2"/>
+            <polygon points="246,318 264,368 276,362 258,312" fill="#ff6b6b" stroke="${s}" stroke-width="2"/>
+          </g>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('CHAIR & HAPPY PUMPKIN')">
+            <rect x="52" y="274" width="60" height="72" rx="14" fill="#d0bfff" stroke="${s}" stroke-width="2.5"/>
+            ${pumpkin(84, 344, 'happy', 0.85)}
+          </g>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('DESK & LAPTOP & SCARED PUMPKIN')">
+            <rect x="12" y="382" width="138" height="96" fill="#22b8cf" stroke="${s}" stroke-width="2.5"/>
+            ${pumpkin(58, 412, 'scared', 0.82)}
+            <rect x="58" y="424" width="62" height="36" rx="4" fill="#e9ecef" stroke="${s}" stroke-width="2"/>
+          </g>
+          <g class="cursor-pointer" onclick="highlightSpeakingElement('SAD PUMPKIN IN THE BIN')">
+            <polygon points="200,444 252,444 246,488 206,488" fill="#8d5524" stroke="${s}" stroke-width="2"/>
+            ${pumpkin(226, 434, 'scared', 0.78)}
+          </g>
+          ${speakingHighlightedLabel ? `
+            <g>
+              <rect x="14" y="10" width="392" height="28" rx="10" fill="#183a5a" fill-opacity="0.9"/>
+              <text x="210" y="29" text-anchor="middle" fill="#ffd43b" font-size="12.5">${speakingHighlightedLabel}</text>
+            </g>` : ''}
+        </svg>
+      `;
+    }
+
+    function highlightSpeakingElement(label) {
+      speakingHighlightedLabel = label;
+      playPopSound();
+      const btn = document.getElementById('btn-clear-speaking-highlight');
+      if (btn) btn.classList.remove('hidden');
+      renderSpeakingSection();
+    }
+
+    function clearSpeakingHighlight() {
+      speakingHighlightedLabel = '';
+      const btn = document.getElementById('btn-clear-speaking-highlight');
+      if (btn) btn.classList.add('hidden');
+      renderSpeakingSection();
+    }
+
+    function setSpeakingQuestionGrade(qId, isCorrect) {
+      if (speakingGrades[qId] === isCorrect) {
+        delete speakingGrades[qId];
+      } else {
+        speakingGrades[qId] = isCorrect;
+      }
+      playPopSound();
+      renderSpeakingSection();
+    }
+
+    function playAllSpeakingQuestions() {
+      speakSequence(speakingQuestions.map(q => q.question), 1400);
+    }
+
+    function renderSpeakingSection() {
+      const sceneBox = document.getElementById('speaking-scene-container');
+      if (sceneBox) sceneBox.innerHTML = getSpeakingPumpkinRoomSVG();
+
+      const evaluatedCount = Object.keys(speakingGrades).length;
+      const counterEl = document.getElementById('speaking-live-counter');
+      if (counterEl) counterEl.textContent = `${evaluatedCount} / ${speakingQuestions.length} VALUTATE`;
+
+      const listDiv = document.getElementById('speaking-questions-list');
+      if (!listDiv) return;
+      listDiv.innerHTML = '';
+
+      speakingQuestions.forEach(q => {
+        const gradeVal = speakingGrades[q.id];
+        const cardBorder = gradeVal === true
+          ? 'bg-[#e3f7ed] border-[#52b080]'
+          : gradeVal === false
+            ? 'bg-[#fdeeee] border-[#e06c75]'
+            : 'bg-[#f8fbff] border-[#bfe0fc]';
+
+        const row = document.createElement('div');
+        row.className = `rounded-2xl border-2 p-2.5 sm:p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${cardBorder}`;
+        row.innerHTML = `
+          <div class="flex items-start gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#fcc419] text-[#183a5a] text-sm flex items-center justify-center shrink-0 mt-0.5">${q.id}</span>
+            <div>
+              <div class="text-base sm:text-lg text-[#183a5a] leading-snug uppercase">${q.question}</div>
+              <div class="text-xs text-[#1c7ed6] mt-0.5 uppercase">💡 ${q.hint}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+            <button type="button" onclick="speakSingle('${q.question.replace(/'/g, "\\'")}', this)" title="Ascolta domanda" class="btn-kids bg-[#339af0] border-b-[3px] border-[#1c7ed6] text-white px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">🔊</button>
+            <button type="button" onclick="setSpeakingQuestionGrade(${q.id}, true)" class="btn-kids px-2.5 py-1.5 rounded-xl border-2 text-xs sm:text-sm cursor-pointer uppercase ${gradeVal === true ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#bfe0fc] text-[#1b5e3c]'}">✅ OK</button>
+            <button type="button" onclick="setSpeakingQuestionGrade(${q.id}, false)" class="btn-kids px-2.5 py-1.5 rounded-xl border-2 text-xs sm:text-sm cursor-pointer uppercase ${gradeVal === false ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#bfe0fc] text-[#9c3838]'}">❌ NO</button>
+          </div>
+        `;
+        listDiv.appendChild(row);
+      });
+    }
+
+    function submitSpeakingTest() {
+      stopAllSpeech();
+      const student = getStudentInfo();
+      if (!student) return;
+
+      let totalCorrect = 0;
+      let reviewHtml = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">SPEAKING • VALUTAZIONE ORALE (16 DOMANDE)</div>
+        <div class="review-grid-ex2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">`;
+
+      speakingQuestions.forEach(q => {
+        const isCorrect = speakingGrades[q.id] === true;
+        if (isCorrect) totalCorrect++;
+        reviewHtml += `
+          <div class="review-item-pill p-2 rounded-xl border uppercase ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'}">
+            ${isCorrect ? '✅' : '❌'} ${q.id}. ${q.question}
+          </div>`;
+      });
+      reviewHtml += `</div></div>`;
+
+      const maxScore = speakingQuestions.length;
+      const errorsCount = maxScore - totalCorrect;
+      const votoDecimi = calculateGrade10(totalCorrect, maxScore);
+      const evaluation = getItalianGradeEvaluation(votoDecimi);
+
+      document.getElementById('res-title-text').textContent = 'SPEAKING COMPLETATO!';
+      document.getElementById('res-subtitle-text').textContent = 'ECCO LA TUA VALUTAZIONE IN DECIMI PER LA PROVA ORALE DI SPEAKING.';
+
+      const partialGrid = document.getElementById('res-partial-grid');
+      partialGrid.className = 'res-partial-grid grid grid-cols-2 gap-3 mb-5';
+      document.getElementById('score-card-3').classList.add('hidden');
+      document.getElementById('score-card-4').classList.add('hidden');
+
+      document.getElementById('score-label-1').textContent = 'RISPOSTE CORRETTE';
+      document.getElementById('score-ex1').textContent = `${totalCorrect} / ${maxScore}`;
+      document.getElementById('score-label-2').textContent = 'ERRORI / DA RIPETERE';
+      document.getElementById('score-ex2').textContent = `${errorsCount}`;
+
+      renderFinalResultsScreen({
+        student,
+        abilita: 'SPEAKING',
+        votoDecimi,
+        evaluation,
+        totalCorrect,
+        maxScore,
+        errorsCount,
+        reviewHtml
+      });
+
+      document.getElementById('score-card-3').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // 7. DATI & LOGICA CATEGORIA 3: READING (2 ESERCIZI - 15 PUNTI)
+    // =========================================================
+    const readEmotionOptions = [
+      "I'M SCARED.",
+      "I'M ANGRY.",
+      "I'M HAPPY.",
+      "I'M COLD.",
+      "I'M HOT.",
+      "I'M HUNGRY.",
+      "I'M SAD.",
+      "I'M DISGUSTED.",
+      "I'M THIRSTY.",
+      "I'M SURPRISED."
+    ];
+
+    const readEx1Items = [
+      { id: 1, type: 'hot', expected: "I'M HOT." },
+      { id: 2, type: 'cold', expected: "I'M COLD." },
+      { id: 3, type: 'hungry', expected: "I'M HUNGRY." },
+      { id: 4, type: 'thirsty', expected: "I'M THIRSTY." },
+      { id: 5, type: 'angry', expected: "I'M ANGRY." },
+      { id: 6, type: 'scared', expected: "I'M SCARED." },
+      { id: 7, type: 'surprised', expected: "I'M SURPRISED." },
+      { id: 8, type: 'happy', expected: "I'M HAPPY." },
+      { id: 9, type: 'sad', expected: "I'M SAD." },
+      { id: 10, type: 'disgusted', expected: "I'M DISGUSTED." }
+    ];
+
+    const readDialogueOptions = [
+      'CLOSE THE WINDOW.',
+      "HERE'S A SANDWICH.",
+      "HERE'S AN ORANGE JUICE!",
+      "I'M FINE, THANK YOU.",
+      "NO, I'M NOT."
+    ];
+
+    const readEx2Items = [
+      { id: 1, prompt: "I'M HUNGRY.", expected: "HERE'S A SANDWICH." },
+      { id: 2, prompt: "I'M COLD.", expected: 'CLOSE THE WINDOW.' },
+      { id: 3, prompt: "I'M THIRSTY.", expected: "HERE'S AN ORANGE JUICE!" },
+      { id: 4, prompt: 'ARE YOU SCARED?', expected: "NO, I'M NOT." },
+      { id: 5, prompt: 'HOW ARE YOU TODAY?', expected: "I'M FINE, THANK YOU." }
+    ];
+
+    let readEx1Answers = {};
+    let readEx2Answers = {};
+
+    function goToReadingStep(stepNum) {
+      stopAllSpeech();
+      playPopSound();
+
+      [1, 2].forEach(n => {
+        const sec = document.getElementById(`read-step-${n}`);
+        const btn = document.getElementById(`read-tab-btn-${n}`);
+        if (!sec || !btn) return;
+        if (n === stepNum) {
+          sec.classList.remove('hidden');
+          btn.className = 'btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer';
+          btn.querySelector('span:first-child').className = 'bg-white text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+          btn.querySelector('span:first-child').className = 'bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderReadEx1() {
+      const grid = document.getElementById('read-ex1-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      readEx1Items.forEach(item => {
+        const chosen = readEx1Answers[item.id] || '';
+        const card = document.createElement('div');
+        card.className = 'bg-[#f8fbff] border-2 border-b-[4px] border-[#bfe0fc] rounded-[22px] p-3 flex items-center gap-3';
+
+        const optionsHtml = [`<option value="">-- SCEGLI FRASE --</option>`]
+          .concat(readEmotionOptions.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`))
+          .join('');
+
+        card.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] text-sm flex items-center justify-center shrink-0">${item.id}</span>
+          <div class="w-16 h-16 bg-white rounded-2xl border border-[#e3f2fd] p-1 shrink-0">
+            ${getEmotionSVG(item.type, '#fff3bf')}
+          </div>
+          <select onchange="readEx1Answers[${item.id}] = this.value; playPopSound();" class="flex-1 px-3 py-2 rounded-xl border-2 border-[#52b080] bg-white text-[#183a5a] text-sm sm:text-base focus:outline-none uppercase">
+            ${optionsHtml}
+          </select>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderReadEx2() {
+      const listDiv = document.getElementById('read-ex2-list');
+      if (!listDiv) return;
+      listDiv.innerHTML = '';
+
+      readEx2Items.forEach(item => {
+        const chosen = readEx2Answers[item.id] || '';
+        const row = document.createElement('div');
+        row.className = 'bg-[#f8fbff] border-2 border-b-[4px] border-[#bfe0fc] rounded-[22px] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+        const optionsHtml = [`<option value="">-- SCEGLI RISPOSTA --</option>`]
+          .concat(readDialogueOptions.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`))
+          .join('');
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] text-sm flex items-center justify-center shrink-0">${item.id}</span>
+            <span class="bg-white border-2 border-[#bfe0fc] rounded-2xl px-4 py-2 text-base sm:text-lg text-[#183a5a] uppercase">💬 ${item.prompt}</span>
+          </div>
+          <select onchange="readEx2Answers[${item.id}] = this.value; playPopSound();" class="sm:w-72 px-3 py-2.5 rounded-xl border-2 border-[#52b080] bg-white text-[#183a5a] text-sm sm:text-base focus:outline-none uppercase">
+            ${optionsHtml}
+          </select>
+        `;
+        listDiv.appendChild(row);
+      });
+    }
+
+    function submitReadingTest() {
+      stopAllSpeech();
+      const student = getStudentInfo();
+      if (!student) return;
+
+      let score1 = 0;
+      let ex1Html = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">1. READ AND MATCH - EMOTIONS (10 PUNTI)</div>
+        <div class="review-grid-ex2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">`;
+
+      readEx1Items.forEach(item => {
+        const userAns = readEx1Answers[item.id] || '';
+        const isCorrect = userAns === item.expected;
+        if (isCorrect) score1++;
+        ex1Html += `
+          <div class="review-item-pill p-2 rounded-xl border uppercase ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'}">
+            ${isCorrect ? '✅' : '❌'} N.${item.id}: ${userAns || '-'} (${item.expected})
+          </div>`;
+      });
+      ex1Html += `</div></div>`;
+
+      let score2 = 0;
+      let ex2Html = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">2. READ AND MATCH - DIALOGUES (5 PUNTI)</div>
+        <div class="review-grid-ex2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">`;
+
+      readEx2Items.forEach(item => {
+        const userAns = readEx2Answers[item.id] || '';
+        const isCorrect = userAns === item.expected;
+        if (isCorrect) score2++;
+        ex2Html += `
+          <div class="review-item-pill p-2 rounded-xl border uppercase ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'}">
+            ${isCorrect ? '✅' : '❌'} ${item.prompt} → ${userAns || '-'} (${item.expected})
+          </div>`;
+      });
+      ex2Html += `</div></div>`;
+
+      const totalCorrect = score1 + score2;
+      const maxScore = 15;
+      const errorsCount = maxScore - totalCorrect;
+      const votoDecimi = calculateGrade10(totalCorrect, maxScore);
+      const evaluation = getItalianGradeEvaluation(votoDecimi);
+
+      document.getElementById('res-title-text').textContent = 'READING COMPLETATO!';
+      document.getElementById('res-subtitle-text').textContent = 'ECCO LA TUA VALUTAZIONE IN DECIMI PER LA PROVA DI READING.';
+
+      const partialGrid = document.getElementById('res-partial-grid');
+      partialGrid.className = 'res-partial-grid grid grid-cols-2 gap-3 mb-5';
+      document.getElementById('score-card-3').classList.add('hidden');
+      document.getElementById('score-card-4').classList.add('hidden');
+
+      document.getElementById('score-label-1').textContent = '1. MATCH EMOTIONS';
+      document.getElementById('score-ex1').textContent = `${score1} / 10`;
+      document.getElementById('score-label-2').textContent = '2. MATCH DIALOGUES';
+      document.getElementById('score-ex2').textContent = `${score2} / 5`;
+
+      renderFinalResultsScreen({
+        student,
+        abilita: 'READING',
+        votoDecimi,
+        evaluation,
+        totalCorrect,
+        maxScore,
+        errorsCount,
+        reviewHtml: ex1Html + ex2Html
+      });
+    }
+
+    // =========================================================
+    // 8. DATI & LOGICA CATEGORIA 4: WRITING (3 ESERCIZI - 18 PUNTI)
+    // =========================================================
+    const writeEx1Items = [
+      { id: 1, type: 'thirsty', word: 'thirsty', letters: 7 },
+      { id: 2, type: 'happy', word: 'happy', letters: 5 },
+      { id: 3, type: 'hungry', word: 'hungry', letters: 6 },
+      { id: 4, type: 'surprised', word: 'surprised', letters: 9 },
+      { id: 5, type: 'disgusted', word: 'disgusted', letters: 9 },
+      { id: 6, type: 'sad', word: 'sad', letters: 3 },
+      { id: 7, type: 'angry', word: 'angry', letters: 5 },
+      { id: 8, type: 'hot', word: 'hot', letters: 3 },
+      { id: 9, type: 'scared', word: 'scared', letters: 6 },
+      { id: 10, type: 'cold', word: 'cold', letters: 4 }
+    ];
+
+    const writeEx2Items = [
+      { id: 1, type: 'cold', expected: 'cold' },
+      { id: 2, type: 'sad', expected: 'sad' },
+      { id: 3, type: 'hungry', expected: 'hungry' },
+      { id: 4, type: 'angry', expected: 'angry' },
+      { id: 5, type: 'happy', expected: 'happy' },
+      { id: 6, type: 'scared', expected: 'scared' }
+    ];
+
+    const writeEx3Items = [
+      { id: 1, question: 'ARE YOU HUNGRY?', type: 'disgusted', accepted: ["no, i'm not", "no i'm not", 'no, i am not', 'no i am not'], displayCorrect: "NO, I'M NOT." },
+      { id: 2, question: 'ARE YOU HAPPY?', type: 'happy', accepted: ['yes, i am', 'yes i am'], displayCorrect: 'YES, I AM.' }
+    ];
+
+    let writeEx1Answers = {};
+    let writeEx2Answers = {};
+    let writeEx3Answers = {};
+
+    function normalizeEnglishText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/\./g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function goToWritingStep(stepNum) {
+      stopAllSpeech();
+      playPopSound();
+
+      [1, 2, 3].forEach(n => {
+        const sec = document.getElementById(`write-step-${n}`);
+        const btn = document.getElementById(`write-tab-btn-${n}`);
+        if (!sec || !btn) return;
+        if (n === stepNum) {
+          sec.classList.remove('hidden');
+          btn.className = 'btn-kids py-2.5 px-2 sm:px-3 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-[#845ef7] border-[#5f3dc4] text-white cursor-pointer';
+          btn.querySelector('span:first-child').className = 'bg-white text-[#5f3dc4] w-6 h-6 rounded-full flex items-center justify-center text-sm';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'btn-kids py-2.5 px-2 sm:px-3 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+          btn.querySelector('span:first-child').className = 'bg-[#f3f0ff] text-[#5f3dc4] w-6 h-6 rounded-full flex items-center justify-center text-sm';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderWriteEx1() {
+      const grid = document.getElementById('write-ex1-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      writeEx1Items.forEach(item => {
+        const val = writeEx1Answers[item.id] || '';
+        const card = document.createElement('div');
+        card.className = 'bg-[#f8fbff] border-2 border-b-[4px] border-[#bfe0fc] rounded-[22px] p-3 flex flex-col items-center gap-2';
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="w-7 h-7 rounded-lg bg-[#f3f0ff] border-2 border-[#9775fa] text-[#5f3dc4] text-sm flex items-center justify-center">${item.id}</span>
+            <span class="text-xs text-[#5f3dc4] uppercase">${item.letters} LETTERE</span>
+          </div>
+          <div class="w-16 h-16 bg-white rounded-2xl border border-[#e3f2fd] p-1">
+            ${getEmotionSVG(item.type, '#fff3bf')}
+          </div>
+          <input type="text" value="${val}" placeholder="SCRIVI..."
+            oninput="writeEx1Answers[${item.id}] = this.value.toUpperCase()"
+            class="w-full text-center px-2 py-1.5 rounded-xl border-2 border-[#9775fa] bg-white text-[#183a5a] text-sm sm:text-base focus:border-[#5f3dc4] focus:outline-none uppercase" />
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderWriteEx2() {
+      const grid = document.getElementById('write-ex2-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      writeEx2Items.forEach(item => {
+        const val = writeEx2Answers[item.id] || '';
+        const card = document.createElement('div');
+        card.className = 'bg-[#f8fbff] border-2 border-b-[5px] border-[#bfe0fc] rounded-[22px] p-3.5 flex flex-col items-center gap-2.5';
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="w-7 h-7 rounded-lg bg-[#f3f0ff] border-2 border-[#9775fa] text-[#5f3dc4] text-sm flex items-center justify-center">${item.id}</span>
+          </div>
+          <div class="w-24 h-24 bg-white rounded-2xl border border-[#e3f2fd] p-2">
+            ${getEmotionSVG(item.type, '#ffe8cc')}
+          </div>
+          <div class="flex items-center gap-2 w-full">
+            <span class="text-base text-[#5f3dc4] shrink-0 uppercase">I'M</span>
+            <input type="text" value="${val}" placeholder="..."
+              oninput="writeEx2Answers[${item.id}] = this.value.toUpperCase()"
+              class="w-full text-center px-2 py-1.5 rounded-xl border-2 border-[#9775fa] bg-white text-[#183a5a] text-base focus:border-[#5f3dc4] focus:outline-none uppercase" />
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderWriteEx3() {
+      const listDiv = document.getElementById('write-ex3-list');
+      if (!listDiv) return;
+      listDiv.innerHTML = '';
+
+      writeEx3Items.forEach(item => {
+        const val = writeEx3Answers[item.id] || '';
+        const card = document.createElement('div');
+        card.className = 'bg-[#f8fbff] border-2 border-b-[5px] border-[#bfe0fc] rounded-[22px] p-4 flex flex-col items-center gap-3';
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="w-7 h-7 rounded-lg bg-[#f3f0ff] border-2 border-[#9775fa] text-[#5f3dc4] text-sm flex items-center justify-center">${item.id}</span>
+            <span class="bg-white border-2 border-[#bfe0fc] rounded-2xl px-3.5 py-1.5 text-base sm:text-lg text-[#183a5a] uppercase">${item.question}</span>
+          </div>
+          <div class="w-24 h-24 bg-white rounded-2xl border border-[#e3f2fd] p-2">
+            ${getEmotionSVG(item.type, '#ffe8cc')}
+          </div>
+          <input type="text" value="${val}" placeholder="ES. YES, I AM. / NO, I'M NOT."
+            oninput="writeEx3Answers[${item.id}] = this.value.toUpperCase()"
+            class="w-full text-center px-3 py-2 rounded-xl border-2 border-[#9775fa] bg-white text-[#183a5a] text-base focus:border-[#5f3dc4] focus:outline-none uppercase" />
+        `;
+        listDiv.appendChild(card);
+      });
+    }
+
+    function submitWritingTest() {
+      stopAllSpeech();
+      const student = getStudentInfo();
+      if (!student) return;
+
+      let score1 = 0;
+      let ex1Html = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">1. CROSSWORD (10 PUNTI)</div>
+        <div class="review-grid-ex1 grid grid-cols-2 sm:grid-cols-5 gap-2 text-sm">`;
+
+      writeEx1Items.forEach(item => {
+        const userAns = normalizeEnglishText(writeEx1Answers[item.id]);
+        const isCorrect = userAns === item.word;
+        if (isCorrect) score1++;
+        ex1Html += `
+          <div class="review-item-pill p-2 rounded-xl border ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'} uppercase">
+            ${isCorrect ? '✅' : '❌'} N.${item.id}: ${userAns ? userAns.toUpperCase() : '-'} (${item.word.toUpperCase()})
+          </div>`;
+      });
+      ex1Html += `</div></div>`;
+
+      let score2 = 0;
+      let ex2Html = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">2. COMPLETE (6 PUNTI)</div>
+        <div class="review-grid-ex3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">`;
+
+      writeEx2Items.forEach(item => {
+        const userAns = normalizeEnglishText(writeEx2Answers[item.id]);
+        const isCorrect = userAns === item.expected || userAns === `i'm ${item.expected}` || userAns === `i am ${item.expected}`;
+        if (isCorrect) score2++;
+        ex2Html += `
+          <div class="review-item-pill p-2 rounded-xl border ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'} uppercase">
+            ${isCorrect ? '✅' : '❌'} N.${item.id}: ${userAns ? userAns.toUpperCase() : '-'} (${item.expected.toUpperCase()})
+          </div>`;
+      });
+      ex2Html += `</div></div>`;
+
+      let score3 = 0;
+      let ex3Html = `<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3">
+        <div class="review-block-title text-base text-[#183a5a] mb-2 uppercase">3. ANSWER (2 PUNTI)</div>
+        <div class="review-grid-ex2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">`;
+
+      writeEx3Items.forEach(item => {
+        const userAns = normalizeEnglishText(writeEx3Answers[item.id]);
+        const isCorrect = item.accepted.includes(userAns);
+        if (isCorrect) score3++;
+        ex3Html += `
+          <div class="review-item-pill p-2 rounded-xl border ${isCorrect ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]' : 'bg-[#fdeeee] border-[#e06c75] text-[#9c3838]'} uppercase">
+            ${isCorrect ? '✅' : '❌'} ${item.question}: ${userAns ? userAns.toUpperCase() : '-'} (${item.displayCorrect.toUpperCase()})
+          </div>`;
+      });
+      ex3Html += `</div></div>`;
+
+      const totalCorrect = score1 + score2 + score3;
+      const maxScore = 18;
+      const errorsCount = maxScore - totalCorrect;
+      const votoDecimi = calculateGrade10(totalCorrect, maxScore);
+      const evaluation = getItalianGradeEvaluation(votoDecimi);
+
+      document.getElementById('res-title-text').textContent = 'WRITING COMPLETATO!';
+      document.getElementById('res-subtitle-text').textContent = 'ECCO LA TUA VALUTAZIONE IN DECIMI PER LA PROVA DI WRITING.';
+
+      const partialGrid = document.getElementById('res-partial-grid');
+      partialGrid.className = 'res-partial-grid grid grid-cols-3 gap-3 mb-5';
+      document.getElementById('score-card-3').classList.remove('hidden');
+      document.getElementById('score-card-4').classList.add('hidden');
+
+      document.getElementById('score-label-1').textContent = '1. CROSSWORD';
+      document.getElementById('score-ex1').textContent = `${score1} / 10`;
+      document.getElementById('score-label-2').textContent = '2. COMPLETE';
+      document.getElementById('score-ex2').textContent = `${score2} / 6`;
+      document.getElementById('score-label-3').textContent = '3. ANSWER';
+      document.getElementById('score-ex3').textContent = `${score3} / 2`;
+
+      renderFinalResultsScreen({
+        student,
+        abilita: 'WRITING',
+        votoDecimi,
+        evaluation,
+        totalCorrect,
+        maxScore,
+        errorsCount,
+        reviewHtml: ex1Html + ex2Html + ex3Html
+      });
+    }
+
+    // =========================================================
+    // 9. NAVIGAZIONE TRA LE 4 ABILITÀ & SCHERMATA RISULTATI
+    // =========================================================
+    function hideAllMainViews() {
+      document.getElementById('screen-hub').classList.add('hidden');
+      document.getElementById('skill-section-listening').classList.add('hidden');
+      document.getElementById('skill-section-speaking').classList.add('hidden');
+      document.getElementById('skill-section-reading').classList.add('hidden');
+      document.getElementById('skill-section-writing').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('full-print-sheet').classList.add('hidden');
+    }
+
+    function goToSkillHub(focusInput = false) {
+      stopAllSpeech();
+      playPopSound();
+      activeSkillCategory = null;
+      hideAllMainViews();
+      document.getElementById('screen-hub').classList.remove('hidden');
+      document.getElementById('active-skill-pill').classList.add('hidden');
+      document.getElementById('app-main-title').textContent = 'UNIT 2: ENGLISH SKILLS TEST';
+      updateHubCardsLockState();
+      if (focusInput) {
+        setTimeout(() => document.getElementById('input-nome').focus(), 50);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSkillCategory(categoryName) {
+      const student = getStudentInfo();
+      if (!student) {
+        goToSkillHub(true);
+        return;
+      }
+
+      if (isSkillSubmittedForCurrentStudent(categoryName)) {
+        openTeacherPinModal(`UNLOCK_SKILL_${categoryName}`);
+        return;
+      }
+
+      stopAllSpeech();
+      playPopSound();
+      activeSkillCategory = categoryName;
+      hideAllMainViews();
+
+      const pill = document.getElementById('active-skill-pill');
+      pill.classList.remove('hidden');
+      pill.textContent = `🏠 ${categoryName} • CAMBIA`;
+      document.getElementById('app-main-title').textContent = `UNIT 2 • ${categoryName}`;
+
+      if (categoryName === 'LISTENING') {
+        document.getElementById('skill-section-listening').classList.remove('hidden');
+        updateAllListeningAudioControls();
+        goToStep(1);
+      } else if (categoryName === 'SPEAKING') {
+        document.getElementById('skill-section-speaking').classList.remove('hidden');
+        renderSpeakingSection();
+      } else if (categoryName === 'READING') {
+        document.getElementById('skill-section-reading').classList.remove('hidden');
+        renderReadEx1();
+        renderReadEx2();
+        goToReadingStep(1);
+      } else if (categoryName === 'WRITING') {
+        document.getElementById('skill-section-writing').classList.remove('hidden');
+        renderWriteEx1();
+        renderWriteEx2();
+        renderWriteEx3();
+        goToWritingStep(1);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncStudentInputs(persistToPC = true) {
+      const nome = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const cognome = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const classe = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+
+      if (persistToPC) saveAssignedStudentToPC(nome, cognome, classe);
+
+      const badge = document.getElementById('student-badge');
+      const badgeText = document.getElementById('student-badge-text');
+
+      if (nome || cognome) {
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        badgeText.textContent = `${cognome} ${nome} (${classe || '-'})`;
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('flex');
+      }
+
+      if (nome && cognome && classe) document.getElementById('hub-error').classList.add('hidden');
+      updateHubCardsLockState();
+    }
+
+    function getStudentInfo() {
+      const nomeInput = document.getElementById('input-nome');
+      const cognomeInput = document.getElementById('input-cognome');
+      const classeInput = document.getElementById('input-classe');
+
+      const nome = (nomeInput.value || '').trim().toUpperCase();
+      const cognome = (cognomeInput.value || '').trim().toUpperCase();
+      const classe = (classeInput.value || '').trim().toUpperCase();
+
+      if (!nome || !cognome || !classe) {
+        document.getElementById('hub-error').classList.remove('hidden');
+        return null;
+      }
+
+      nomeInput.value = nome;
+      cognomeInput.value = cognome;
+      classeInput.value = classe;
+      syncStudentInputs(true);
+      return { nome, cognome, classe };
+    }
+
+    function goToStep(stepNum) {
+      stopAllSpeech();
+      playPopSound();
+
+      [1, 2, 3].forEach(n => {
+        const sec = document.getElementById(`step-${n}`);
+        const btn = document.getElementById(`tab-btn-${n}`);
+        if (!sec || !btn) return;
+        if (n === stepNum) {
+          sec.classList.remove('hidden');
+          btn.className = 'btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer';
+          btn.querySelector('span:first-child').className = 'bg-white text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+          btn.querySelector('span:first-child').className = 'bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderFinalResultsScreen({ student, abilita, votoDecimi, evaluation, totalCorrect, maxScore, errorsCount, reviewHtml }) {
+      sessionSubmittedSkills[abilita] = true;
+      teacherUnlockedSkills[abilita] = false;
+
+      const updatedStudentRecord = saveStudentSkillGrade({
+        cognome: student.cognome,
+        nome: student.nome,
+        classe: student.classe,
+        abilita,
+        votoDecimi,
+        reviewHtml,
+        rawScoreText: `${totalCorrect}/${maxScore}`
+      });
+
+      const key = `${student.cognome}|${student.nome}|${student.classe}`;
+      if (!currentStudentSkillDetails[key]) currentStudentSkillDetails[key] = {};
+      currentStudentSkillDetails[key][abilita] = {
+        votoDecimi,
+        reviewHtml,
+        rawScoreText: `${totalCorrect}/${maxScore}`
+      };
+
+      updateHubCardsLockState();
+
+      const nowStr = new Date().toLocaleDateString('it-IT');
+      document.getElementById('student-summary-banner').innerHTML = `
+        <div><strong>ALUNNO:</strong> ${student.cognome} ${student.nome}</div>
+        <div><strong>CLASSE:</strong> ${student.classe} &nbsp;•&nbsp; <strong>DATA:</strong> ${nowStr}</div>
+        <div><strong>ABILITÀ:</strong> ${abilita}</div>
+      `;
+
+      const gradeBox = document.getElementById('final-grade-box');
+      gradeBox.className = `md:col-span-6 ${evaluation.bgClass} border-2 ${evaluation.borderClass} rounded-2xl p-4 flex flex-col items-center justify-center text-center`;
+      document.getElementById('final-grade-value').className = `text-3xl sm:text-4xl ${evaluation.textColor} mt-0.5`;
+      document.getElementById('final-grade-value').textContent = `${votoDecimi} / 10`;
+      document.getElementById('final-grade-label').className = `text-xl sm:text-2xl ${evaluation.textColor} uppercase mt-0.5`;
+      document.getElementById('final-grade-label').textContent = evaluation.label;
+      document.getElementById('final-raw-errors').className = `text-xs sm:text-sm ${evaluation.textColor} mt-1`;
+      document.getElementById('final-raw-errors').textContent = `${totalCorrect} SU ${maxScore} PUNTI • ${errorsCount} ERRORI`;
+
+      document.getElementById('detailed-review').innerHTML = reviewHtml;
+
+      hideAllMainViews();
+      document.getElementById('screen-results').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const syncPayload = {
+        unit: 'Unit 2',
+        cognome: updatedStudentRecord.cognome,
+        nome: updatedStudentRecord.nome,
+        classe: updatedStudentRecord.classe,
+        abilita,
+        listening: updatedStudentRecord.listening !== '' ? updatedStudentRecord.listening : '',
+        speaking: updatedStudentRecord.speaking !== '' ? updatedStudentRecord.speaking : '',
+        reading: updatedStudentRecord.reading !== '' ? updatedStudentRecord.reading : '',
+        writing: updatedStudentRecord.writing !== '' ? updatedStudentRecord.writing : '',
+        mediaTotale: updatedStudentRecord.mediaTotale !== null ? updatedStudentRecord.mediaTotale : ''
+      };
+      lastSubmittedPayload = syncPayload;
+      sendResultsToGoogleSheet(syncPayload);
+    }
+
+    // =========================================================
+    // 10. STAMPA UNIFICATA DI TUTTI I RISULTATI (MAX 2 PAGINE A4)
+    // =========================================================
+    function buildCompactPrintHtmlForSkill(skillName, savedSkillObj) {
+      if (savedSkillObj && savedSkillObj.reviewHtml) {
+        return savedSkillObj.reviewHtml
+          .replace(/review-block-title/g, 'fp-ex-title')
+          .replace(/review-block/g, 'fp-ex-group')
+          .replace(/review-grid-ex1/g, 'fp-grid-5')
+          .replace(/review-grid-ex2/g, 'fp-grid-2')
+          .replace(/review-grid-ex3/g, 'fp-grid-3')
+          .replace(/review-item-pill/g, 'fp-pill');
+      }
+      return '';
+    }
+
+    function printAllSkillsSummary() {
+      const student = getStudentInfo();
+      if (!student) {
+        goToSkillHub(true);
+        return;
+      }
+
+      const records = loadClassRecords();
+      const rec = records.find(r => r.cognome === student.cognome && r.nome === student.nome && r.classe === student.classe) || {
+        cognome: student.cognome,
+        nome: student.nome,
+        classe: student.classe,
+        listening: '',
+        speaking: '',
+        reading: '',
+        writing: '',
+        mediaTotale: null,
+        details: {}
+      };
+
+      const key = `${student.cognome}|${student.nome}|${student.classe}`;
+      const memDetails = currentStudentSkillDetails[key] || {};
+      const storedDetails = rec.details || {};
+      const mergedDetails = { ...storedDetails, ...memDetails };
+
+      const nowStr = new Date().toLocaleDateString('it-IT');
+      const avgVal = computeStudentAverage(rec);
+      const avgEval = avgVal !== null ? getItalianGradeEvaluation(Math.round(avgVal)) : null;
+
+      const skillCardsData = [
+        { title: 'LISTENING', icon: '🎧', val: rec.listening, bg: 'bg-[#e7f5ff] border-[#339af0]' },
+        { title: 'SPEAKING', icon: '🗣️', val: rec.speaking, bg: 'bg-[#fff9db] border-[#fcc419]' },
+        { title: 'READING', icon: '📖', val: rec.reading, bg: 'bg-[#e3f7ed] border-[#52b080]' },
+        { title: 'WRITING', icon: '✏️', val: rec.writing, bg: 'bg-[#f3f0ff] border-[#9775fa]' }
+      ];
+
+      let gradesCardsHtml = '';
+      skillCardsData.forEach(sc => {
+        const hasVal = sc.val !== '' && sc.val !== null && sc.val !== undefined;
+        const ev = hasVal ? getItalianGradeEvaluation(Number(sc.val)) : null;
+        gradesCardsHtml += `
+          <div class="fp-grade-card border-2 ${sc.bg} rounded-2xl p-3 text-center">
+            <div class="text-xs text-[#183a5a] uppercase">${sc.icon} ${sc.title}</div>
+            <div class="text-2xl text-[#183a5a] mt-0.5">${hasVal ? `${sc.val} / 10` : '—'}</div>
+            <div class="text-xs ${ev ? ev.textColor : 'text-[#64748b]'} uppercase mt-0.5">${ev ? ev.label : 'NON SVOLTA'}</div>
+          </div>
+        `;
+      });
+
+      gradesCardsHtml += `
+        <div class="fp-grade-card border-2 ${avgEval ? `${avgEval.bgClass} ${avgEval.borderClass}` : 'bg-[#f8fbff] border-[#bfe0fc]'} rounded-2xl p-3 text-center">
+          <div class="text-xs text-[#183a5a] uppercase">🏆 MEDIA TOTALE</div>
+          <div class="text-2xl ${avgEval ? avgEval.textColor : 'text-[#183a5a]'} mt-0.5">${avgVal !== null ? `${avgVal} / 10` : '—'}</div>
+          <div class="text-xs ${avgEval ? avgEval.textColor : 'text-[#64748b]'} uppercase mt-0.5">${avgEval ? avgEval.label : 'IN CORSO'}</div>
+        </div>
+      `;
+
+      const orderedSkills = ['LISTENING', 'SPEAKING', 'READING', 'WRITING'];
+      let completedBlocksHtml = '';
+      let renderedCount = 0;
+
+      orderedSkills.forEach(sk => {
+        const fieldMap = { LISTENING: rec.listening, SPEAKING: rec.speaking, READING: rec.reading, WRITING: rec.writing };
+        const gradeVal = fieldMap[sk];
+        const hasGrade = gradeVal !== '' && gradeVal !== null && gradeVal !== undefined;
+        const detObj = mergedDetails[sk];
+
+        if (hasGrade || detObj) {
+          const ev = hasGrade ? getItalianGradeEvaluation(Number(gradeVal)) : null;
+          const breakClass = renderedCount === 2 ? 'fp-page-break' : '';
+          renderedCount++;
+
+          completedBlocksHtml += `
+            <div class="fp-skill-block ${breakClass} bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-3">
+              <div class="fp-skill-header flex items-center justify-between text-base text-[#183a5a] mb-2 uppercase">
+                <span>📌 ${sk} ${detObj && detObj.rawScoreText ? `(${detObj.rawScoreText} PUNTI)` : ''}</span>
+                <span class="${ev ? ev.textColor : ''}">${hasGrade ? `VOTO: ${gradeVal} / 10 (${ev.label})` : ''}</span>
+              </div>
+              <div class="space-y-1.5">${buildCompactPrintHtmlForSkill(sk, detObj)}</div>
+            </div>
+          `;
+        }
+      });
+
+      if (!completedBlocksHtml) {
+        completedBlocksHtml = `<div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl p-4 text-center text-sm text-[#8a6100] uppercase">NESSUNA ABILITÀ ANCORA CONSEGNATA PER QUESTO ALUNNO. SVOLGI E CONSEGNA ALMENO UNA SEZIONE PRIMA DI STAMPARE.</div>`;
+      }
+
+      const sheetEl = document.getElementById('full-print-sheet');
+      sheetEl.innerHTML = `
+        <div class="fp-header flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#bfe0fc] pb-3 mb-4">
+          <div>
+            <div class="text-xs text-[#1c7ed6] uppercase">INGLESE • CLASSE 2ª PRIMARIA • UNIT 2</div>
+            <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">SCHEDA RIEPILOGATIVA GENERALE: ${student.cognome} ${student.nome} (CLASSE ${student.classe})</h2>
+          </div>
+          <div class="text-xs sm:text-sm text-[#183a5a] uppercase">DATA STAMPA: ${nowStr}</div>
+        </div>
+        <div class="fp-grades-grid grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">${gradesCardsHtml}</div>
+        <div class="fp-signature-box bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#183a5a] uppercase">
+          <div>FIRMA DOCENTE: _____________________________</div>
+          <div>FIRMA GENITORE: _____________________________</div>
+        </div>
+        <div>${completedBlocksHtml}</div>
+        <div class="no-print mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="window.print()" class="btn-kids bg-[#339af0] border-b-[5px] border-[#1c7ed6] text-white text-lg px-6 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase"><span>🖨️</span><span>AVVIA STAMPA SU FOGLIO A4</span></button>
+          <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] text-lg px-6 py-3 rounded-2xl flex items-center gap-2 cursor-pointer uppercase"><span>⬅️</span><span>TORNA AL MENU ABILITÀ</span></button>
+        </div>
+      `;
+
+      hideAllMainViews();
+      sheetEl.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => window.print(), 250);
+    }
+
+    // =========================================================
+    // 11. INVIO AL FOGLIO GOOGLE & REGISTRO CLASSE (5 RISULTATI)
+    // =========================================================
+    async function sendResultsToGoogleSheet(payload) {
+      const sheetUrl = getGoogleSheetUrl();
+      const banner = document.getElementById('cloud-sync-banner');
+      const textEl = document.getElementById('cloud-sync-text');
+      const retryBtn = document.getElementById('btn-retry-sync');
+
+      banner.className = 'no-print mb-5 rounded-2xl border-2 px-4 py-3 text-sm sm:text-base flex flex-wrap items-center justify-between gap-2 bg-[#f4faff] border-[#bfe0fc] text-[#183a5a]';
+      textEl.textContent = '☁️ SALVATAGGIO SUL FOGLIO GOOGLE IN CORSO...';
+      retryBtn.classList.add('hidden');
+
+      try {
+        await fetch(sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        banner.className = 'no-print mb-5 rounded-2xl border-2 px-4 py-3 text-sm sm:text-base flex flex-wrap items-center justify-between gap-2 bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]';
+        textEl.textContent = `✅ VOTO DI ${payload.abilita} INVIATO AL FOGLIO GOOGLE (UNIT 2)!`;
+      } catch (err) {
+        banner.className = 'no-print mb-5 rounded-2xl border-2 px-4 py-3 text-sm sm:text-base flex flex-wrap items-center justify-between gap-2 bg-[#fdeeee] border-[#e06c75] text-[#9c3838]';
+        textEl.textContent = '⚠️ OFFLINE: SALVATO IN MEMORIA LOCALE. RICONNETTI E RIPROVA.';
+        retryBtn.classList.remove('hidden');
+      }
+    }
+
+    function retryLastCloudSync() {
+      if (lastSubmittedPayload) sendResultsToGoogleSheet(lastSubmittedPayload);
+    }
+
+    function saveGoogleSheetUrl() {
+      const inp = document.getElementById('input-google-sheet-url');
+      const url = (inp.value || '').trim();
+      try {
+        if (url) localStorage.setItem(SHEET_URL_STORAGE_KEY, url);
+        else {
+          localStorage.removeItem(SHEET_URL_STORAGE_KEY);
+          inp.value = DEFAULT_GOOGLE_SHEET_URL;
+        }
+        updateSheetConfigBadge();
+        showSheetTestFeedback('✅ INDIRIZZO FOGLIO GOOGLE SALVATO!', true);
+      } catch (e) {}
+    }
+
+    async function testGoogleSheetConnection() {
+      const url = getGoogleSheetUrl();
+      showSheetTestFeedback('⏳ INVIO RIGA DI PROVA AL FOGLIO GOOGLE...', true);
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            unit: 'Unit 2',
+            cognome: 'TEST',
+            nome: 'CONNESSIONE',
+            classe: '2A',
+            abilita: 'TEST',
+            listening: 10,
+            speaking: 9,
+            reading: 8,
+            writing: 9,
+            mediaTotale: 9
+          })
+        });
+        showSheetTestFeedback('✅ RICHIESTA INVIATA! CONTROLLA LA RIGA DI PROVA SUL FOGLIO GOOGLE (UNIT 2).', true);
+      } catch (e) {
+        showSheetTestFeedback('❌ ERRORE DI RETE: CONTROLLA LA CONNESSIONE INTERNET.', false);
+      }
+    }
+
+    function showSheetTestFeedback(msg, isOk) {
+      const el = document.getElementById('sheet-test-feedback');
+      el.textContent = msg;
+      el.className = isOk
+        ? 'mt-2 text-xs px-3 py-1.5 rounded-xl uppercase bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c]'
+        : 'mt-2 text-xs px-3 py-1.5 rounded-xl uppercase bg-[#fdeeee] border border-[#e06c75] text-[#9c3838]';
+      el.classList.remove('hidden');
+    }
+
+    function updateSheetConfigBadge() {
+      const badge = document.getElementById('sheet-config-badge');
+      badge.textContent = 'COLLEGATO';
+      badge.className = 'text-xs px-2.5 py-0.5 rounded-lg bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] uppercase';
+    }
+
+    function loadClassRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveStudentSkillGrade({ cognome, nome, classe, abilita, votoDecimi, reviewHtml, rawScoreText }) {
+      const records = loadClassRecords();
+      const idx = records.findIndex(r => r.cognome === cognome && r.nome === nome && r.classe === classe);
+
+      let rec = idx >= 0
+        ? records[idx]
+        : { cognome, nome, classe, listening: '', speaking: '', reading: '', writing: '', mediaTotale: null, details: {} };
+
+      if (!rec.details) rec.details = {};
+      if (reviewHtml) rec.details[abilita] = { votoDecimi, reviewHtml, rawScoreText: rawScoreText || '' };
+
+      if (abilita === 'LISTENING') rec.listening = votoDecimi;
+      if (abilita === 'SPEAKING') rec.speaking = votoDecimi;
+      if (abilita === 'READING') rec.reading = votoDecimi;
+      if (abilita === 'WRITING') rec.writing = votoDecimi;
+
+      rec.mediaTotale = computeStudentAverage(rec);
+      rec.updatedAt = new Date().toLocaleString('it-IT');
+
+      if (idx >= 0) records[idx] = rec;
+      else records.push(rec);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {}
+
+      return rec;
+    }
+
+    function openTeacherModal() {
+      stopAllSpeech();
+      document.getElementById('input-google-sheet-url').value = getGoogleSheetUrl();
+      updateSheetConfigBadge();
+      document.getElementById('sheet-test-feedback').classList.add('hidden');
+      renderTeacherTable();
+      document.getElementById('teacher-modal-backdrop').classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacher-modal-backdrop').classList.add('hidden');
+      clearArmed = false;
+      document.getElementById('btn-clear-class-text').textContent = 'SVUOTA REGISTRO LOCALE (FINE ANNO)';
+    }
+
+    function renderTeacherTable() {
+      const records = loadClassRecords().sort((a, b) => a.cognome.localeCompare(b.cognome));
+      const tbody = document.getElementById('class-records-tbody');
+      const statsRow = document.getElementById('class-stats-row');
+
+      const totalStudents = records.length;
+      const validAverages = records.map(r => computeStudentAverage(r)).filter(v => v !== null);
+      const classAvg = validAverages.length > 0 ? (validAverages.reduce((a, b) => a + b, 0) / validAverages.length).toFixed(1) : '0.0';
+      const complete4Count = records.filter(r => r.listening !== '' && r.speaking !== '' && r.reading !== '' && r.writing !== '').length;
+      const sufficientCount = validAverages.filter(v => v >= 6).length;
+
+      statsRow.innerHTML = `
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 text-center"><div class="text-xs text-[#1c7ed6] uppercase">ALUNNI REGISTRATI</div><div class="text-2xl text-[#183a5a]">${totalStudents}</div></div>
+        <div class="bg-[#e3f7ed] border-2 border-[#52b080] rounded-2xl p-3 text-center"><div class="text-xs text-[#1b5e3c] uppercase">MEDIA CLASSE (/10)</div><div class="text-2xl text-[#1b5e3c]">${classAvg}</div></div>
+        <div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl p-3 text-center"><div class="text-xs text-[#8a6100] uppercase">4 PROVE COMPLETE</div><div class="text-2xl text-[#8a6100]">${complete4Count}</div></div>
+        <div class="bg-[#f3f0ff] border-2 border-[#9775fa] rounded-2xl p-3 text-center"><div class="text-xs text-[#5f3dc4] uppercase">SUFFICIENTI (≥ 6)</div><div class="text-2xl text-[#5f3dc4]">${sufficientCount}</div></div>
+      `;
+
+      if (records.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-[#1c7ed6] text-base uppercase">NESSUNA VERIFICA SALVATA SU QUESTO PC.</td></tr>`;
+        return;
+      }
+
+      const formatCellBadge = (val) => {
+        if (val === '' || val === null || val === undefined) return `<span class="text-[#94a3b8]">—</span>`;
+        const num = Number(val);
+        const ev = getItalianGradeEvaluation(Math.round(num));
+        return `<span class="inline-block px-2 py-0.5 rounded-lg border text-xs ${ev.badgeBg}">${num}</span>`;
+      };
+
+      tbody.innerHTML = records.map(r => {
+        const avg = computeStudentAverage(r);
+        return `
+          <tr class="border-b border-[#e3f2fd] hover:bg-[#f8fbff]">
+            <td class="p-2.5 uppercase">${r.cognome}</td>
+            <td class="p-2.5 uppercase">${r.nome}</td>
+            <td class="p-2.5 uppercase">${r.classe}</td>
+            <td class="p-2.5 text-center">${formatCellBadge(r.listening)}</td>
+            <td class="p-2.5 text-center">${formatCellBadge(r.speaking)}</td>
+            <td class="p-2.5 text-center">${formatCellBadge(r.reading)}</td>
+            <td class="p-2.5 text-center">${formatCellBadge(r.writing)}</td>
+            <td class="p-2.5 text-center">${formatCellBadge(avg)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportClassCSV() {
+      const records = loadClassRecords().sort((a, b) => a.cognome.localeCompare(b.cognome));
+      let csv = 'COGNOME;NOME;CLASSE;LISTENING (/10);SPEAKING (/10);READING (/10);WRITING (/10);MEDIA TOTALE (/10)\n';
+      records.forEach(r => {
+        const avg = computeStudentAverage(r);
+        const avgStr = avg !== null ? String(avg).replace('.', ',') : '';
+        csv += `"${r.cognome}";"${r.nome}";"${r.classe}";"${r.listening !== '' ? r.listening : ''}";"${r.speaking !== '' ? r.speaking : ''}";"${r.reading !== '' ? r.reading : ''}";"${r.writing !== '' ? r.writing : ''}";"${avgStr}"\n`;
+      });
+
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Registro_Inglese_Unit2_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function printClassReport() {
+      window.print();
+    }
+
+    let clearArmed = false;
+    function handleClearClassClick() {
+      const btnText = document.getElementById('btn-clear-class-text');
+      if (!clearArmed) {
+        clearArmed = true;
+        btnText.textContent = 'CONFERMA AZZERAMENTO PC (VOTI + ALUNNO)?';
+        setTimeout(() => {
+          clearArmed = false;
+          if (btnText) btnText.textContent = 'SVUOTA REGISTRO LOCALE (FINE ANNO)';
+        }, 4500);
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STUDENT_PROFILE_KEY);
+        currentStudentSkillDetails = {};
+        sessionSubmittedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+        teacherUnlockedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+        document.getElementById('input-nome').value = '';
+        document.getElementById('input-cognome').value = '';
+        document.getElementById('input-classe').value = '2A';
+        syncStudentInputs(false);
+        clearArmed = false;
+        btnText.textContent = 'SVUOTA REGISTRO LOCALE (FINE ANNO)';
+        renderTeacherTable();
+      }
+    }
+
+    // =========================================================
+    // 12. AVVIO APPLICAZIONE
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderEx1();
+      renderEx2();
+      renderEx3();
+      renderSpeakingSection();
+      renderReadEx1();
+      renderReadEx2();
+      renderWriteEx1();
+      renderWriteEx2();
+      renderWriteEx3();
+      restoreAssignedStudentFromPC();
+      updateAllListeningAudioControls();
+      updateHubCardsLockState();
+    });
+  </script>
+</body>
+</html>
