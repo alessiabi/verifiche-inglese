@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Unit 3 - English Skills Test (Classe 2ª)</title>
+
+  <!-- Google Fonts: Sniglet Regular (400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sniglet&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      font-family: 'Sniglet', Verdana, Arial, sans-serif !important;
+      font-weight: 400 !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #f0f8ff;
+      color: #183a5a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, strong, b, th, button, input, select, label, span, div, p, textarea {
+      font-weight: 400 !important;
+    }
+
+    .btn-kids {
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-kids:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .colourable-svg {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    .colourable-svg:hover {
+      filter: brightness(0.95);
+    }
+
+    .cw-cell {
+      width: 36px;
+      height: 36px;
+      text-align: center;
+      font-size: 1.05rem;
+      border: 2px solid #9775fa;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #183a5a;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .cw-cell:focus {
+      background: #fff3bf;
+      border-color: #fcc419;
+    }
+    .cw-empty {
+      width: 36px;
+      height: 36px;
+    }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-size: 0.6rem;
+      color: #5f3dc4;
+      pointer-events: none;
+    }
+
+    /* Stile a schermo per il riepilogo errori */
+    .review-block {
+      background: #ffffff;
+      border: 1.5px solid #bfe0fc;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .review-block-title {
+      font-size: 0.9rem;
+      color: #1c7ed6;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .review-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+    .review-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; }
+    .review-grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 6px; }
+    .review-item-pill {
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      border: 1.5px solid #bfe0fc;
+    }
+    .review-item-pill.ok { background: #e3f7ed; border-color: #52b080; color: #1b5e3c; }
+    .review-item-pill.ko { background: #fdeeee; border-color: #e06c75; color: #9c3838; }
+
+    /* Stampa riepilogativa compatta (fp-*) */
+    .fp-skill-card {
+      border: 1.5px solid #bfe0fc;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .fp-skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #e3f2fd;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #183a5a;
+      text-transform: uppercase;
+    }
+    .fp-ex-group {
+      margin-top: 6px;
+      border: 1px solid #d0ebff;
+      border-radius: 8px;
+      padding: 6px;
+      background: #f8fbff;
+    }
+    .fp-ex-title { font-size: 0.72rem; color: #1c7ed6; margin-bottom: 4px; text-transform: uppercase; }
+    .fp-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    .fp-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .fp-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .fp-pill {
+      font-size: 0.68rem;
+      padding: 2px 5px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      line-height: 1.2;
+    }
+    .fp-pill.ok { background: #e3f7ed; border-color: #52b080; color: #1b5e3c; }
+    .fp-pill.ko { background: #fdeeee; border-color: #e06c75; color: #9c3838; }
+
+    .fp-page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      .no-print { display: none !important; }
+      #main-shell { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      #screen-results:not(.hidden) {
+        border: 1.5px solid #bfe0fc !important;
+        border-radius: 14px !important;
+        padding: 8px 12px !important;
+        margin: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #full-print-sheet:not(.hidden) {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      .review-grid-2 { grid-template-columns: repeat(2, 1fr) !important; gap: 4px !important; }
+      .review-grid-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 4px !important; }
+      .review-grid-5 { grid-template-columns: repeat(5, 1fr) !important; gap: 4px !important; }
+      .review-block { padding: 6px 8px !important; margin-bottom: 6px !important; }
+      .review-item-pill { font-size: 0.68rem !important; padding: 3px 5px !important; }
+      .fp-skill-card { margin-bottom: 8px !important; padding: 8px 10px !important; }
+      .fp-ex-group { page-break-inside: avoid; break-inside: avoid; }
+      #teacher-modal-backdrop { position: static !important; background: transparent !important; padding: 0 !important; }
+      #teacher-modal-card { max-height: none !important; overflow: visible !important; border: 1.5px solid #bfe0fc !important; padding: 8px !important; }
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="no-print max-w-5xl mx-auto mb-3 bg-white rounded-[22px] border-2 border-[#bfe0fc] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <button type="button" onclick="goToSkillHub()" title="Torna alla scelta delle 4 abilità" class="w-10 h-10 rounded-2xl bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white flex items-center justify-center text-xl cursor-pointer btn-kids">
+        🇬🇧
+      </button>
+      <div>
+        <div class="text-xs text-[#1c7ed6] tracking-wide uppercase">
+          INGLESE • CLASSE 2ª PRIMARIA
+        </div>
+        <h1 id="app-main-title" class="text-base sm:text-xl text-[#183a5a] leading-tight uppercase">
+          UNIT 3: MY BODY &amp; MONSTERS
+        </h1>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <button type="button" id="active-skill-pill" onclick="goToSkillHub()" class="hidden btn-kids bg-[#e7f5ff] border-2 border-[#339af0] text-[#1c7ed6] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+        🏠 MENU ABILITÀ
+      </button>
+
+      <button type="button" id="student-badge" onclick="goToSkillHub(true)" title="Dati alunno della postazione" class="hidden btn-kids bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm items-center gap-1.5 cursor-pointer uppercase">
+        <span>👤</span>
+        <span id="student-badge-text">ALUNNO</span>
+      </button>
+
+      <button type="button" onclick="openFullPrintSheet()" title="Stampa scheda completa delle risposte di tutte le abilità" class="btn-kids bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+        🖨️ SCHEDA
+      </button>
+
+      <button type="button" id="btn-speed" onclick="toggleSpeechSpeed()" title="Cambia velocità voce inglese" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+        🔊 1.0X
+      </button>
+
+      <button type="button" onclick="openTeacherPinModal('REGISTER')" title="Area riservata docente" class="btn-kids bg-[#f8fbff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+        🔐
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="main-shell" class="max-w-5xl mx-auto">
+
+    <!-- SCHERMATA 0: HUB -->
+    <section id="screen-hub" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+      <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-[20px] p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎒</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">I TUOI DATI (POSTAZIONE ASSEGNATA)</h2>
+          </div>
+          <span class="text-xs sm:text-sm text-[#1c7ed6] bg-white border border-[#bfe0fc] px-3 py-1 rounded-xl">
+            SALVATI IN AUTOMATICO SU QUESTO PC
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="input-nome" class="block text-sm text-[#183a5a] mb-1 uppercase">NOME *</label>
+            <input type="text" id="input-nome" placeholder="ES. GIULIA" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+          <div>
+            <label for="input-cognome" class="block text-sm text-[#183a5a] mb-1 uppercase">COGNOME *</label>
+            <input type="text" id="input-cognome" placeholder="ES. ROSSI" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+          <div>
+            <label for="input-classe" class="block text-sm text-[#183a5a] mb-1 uppercase">CLASSE *</label>
+            <input type="text" id="input-classe" value="2A" placeholder="ES. 2A" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+        </div>
+
+        <div id="hub-error" class="hidden mt-3 bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2 rounded-2xl text-sm text-center uppercase">
+          ⚠️ SCRIVI IL TUO NOME, COGNOME E CLASSE PRIMA DI APRIRE UNA SEZIONE!
+        </div>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">SCEGLI L'ABILITÀ DA SVOLGERE</h2>
+        <p class="text-sm text-[#1c7ed6]">OGNI ABILITÀ VIENE VALUTATA IN DECIMI (0 – 10). UNA VOLTA CONSEGNATA, È SBLOCCABILE SOLO DAL DOCENTE.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" id="hub-card-LISTENING" onclick="openSkillCategory('LISTENING')" class="btn-kids text-left bg-[#e7f5ff] hover:bg-[#d0ebff] border-2 border-b-[6px] border-[#339af0] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#339af0] text-white flex items-center justify-center text-3xl shrink-0">🎧</div>
+            <div>
+              <div class="text-xs text-[#1c7ed6] uppercase">ABILITÀ 1 • 4 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">LISTENING</div>
+              <div id="hub-sub-LISTENING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">ASCOLTA, NUMERA, COLORA E TRUE/FALSE</div>
+            </div>
+          </div>
+          <span id="hub-badge-LISTENING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-SPEAKING" onclick="openSkillCategory('SPEAKING')" class="btn-kids text-left bg-[#fff9db] hover:bg-[#fff3bf] border-2 border-b-[6px] border-[#fcc419] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#fcc419] text-[#183a5a] flex items-center justify-center text-3xl shrink-0">🗣️</div>
+            <div>
+              <div class="text-xs text-[#b07d00] uppercase">ABILITÀ 2 • 12 DOMANDE ORALI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">SPEAKING</div>
+              <div id="hub-sub-SPEAKING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">OSSERVA I MOSTRI E RISPONDI ALLE DOMANDE</div>
+            </div>
+          </div>
+          <span id="hub-badge-SPEAKING" class="bg-[#fcc419] text-[#183a5a] text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-READING" onclick="openSkillCategory('READING')" class="btn-kids text-left bg-[#e3f7ed] hover:bg-[#d3f9d8] border-2 border-b-[6px] border-[#52b080] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#40c057] text-white flex items-center justify-center text-3xl shrink-0">📖</div>
+            <div>
+              <div class="text-xs text-[#1b5e3c] uppercase">ABILITÀ 3 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">READING</div>
+              <div id="hub-sub-READING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">MATCH, BUILD THE MONSTER AND TRUE/FALSE</div>
+            </div>
+          </div>
+          <span id="hub-badge-READING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-WRITING" onclick="openSkillCategory('WRITING')" class="btn-kids text-left bg-[#f3f0ff] hover:bg-[#e5dbff] border-2 border-b-[6px] border-[#9775fa] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#845ef7] text-white flex items-center justify-center text-3xl shrink-0">✏️</div>
+            <div>
+              <div class="text-xs text-[#5f3dc4] uppercase">ABILITÀ 4 • 2 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">WRITING</div>
+              <div id="hub-sub-WRITING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">DESCRIVI I MOSTRI E CRUCIVERBA</div>
+            </div>
+          </div>
+          <span id="hub-badge-WRITING" class="bg-[#845ef7] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">APRI ➡️</span>
+        </button>
+      </div>
+
+      <!-- PULSANTE STAMPA TUTTE LE RISPOSTE NELLA HOME -->
+      <div class="mt-5 pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="openFullPrintSheet()" class="btn-kids bg-[#339af0] hover:bg-[#228be6] border-2 border-b-[5px] border-[#1c7ed6] text-white text-base sm:text-lg px-7 py-3.5 rounded-2xl cursor-pointer uppercase flex items-center gap-2">
+          <span>🖨️</span>
+          <span>STAMPA TUTTE LE RISPOSTE (SCHEDA COMPLETA)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 1: LISTENING (4 ESERCIZI - 27 PUNTI)
+         ========================================================= -->
+    <div id="skill-section-listening" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎧</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: LISTENING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <nav class="no-print grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+        <button type="button" id="tab-btn-1" onclick="goToStep(1)" class="btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer">
+          <span class="bg-white text-[#1c7ed6] w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span><span>BODY (1–10)</span>
+        </button>
+        <button type="button" id="tab-btn-2" onclick="goToStep(2)" class="btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span><span>WHO? (1–6)</span>
+        </button>
+        <button type="button" id="tab-btn-3" onclick="goToStep(3)" class="btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-6 h-6 rounded-full flex items-center justify-center text-sm">3</span><span>COLOUR</span>
+        </button>
+        <button type="button" id="tab-btn-4" onclick="goToStep(4)" class="btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-6 h-6 rounded-full flex items-center justify-center text-sm">4</span><span>TRUE / FALSE</span>
+        </button>
+      </nav>
+
+      <!-- L1 A1 -->
+      <section id="step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LISTEN AND NUMBER (1–10).</h2>
+              <p class="text-sm text-[#1c7ed6]">ASCOLTA L'AUDIO (MAX 2 VOLTE) E NUMERA LE PARTI DEL CORPO.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex1" onclick="playAllEx1()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+              <span>🔊</span><span>ASCOLTA TUTTO (2 RIMASTI)</span>
+            </button>
+            <button type="button" id="btn-unlock-ex1" onclick="openTeacherPinModal('UNLOCK_EX1')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs cursor-pointer uppercase">🔓 +1 ASCOLTO</button>
+          </div>
+        </div>
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm text-[#183a5a] uppercase">🔢 SCEGLI IL NUMERO DA INSERIRE:</span>
+            <span id="ex1-active-hint" class="text-xs sm:text-sm bg-[#339af0] text-white px-3 py-1 rounded-xl uppercase">NUMERO ATTIVO: 1</span>
+          </div>
+          <div id="ex1-audio-bar" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+        </div>
+        <div id="ex1-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer uppercase">VAI ALL'ESERCIZIO 2 ➡️</button>
+        </div>
+      </section>
+
+      <!-- L1 A2: BARRA NUMERI 1–6 COME NELL'ESERCIZIO 1 -->
+      <section id="step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">2</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">WHO IS SPEAKING? LISTEN AND NUMBER (1–6).</h2>
+              <p class="text-sm text-[#1c7ed6]">ASCOLTA CON ATTENZIONE, SCEGLI IL NUMERO QUI SOTTO E CLICCA SUL PERSONAGGIO (A–F).</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex2" onclick="playAllEx2()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+              <span>🔊</span><span>ASCOLTA TUTTO (2 RIMASTI)</span>
+            </button>
+            <button type="button" id="btn-unlock-ex2" onclick="openTeacherPinModal('UNLOCK_EX2')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs cursor-pointer uppercase">🔓 +1 ASCOLTO</button>
+          </div>
+        </div>
+
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm text-[#183a5a] uppercase">🔢 SCEGLI IL NUMERO DA INSERIRE:</span>
+            <span id="ex2-active-hint" class="text-xs sm:text-sm bg-[#339af0] text-white px-3 py-1 rounded-xl uppercase">NUMERO ATTIVO: 1</span>
+          </div>
+          <div id="ex2-audio-bar" class="grid grid-cols-6 gap-2"></div>
+        </div>
+
+        <div id="ex2-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div class="mt-6 flex justify-between gap-3">
+          <button type="button" onclick="goToStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ ESERCIZIO 1</button>
+          <button type="button" onclick="goToStep(3)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer uppercase">VAI ALL'ESERCIZIO 3 ➡️</button>
+        </div>
+      </section>
+
+      <!-- L2 A1: COLOUR THE MONSTER -->
+      <section id="step-3" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">3</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LISTEN AND COLOUR THE MONSTER.</h2>
+              <p class="text-sm text-[#1c7ed6]">SCEGLI UN COLORE E CLICCA SULLE PARTI DEL MOSTRO.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex3" onclick="playAllEx3()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+              <span>🔊</span><span>ASCOLTA TUTTO (2 RIMASTI)</span>
+            </button>
+            <button type="button" id="btn-unlock-ex3" onclick="openTeacherPinModal('UNLOCK_EX3')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs cursor-pointer uppercase">🔓 +1 ASCOLTO</button>
+          </div>
+        </div>
+
+        <div class="sticky top-2 z-20 bg-white border-2 border-[#bfe0fc] rounded-[20px] p-2.5 mb-5 flex flex-wrap items-center justify-center gap-2">
+          <span class="text-sm text-[#183a5a] mr-1 uppercase">🎨 PENNELLO:</span>
+          <div id="color-palette" class="flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+          <svg viewBox="0 0 360 360" class="w-80 h-80 bg-white rounded-3xl border-2 border-[#bfe0fc] p-2">
+            <path id="m-hair" onclick="paintMonsterPart('hair', 'm-hair')" class="colourable-svg" d="M110,85 Q120,25 148,62 Q165,12 180,58 Q198,12 212,62 Q240,25 250,85 Q215,65 180,72 Q145,65 110,85 Z" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" stroke-linejoin="round" />
+            <g onclick="paintMonsterPart('ears', 'm-ear-l,m-ear-r')" class="colourable-svg">
+              <ellipse id="m-ear-l" cx="84" cy="148" rx="28" ry="20" transform="rotate(-12 84 148)" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+              <path d="M74,148 Q84,140 94,148" fill="none" stroke="#183a5a" stroke-width="2" pointer-events="none" />
+            </g>
+            <g onclick="paintMonsterPart('ears', 'm-ear-l,m-ear-r')" class="colourable-svg">
+              <ellipse id="m-ear-r" cx="276" cy="148" rx="28" ry="20" transform="rotate(12 276 148)" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+              <path d="M266,148 Q276,140 286,148" fill="none" stroke="#183a5a" stroke-width="2" pointer-events="none" />
+            </g>
+            <rect id="m-arm-l" onclick="paintMonsterPart('arms', 'm-arm-l,m-arm-r')" class="colourable-svg" x="48" y="182" width="58" height="22" rx="11" transform="rotate(22 77 193)" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+            <rect id="m-arm-r" onclick="paintMonsterPart('arms', 'm-arm-l,m-arm-r')" class="colourable-svg" x="254" y="182" width="58" height="22" rx="11" transform="rotate(-22 283 193)" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+            <path id="m-hand-l" onclick="paintMonsterPart('hands', 'm-hand-l,m-hand-r')" class="colourable-svg" d="M52,188 C42,178 32,182 36,192 C24,188 18,198 28,204 C18,208 22,218 34,214 C36,224 48,220 50,208 C58,204 58,194 52,188 Z" fill="#ffffff" stroke="#183a5a" stroke-width="3" />
+            <path id="m-hand-r" onclick="paintMonsterPart('hands', 'm-hand-l,m-hand-r')" class="colourable-svg" d="M308,188 C318,178 328,182 324,192 C336,188 342,198 332,204 C342,208 338,218 326,214 C324,224 312,220 310,208 C302,204 302,194 308,188 Z" fill="#ffffff" stroke="#183a5a" stroke-width="3" />
+            <rect id="m-leg-l" onclick="paintMonsterPart('legs', 'm-leg-l,m-leg-r')" class="colourable-svg" x="128" y="255" width="32" height="58" rx="12" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+            <rect id="m-leg-r" onclick="paintMonsterPart('legs', 'm-leg-l,m-leg-r')" class="colourable-svg" x="200" y="255" width="32" height="58" rx="12" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+            <g onclick="paintMonsterPart('feet', 'm-foot-l,m-foot-r')" class="colourable-svg">
+              <ellipse id="m-foot-l" cx="132" cy="322" rx="38" ry="18" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+              <line x1="108" y1="322" x2="108" y2="336" stroke="#183a5a" stroke-width="2" pointer-events="none" />
+              <line x1="120" y1="324" x2="120" y2="339" stroke="#183a5a" stroke-width="2" pointer-events="none" />
+            </g>
+            <g onclick="paintMonsterPart('feet', 'm-foot-l,m-foot-r')" class="colourable-svg">
+              <ellipse id="m-foot-r" cx="228" cy="322" rx="38" ry="18" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+              <line x1="252" y1="322" x2="252" y2="336" stroke="#183a5a" stroke-width="2" pointer-events="none" />
+              <line x1="240" y1="324" x2="240" y2="339" stroke="#183a5a" stroke-width="2" pointer-events="none" />
+            </g>
+            <ellipse cx="180" cy="175" rx="86" ry="98" fill="#f8fafc" stroke="#183a5a" stroke-width="3.5" />
+            <ellipse cx="180" cy="230" rx="46" ry="26" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3" />
+            <circle id="m-eye-l" onclick="paintMonsterPart('eyes', 'm-eye-l,m-eye-r')" class="colourable-svg" cx="146" cy="138" r="24" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+            <circle id="m-eye-r" onclick="paintMonsterPart('eyes', 'm-eye-l,m-eye-r')" class="colourable-svg" cx="214" cy="138" r="24" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" />
+            <circle cx="146" cy="138" r="8" fill="#183a5a" pointer-events="none" />
+            <circle cx="149" cy="135" r="2.5" fill="#ffffff" pointer-events="none" />
+            <circle cx="214" cy="138" r="8" fill="#183a5a" pointer-events="none" />
+            <circle cx="217" cy="135" r="2.5" fill="#ffffff" pointer-events="none" />
+            <path d="M124,108 Q146,100 166,110" fill="none" stroke="#183a5a" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M236,108 Q214,100 194,110" fill="none" stroke="#183a5a" stroke-width="3.5" stroke-linecap="round" />
+            <ellipse cx="180" cy="166" rx="11" ry="7" fill="#e2e8f0" stroke="#183a5a" stroke-width="2.5" />
+            <g onclick="paintMonsterPart('mouth', 'm-mouth')" class="colourable-svg">
+              <path id="m-mouth" d="M128,186 Q180,236 232,186 Q180,204 128,186 Z" fill="#ffffff" stroke="#183a5a" stroke-width="3.5" stroke-linejoin="round" />
+              <polygon points="144,193 154,196 149,206" fill="#ffffff" stroke="#183a5a" stroke-width="2" pointer-events="none" />
+              <polygon points="206,196 216,193 211,206" fill="#ffffff" stroke="#183a5a" stroke-width="2" pointer-events="none" />
+            </g>
+          </svg>
+          <div id="monster-status" class="text-sm bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-4 w-full max-w-xs space-y-1 uppercase"></div>
+        </div>
+
+        <div class="mt-6 flex justify-between gap-3">
+          <button type="button" onclick="goToStep(2)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ ESERCIZIO 2</button>
+          <button type="button" onclick="goToStep(4)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer uppercase">VAI ALL'ESERCIZIO 4 ➡️</button>
+        </div>
+      </section>
+
+      <!-- L2 A2: TRUE OR FALSE -->
+      <section id="step-4" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">4</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LISTEN AND CIRCLE T (TRUE) OR F (FALSE).</h2>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex4" onclick="playAllEx4()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+              <span>🔊</span><span>ASCOLTA TUTTO (2 RIMASTI)</span>
+            </button>
+            <button type="button" id="btn-unlock-ex4" onclick="openTeacherPinModal('UNLOCK_EX4')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs cursor-pointer uppercase">🔓 +1 ASCOLTO</button>
+          </div>
+        </div>
+
+        <div id="ex4-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToStep(3)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ ESERCIZIO 3</button>
+          <button type="button" onclick="submitListeningTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-2xl px-7 py-3.5 rounded-2xl cursor-pointer uppercase">✅ CONSEGNA LISTENING</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         CATEGORIA 2: SPEAKING (12 DOMANDE ORALI)
+         ========================================================= -->
+    <section id="skill-section-speaking" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🗣️</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: SPEAKING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+      <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#fcc419] text-[#183a5a] text-xl flex items-center justify-center">🗣️</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LOOK AND ANSWER.</h2>
+              <p class="text-sm text-[#1c7ed6]">ASCOLTA LE DOMANDE SULLA SCENA DEI MOSTRI IN CUCINA E VALUTA LE RISPOSTE ORALI.</p>
+            </div>
+          </div>
+          <button type="button" onclick="playAllSpeakingQuestions()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+            <span>🔊</span><span>ASCOLTA TUTTE</span>
+          </button>
+        </div>
+
+        <div class="mb-5 flex justify-center">
+          <svg viewBox="0 0 760 320" class="w-full max-w-4xl rounded-3xl border-2 border-[#bfe0fc] bg-[#e7f5ff] shadow-sm">
+            <rect x="0" y="0" width="760" height="225" fill="#e7f5ff"/>
+            <rect x="0" y="150" width="760" height="75" fill="#d0ebff"/>
+            <g stroke="#a5d8ff" stroke-width="1.5">
+              <line x1="0" y1="175" x2="760" y2="175"/><line x1="0" y1="200" x2="760" y2="200"/>
+              <line x1="60" y1="150" x2="60" y2="225"/><line x1="120" y1="150" x2="120" y2="225"/><line x1="180" y1="150" x2="180" y2="225"/>
+              <line x1="240" y1="150" x2="240" y2="225"/><line x1="300" y1="150" x2="300" y2="225"/><line x1="360" y1="150" x2="360" y2="225"/>
+              <line x1="420" y1="150" x2="420" y2="225"/><line x1="480" y1="150" x2="480" y2="225"/><line x1="540" y1="150" x2="540" y2="225"/>
+              <line x1="600" y1="150" x2="600" y2="225"/><line x1="660" y1="150" x2="660" y2="225"/><line x1="720" y1="150" x2="720" y2="225"/>
+            </g>
+            <rect x="0" y="225" width="760" height="95" fill="#f3d9b1"/>
+            <line x1="0" y1="225" x2="760" y2="225" stroke="#183a5a" stroke-width="3"/>
+            <rect x="295" y="24" width="170" height="106" rx="10" fill="#74c0fc" stroke="#183a5a" stroke-width="3.5"/>
+            <circle cx="430" cy="52" r="14" fill="#ffd43b"/>
+            <path d="M315,78 Q328,64 342,76 Q356,64 368,78 Z" fill="#fff" opacity="0.9"/>
+            <line x1="380" y1="24" x2="380" y2="130" stroke="#183a5a" stroke-width="3"/>
+            <line x1="295" y1="77" x2="465" y2="77" stroke="#183a5a" stroke-width="3"/>
+            <path d="M292,22 Q325,60 296,128 L292,128 Z" fill="#ffc9c9" stroke="#183a5a" stroke-width="2.5"/>
+            <path d="M468,22 Q435,60 464,128 L468,128 Z" fill="#ffc9c9" stroke="#183a5a" stroke-width="2.5"/>
+            <rect x="22" y="42" width="102" height="196" rx="12" fill="#f8fafc" stroke="#183a5a" stroke-width="3.5"/>
+            <line x1="22" y1="106" x2="124" y2="106" stroke="#183a5a" stroke-width="3"/>
+            <rect x="106" y="64" width="7" height="28" rx="3" fill="#94a3b8" stroke="#183a5a" stroke-width="1.5"/>
+            <rect x="106" y="122" width="7" height="44" rx="3" fill="#94a3b8" stroke="#183a5a" stroke-width="1.5"/>
+            <circle cx="660" cy="64" r="24" fill="#ffffff" stroke="#183a5a" stroke-width="3"/>
+            <line x1="660" y1="64" x2="660" y2="48" stroke="#183a5a" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="660" y1="64" x2="672" y2="68" stroke="#ff6b6b" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="225" y="196" width="310" height="18" rx="6" fill="#c28e5c" stroke="#183a5a" stroke-width="3"/>
+            <rect x="245" y="214" width="18" height="66" rx="4" fill="#a47148" stroke="#183a5a" stroke-width="2.5"/>
+            <rect x="497" y="214" width="18" height="66" rx="4" fill="#a47148" stroke="#183a5a" stroke-width="2.5"/>
+            <ellipse cx="380" cy="193" rx="38" ry="8" fill="#ffffff" stroke="#183a5a" stroke-width="2"/>
+            <rect x="352" y="168" width="56" height="24" rx="5" fill="#ffc9c9" stroke="#183a5a" stroke-width="2.5"/>
+            <rect x="378" y="152" width="4" height="16" fill="#ffd43b" stroke="#183a5a" stroke-width="1"/>
+            <circle cx="380" cy="148" r="4" fill="#ff922b"/>
+            <!-- BLUE MONSTER -->
+            <g transform="translate(138, 108)">
+              <rect x="-32" y="64" width="46" height="13" rx="6" fill="#4dabf7" stroke="#183a5a" stroke-width="2.5"/>
+              <rect x="64" y="64" width="46" height="13" rx="6" fill="#4dabf7" stroke="#183a5a" stroke-width="2.5"/>
+              <circle cx="-38" cy="70" r="17" fill="#ffa94d" stroke="#183a5a" stroke-width="2.5"/>
+              <circle cx="116" cy="70" r="17" fill="#ffa94d" stroke="#183a5a" stroke-width="2.5"/>
+              <rect x="22" y="114" width="14" height="36" rx="5" fill="#4dabf7" stroke="#183a5a" stroke-width="2.5"/>
+              <rect x="44" y="114" width="14" height="36" rx="5" fill="#4dabf7" stroke="#183a5a" stroke-width="2.5"/>
+              <ellipse cx="26" cy="154" rx="15" ry="7" fill="#1c7ed6" stroke="#183a5a" stroke-width="2"/>
+              <ellipse cx="54" cy="154" rx="15" ry="7" fill="#1c7ed6" stroke="#183a5a" stroke-width="2"/>
+              <ellipse cx="40" cy="72" rx="36" ry="46" fill="#4dabf7" stroke="#183a5a" stroke-width="3"/>
+              <path d="M22,30 L28,12 L38,26 L46,10 L54,28" fill="none" stroke="#183a5a" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="28" cy="54" r="8" fill="#fff" stroke="#183a5a" stroke-width="2"/><circle cx="52" cy="54" r="8" fill="#fff" stroke="#183a5a" stroke-width="2"/>
+              <circle cx="28" cy="54" r="3" fill="#183a5a"/><circle cx="52" cy="54" r="3" fill="#183a5a"/>
+              <circle cx="40" cy="68" r="4" fill="#ff6b6b" stroke="#183a5a" stroke-width="1.5"/>
+              <path d="M30,84 Q40,92 50,84" fill="none" stroke="#183a5a" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <!-- GREEN MONSTER -->
+            <g transform="translate(332, 64)">
+              <ellipse cx="4" cy="48" rx="12" ry="30" transform="rotate(-15 4 48)" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/>
+              <ellipse cx="92" cy="48" rx="12" ry="30" transform="rotate(15 92 48)" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/>
+              <ellipse cx="48" cy="76" rx="48" ry="56" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>
+              <ellipse cx="48" cy="96" rx="34" ry="26" fill="#d3f9d8" stroke="#40c057" stroke-width="2"/>
+              <circle cx="34" cy="48" r="9" fill="#fff" stroke="#183a5a" stroke-width="2"/><circle cx="62" cy="48" r="9" fill="#fff" stroke="#183a5a" stroke-width="2"/>
+              <circle cx="34" cy="48" r="3.5" fill="#183a5a"/><circle cx="62" cy="48" r="3.5" fill="#183a5a"/>
+              <path d="M20,66 Q48,96 76,66 Q48,74 20,66 Z" fill="#fa5252" stroke="#183a5a" stroke-width="2.5"/>
+            </g>
+            <!-- PURPLE MONSTER -->
+            <g transform="translate(558, 76)">
+              <path d="M12,44 Q0,92 14,124 M68,44 Q80,92 66,124" fill="none" stroke="#7950f2" stroke-width="12" stroke-linecap="round"/>
+              <rect x="22" y="110" width="13" height="78" rx="5" fill="#e599f7" stroke="#183a5a" stroke-width="2.5"/>
+              <rect x="45" y="110" width="13" height="78" rx="5" fill="#e599f7" stroke="#183a5a" stroke-width="2.5"/>
+              <ellipse cx="18" cy="192" rx="28" ry="10" fill="#ff6b6b" stroke="#183a5a" stroke-width="2.5"/>
+              <ellipse cx="62" cy="192" rx="28" ry="10" fill="#ff6b6b" stroke="#183a5a" stroke-width="2.5"/>
+              <ellipse cx="40" cy="70" rx="34" ry="44" fill="#e599f7" stroke="#183a5a" stroke-width="3"/>
+              <path d="M10,44 Q40,-2 70,44 Z" fill="#7950f2" stroke="#183a5a" stroke-width="2.5"/>
+              <circle cx="29" cy="58" r="7" fill="#fff" stroke="#183a5a" stroke-width="2"/><circle cx="51" cy="58" r="7" fill="#fff" stroke="#183a5a" stroke-width="2"/>
+              <circle cx="29" cy="58" r="2.5" fill="#183a5a"/><circle cx="51" cy="58" r="2.5" fill="#183a5a"/>
+              <path d="M29,80 Q40,87 51,80" fill="none" stroke="#183a5a" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-[#8a6100] flex items-center justify-between gap-2 uppercase mb-3">
+          <span>👩‍🏫 VALUTAZIONE ORALE (12 DOMANDE):</span>
+          <span id="speaking-live-counter">0 / 12 VALUTATE</span>
+        </div>
+        <div id="speaking-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        <div class="mt-5 pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ MENU ABILITÀ</button>
+          <button type="button" onclick="submitSpeakingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-6 py-3.5 rounded-2xl cursor-pointer uppercase">✅ CONSEGNA SPEAKING</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 3: READING (3 ESERCIZI - 16 PUNTI TOTALI)
+         ========================================================= -->
+    <div id="skill-section-reading" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📖</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: READING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <nav class="no-print grid grid-cols-3 gap-2 mb-3">
+        <button type="button" id="read-tab-btn-1" onclick="goToReadingStep(1)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer">
+          <span class="bg-white text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">1</span><span>MATCH</span>
+        </button>
+        <button type="button" id="read-tab-btn-2" onclick="goToReadingStep(2)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">2</span><span>BUILD</span>
+        </button>
+        <button type="button" id="read-tab-btn-3" onclick="goToReadingStep(3)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">3</span><span>TRUE / FALSE</span>
+        </button>
+      </nav>
+
+      <!-- R1 -->
+      <section id="read-step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase mb-3">1. READ AND MATCH (A, B, C).</h2>
+
+        <div id="reading-monsters-panel-1" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-4 space-y-3">
+            <span class="inline-block bg-[#339af0] text-white px-3 py-0.5 rounded-lg text-sm">TESTO 1</span>
+            <p class="text-sm leading-relaxed text-[#183a5a]">
+              I'VE GOT BIG EYES AND SHORT HAIR.<br>I'VE GOT BIG EARS.<br>I'VE GOT A SMALL MOUTH AND A LONG NOSE.<br>I'VE GOT SHORT LEGS AND LONG ARMS.<br>I'VE GOT LONG FEET.<br>I'VE GOT A SMALL TUMMY.<br>I'VE GOT BIG HANDS.
+            </p>
+            <select id="r1-match-1" class="w-full p-2.5 rounded-xl border-2 border-[#339af0] bg-white text-[#183a5a] uppercase">
+              <option value="">SCEGLI MOSTRO...</option>
+              <option value="A">MONSTER A</option>
+              <option value="B">MONSTER B</option>
+              <option value="C">MONSTER C</option>
+            </select>
+          </div>
+          <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-4 space-y-3">
+            <span class="inline-block bg-[#339af0] text-white px-3 py-0.5 rounded-lg text-sm">TESTO 2</span>
+            <p class="text-sm leading-relaxed text-[#183a5a]">
+              I'VE GOT SMALL EYES AND SHORT HAIR.<br>I'VE GOT SMALL EARS.<br>I'VE GOT A BIG MOUTH AND A SHORT NOSE.<br>I'VE GOT SHORT LEGS AND SHORT ARMS.<br>I'VE GOT SHORT FEET.<br>I'VE GOT A BIG TUMMY.<br>I'VE GOT SMALL HANDS.
+            </p>
+            <select id="r1-match-2" class="w-full p-2.5 rounded-xl border-2 border-[#339af0] bg-white text-[#183a5a] uppercase">
+              <option value="">SCEGLI MOSTRO...</option>
+              <option value="A">MONSTER A</option>
+              <option value="B">MONSTER B</option>
+              <option value="C">MONSTER C</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToReadingStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer uppercase">VAI ALL'ESERCIZIO 2 ➡️</button>
+        </div>
+      </section>
+
+      <!-- R2: COSTRUTTORE GUIDATO DEL MOSTRO CON DISEGNI (100% AUTOMATICO, 8 PUNTI) -->
+      <section id="read-step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">2. READ AND BUILD THE MONSTER.</h2>
+            <p class="text-sm text-[#1c7ed6]">LEGGI LA DESCRIZIONE E CLICCA SUI DISEGNI GIUSTI PER COSTRUIRE IL MOSTRO.</p>
+          </div>
+          <span id="builder-progress-badge" class="bg-[#e7f5ff] border-2 border-[#339af0] text-[#1c7ed6] px-3 py-1 rounded-xl text-xs sm:text-sm uppercase">0 / 8 SCELTI</span>
+        </div>
+
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-4 mb-5 text-sm sm:text-base text-[#183a5a] grid grid-cols-1 sm:grid-cols-2 gap-1.5 uppercase">
+          <div>• I'VE GOT <strong>LONG HAIR</strong>.</div>
+          <div>• I'VE GOT <strong>TWO SMALL EYES</strong>.</div>
+          <div>• I'VE GOT <strong>ONE BIG NOSE</strong> AND A <strong>BIG MOUTH</strong>.</div>
+          <div>• I'VE GOT <strong>TWO LONG ARMS</strong> AND <strong>TWO SMALL HANDS</strong>.</div>
+          <div>• I'VE GOT <strong>ONE SHORT LEG</strong> AND A <strong>BIG FOOT</strong>.</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- ANTEPRIMA LIVE DEL MOSTRO -->
+          <div class="lg:col-span-5 bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-3xl p-4 text-center sticky top-2">
+            <div class="text-sm text-[#1c7ed6] uppercase mb-2">👀 IL TUO MOSTRO</div>
+            <svg id="builder-monster-svg" viewBox="0 0 280 280" class="w-64 h-64 sm:w-72 sm:h-72 mx-auto bg-white rounded-2xl border-2 border-[#bfe0fc]"></svg>
+            <div class="mt-3 flex justify-center">
+              <button type="button" onclick="resetMonsterBuilder()" class="btn-kids bg-[#fdeeee] border border-[#e06c75] text-[#9c3838] px-4 py-1.5 rounded-xl text-xs cursor-pointer uppercase">🔄 RICOMINCIA</button>
+            </div>
+          </div>
+
+          <!-- CONTROLLI DI SCELTA (8 PARTI CON DISEGNI SVG) -->
+          <div id="builder-controls" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="mt-6 flex justify-between gap-3">
+          <button type="button" onclick="goToReadingStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ ESERCIZIO 1</button>
+          <button type="button" onclick="goToReadingStep(3)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer uppercase">VAI ALL'ESERCIZIO 3 ➡️</button>
+        </div>
+      </section>
+
+      <!-- R3: UN SOLO MOSTRO (1F, 2F, 3F, 4T, 5T, 6F) -->
+      <section id="read-step-3" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase mb-3">3. LOOK AND CIRCLE T (TRUE) OR F (FALSE).</h2>
+        <div class="flex justify-center mb-5">
+          <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-3xl p-4 text-center max-w-xs w-full">
+            <svg viewBox="0 0 260 260" class="w-60 h-60 mx-auto">
+              <path d="M58,86 Q28,154 54,204 M202,86 Q232,154 206,204" stroke="#7950f2" stroke-width="26" stroke-linecap="round" fill="none"/>
+              <path d="M72,90 Q46,158 68,206 M188,90 Q214,158 192,206" stroke="#b197fc" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <circle cx="64" cy="108" r="10" fill="#fcc419" stroke="#183a5a" stroke-width="3"/>
+              <circle cx="196" cy="108" r="10" fill="#fcc419" stroke="#183a5a" stroke-width="3"/>
+              <rect x="44" y="136" width="32" height="14" rx="7" fill="#fcc419" stroke="#183a5a" stroke-width="3"/>
+              <rect x="184" y="136" width="32" height="14" rx="7" fill="#fcc419" stroke="#183a5a" stroke-width="3"/>
+              <path d="M36,126 C22,110 8,124 20,138 C6,142 10,162 28,156 C28,174 48,170 50,152 C62,144 52,120 36,126 Z" fill="#ff922b" stroke="#183a5a" stroke-width="3"/>
+              <path d="M224,126 C238,110 252,124 240,138 C254,142 250,162 232,156 C232,174 212,170 210,152 C198,144 208,120 224,126 Z" fill="#ff922b" stroke="#183a5a" stroke-width="3"/>
+              <rect x="98" y="198" width="18" height="28" rx="7" fill="#fcc419" stroke="#183a5a" stroke-width="3"/>
+              <rect x="144" y="198" width="18" height="28" rx="7" fill="#fcc419" stroke="#183a5a" stroke-width="3"/>
+              <ellipse cx="102" cy="230" rx="19" ry="9" fill="#f08c00" stroke="#183a5a" stroke-width="2.5"/>
+              <ellipse cx="158" cy="230" rx="19" ry="9" fill="#f08c00" stroke="#183a5a" stroke-width="2.5"/>
+              <ellipse cx="130" cy="136" rx="68" ry="70" fill="#ffd43b" stroke="#183a5a" stroke-width="3.5"/>
+              <ellipse cx="130" cy="166" rx="50" ry="34" fill="#fff3bf" stroke="#f08c00" stroke-width="2.5"/>
+              <path d="M62,92 Q130,22 198,92 Q130,68 62,92 Z" fill="#7950f2" stroke="#183a5a" stroke-width="3.5"/>
+              <circle cx="108" cy="106" r="11" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="108" cy="106" r="4" fill="#183a5a"/>
+              <circle cx="152" cy="106" r="11" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="152" cy="106" r="4" fill="#183a5a"/>
+              <path d="M122,126 Q130,132 138,126" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div id="read-ex3-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToReadingStep(2)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ ESERCIZIO 2</button>
+          <button type="button" onclick="submitReadingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-2xl px-7 py-3.5 rounded-2xl cursor-pointer uppercase">✅ CONSEGNA READING</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         CATEGORIA 4: WRITING (2 ESERCIZI)
+         ========================================================= -->
+    <div id="skill-section-writing" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">✏️</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: WRITING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <nav class="no-print grid grid-cols-2 gap-2 mb-3">
+        <button type="button" id="write-tab-btn-1" onclick="goToWritingStep(1)" class="btn-kids py-2.5 px-3 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base flex items-center justify-center gap-1.5 bg-[#845ef7] border-[#5f3dc4] text-white cursor-pointer">
+          <span class="bg-white text-[#5f3dc4] w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span><span>LOOK &amp; WRITE</span>
+        </button>
+        <button type="button" id="write-tab-btn-2" onclick="goToWritingStep(2)" class="btn-kids py-2.5 px-3 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#f3f0ff] text-[#5f3dc4] w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span><span>CROSSWORD</span>
+        </button>
+      </nav>
+
+      <!-- W1 -->
+      <section id="write-step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase mb-3">1. LOOK AND WRITE.</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- MONSTER 1 -->
+          <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-4 space-y-3">
+            <div class="text-center text-base text-[#5f3dc4] uppercase">MONSTER 1</div>
+            <div class="flex justify-center bg-[#e7f5ff] rounded-2xl p-3 border border-[#bfe0fc]">
+              <svg viewBox="0 0 260 260" class="w-56 h-56">
+                <path d="M96,86 L72,46 M112,74 L104,28 M148,74 L156,28 M164,86 L188,46" stroke="#339af0" stroke-width="10" stroke-linecap="round"/>
+                <circle cx="70" cy="42" r="18" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="70" cy="42" r="7" fill="#183a5a"/><circle cx="73" cy="39" r="2.5" fill="#fff"/>
+                <circle cx="104" cy="26" r="18" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="104" cy="26" r="7" fill="#183a5a"/><circle cx="107" cy="23" r="2.5" fill="#fff"/>
+                <circle cx="156" cy="26" r="18" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="156" cy="26" r="7" fill="#183a5a"/><circle cx="159" cy="23" r="2.5" fill="#fff"/>
+                <circle cx="190" cy="42" r="18" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="190" cy="42" r="7" fill="#183a5a"/><circle cx="193" cy="39" r="2.5" fill="#fff"/>
+                <path d="M62,140 Q32,126 24,90" fill="none" stroke="#339af0" stroke-width="15" stroke-linecap="round"/>
+                <path d="M198,140 Q228,126 236,90" fill="none" stroke="#339af0" stroke-width="15" stroke-linecap="round"/>
+                <path d="M12,86 C6,72 18,64 24,76 C30,64 42,68 36,80 C46,78 46,92 34,94 C28,104 16,100 12,86 Z" fill="#ff922b" stroke="#183a5a" stroke-width="2.5"/>
+                <path d="M248,86 C254,72 242,64 236,76 C230,64 218,68 224,80 C214,78 214,92 226,94 C232,104 244,100 248,86 Z" fill="#ff922b" stroke="#183a5a" stroke-width="2.5"/>
+                <rect x="78" y="182" width="18" height="48" rx="8" fill="#845ef7" stroke="#183a5a" stroke-width="3"/>
+                <rect x="121" y="182" width="18" height="48" rx="8" fill="#845ef7" stroke="#183a5a" stroke-width="3"/>
+                <rect x="164" y="182" width="18" height="48" rx="8" fill="#845ef7" stroke="#183a5a" stroke-width="3"/>
+                <ellipse cx="82" cy="232" rx="20" ry="10" fill="#b197fc" stroke="#183a5a" stroke-width="2.5"/>
+                <ellipse cx="130" cy="232" rx="20" ry="10" fill="#b197fc" stroke="#183a5a" stroke-width="2.5"/>
+                <ellipse cx="178" cy="232" rx="20" ry="10" fill="#b197fc" stroke="#183a5a" stroke-width="2.5"/>
+                <ellipse cx="130" cy="134" rx="70" ry="64" fill="#4dabf7" stroke="#183a5a" stroke-width="3.5"/>
+                <ellipse cx="130" cy="166" rx="38" ry="22" fill="#74c0fc"/>
+                <path d="M86,120 Q130,174 174,120 Q130,108 86,120 Z" fill="#5c2b29" stroke="#183a5a" stroke-width="3"/>
+                <polygon points="96,118 108,118 102,131" fill="#fff"/>
+                <polygon points="124,116 136,116 130,129" fill="#fff"/>
+                <polygon points="152,118 164,118 158,131" fill="#fff"/>
+              </svg>
+            </div>
+            <textarea id="w1-text-1" rows="5" placeholder="DESCRIBE MONSTER 1..." class="w-full p-3 rounded-xl border-2 border-[#9775fa] bg-white text-[#183a5a] focus:outline-none uppercase"></textarea>
+          </div>
+
+          <!-- MONSTER 2 -->
+          <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-4 space-y-3">
+            <div class="text-center text-base text-[#5f3dc4] uppercase">MONSTER 2</div>
+            <div class="flex justify-center bg-[#fff9db] rounded-2xl p-3 border border-[#fcc419]">
+              <svg viewBox="0 0 260 260" class="w-56 h-56">
+                <ellipse cx="54" cy="104" rx="16" ry="34" transform="rotate(20 54 104)" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>
+                <ellipse cx="206" cy="104" rx="16" ry="34" transform="rotate(-20 206 104)" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>
+                <rect x="30" y="132" width="46" height="15" rx="7" transform="rotate(-22 53 139)" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/>
+                <rect x="184" y="132" width="46" height="15" rx="7" transform="rotate(22 207 139)" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/>
+                <circle cx="28" cy="152" r="13" fill="#40c057" stroke="#183a5a" stroke-width="2.5"/>
+                <circle cx="232" cy="152" r="13" fill="#40c057" stroke="#183a5a" stroke-width="2.5"/>
+                <rect x="92" y="186" width="18" height="44" rx="7" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>
+                <rect x="150" y="186" width="18" height="44" rx="7" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>
+                <ellipse cx="92" cy="232" rx="22" ry="11" fill="#ff6b6b" stroke="#183a5a" stroke-width="2.5"/>
+                <ellipse cx="168" cy="232" rx="22" ry="11" fill="#ff6b6b" stroke="#183a5a" stroke-width="2.5"/>
+                <ellipse cx="130" cy="130" rx="66" ry="70" fill="#8ce99a" stroke="#183a5a" stroke-width="3.5"/>
+                <ellipse cx="130" cy="160" rx="42" ry="30" fill="#d3f9d8"/>
+                <path d="M66,74 Q86,26 110,54 Q130,14 150,54 Q174,26 194,74 Z" fill="#9775fa" stroke="#183a5a" stroke-width="3"/>
+                <circle cx="102" cy="90" r="12" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="102" cy="90" r="4.5" fill="#183a5a"/>
+                <circle cx="130" cy="82" r="12" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="130" cy="82" r="4.5" fill="#183a5a"/>
+                <circle cx="158" cy="90" r="12" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="158" cy="90" r="4.5" fill="#183a5a"/>
+                <path d="M130,94 Q114,128 134,138 Q146,138 142,118" fill="#40c057" stroke="#183a5a" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M106,144 Q130,158 154,144" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <textarea id="w1-text-2" rows="5" placeholder="DESCRIBE MONSTER 2..." class="w-full p-3 rounded-xl border-2 border-[#9775fa] bg-white text-[#183a5a] focus:outline-none uppercase"></textarea>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToWritingStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer uppercase">VAI AL CRUCIVERBA ➡️</button>
+        </div>
+      </section>
+
+      <!-- W2: CROSSWORD CON SOLO EMOJI GRANDI -->
+      <section id="write-step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase mb-3">2. COMPLETE THE CROSSWORD.</h2>
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 mb-5 bg-[#f3f0ff] p-3 rounded-2xl border-2 border-[#9775fa] text-center">
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">1</div><div class="text-3xl sm:text-4xl">🦶</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">2</div><div class="text-3xl sm:text-4xl">👁️</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">3</div><div class="text-3xl sm:text-4xl">👃</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">4</div><div class="text-3xl sm:text-4xl">💪</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">5</div><div class="text-3xl sm:text-4xl">👂</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">6</div><div class="text-3xl sm:text-4xl">✋</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">7</div><div class="text-3xl sm:text-4xl">🫃</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">8</div><div class="text-3xl sm:text-4xl">👄</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">9</div><div class="text-3xl sm:text-4xl">💇</div></div>
+          <div class="bg-white rounded-xl py-1.5 border border-[#d0bfff]"><div class="text-xs text-[#5f3dc4]">10</div><div class="text-3xl sm:text-4xl">🦵</div></div>
+        </div>
+        <div class="overflow-x-auto flex justify-center py-2">
+          <div id="crossword-grid" class="grid gap-1 bg-[#f3f0ff] p-3 rounded-2xl border-2 border-[#9775fa]"></div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToWritingStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ ESERCIZIO 1</button>
+          <button type="button" onclick="submitWritingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-2xl px-7 py-3.5 rounded-2xl cursor-pointer uppercase">✅ CONSEGNA WRITING</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- SCHERMATA RISULTATI -->
+    <section id="screen-results" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="text-4xl sm:text-5xl">🏆</div>
+          <div>
+            <h2 id="res-title-text" class="text-2xl sm:text-3xl text-[#183a5a] uppercase">VERIFICA COMPLETATA!</h2>
+            <p id="res-subtitle-text" class="text-sm text-[#1c7ed6] uppercase">ECCO LA TUA VALUTAZIONE E IL DETTAGLIO DELLE RISPOSTE.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4 items-stretch">
+        <div id="student-summary-banner" class="md:col-span-6 bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-4 flex flex-col justify-center text-base sm:text-lg text-[#183a5a]"></div>
+        <div id="final-grade-box" class="md:col-span-6 bg-[#e3f7ed] border-2 border-[#52b080] rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+          <div class="text-xs text-[#1b5e3c] uppercase tracking-wider">VALUTAZIONE FINALE</div>
+          <div id="final-grade-value" class="text-3xl sm:text-4xl text-[#1b5e3c] mt-0.5">10 / 10</div>
+          <div id="final-grade-label" class="text-xl sm:text-2xl text-[#1b5e3c] uppercase mt-0.5">OTTIMO</div>
+          <div id="final-raw-errors" class="text-xs sm:text-sm text-[#1b5e3c] mt-1"></div>
+        </div>
+      </div>
+
+      <div id="cloud-sync-banner" class="no-print mb-5 rounded-2xl border-2 px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-2 bg-[#f4faff] border-[#bfe0fc] text-[#183a5a]">
+        <span id="cloud-sync-text">☁️ SALVATAGGIO SUL REGISTRO IN CORSO...</span>
+        <button type="button" id="btn-retry-sync" onclick="retryLastCloudSync()" class="hidden btn-kids bg-[#339af0] text-white px-3 py-1 rounded-xl text-xs cursor-pointer uppercase">🔄 RIPROVA INVIO</button>
+      </div>
+
+      <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-[20px] p-4 mb-5">
+        <h3 class="text-lg sm:text-xl text-[#183a5a] mb-3 uppercase">📋 RIEPILOGO RISPOSTE ED ERRORI:</h3>
+        <div id="detailed-review" class="space-y-4"></div>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="window.print()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-3 rounded-2xl cursor-pointer uppercase">🖨️ STAMPA QUESTA ABILITÀ</button>
+        <button type="button" onclick="openFullPrintSheet()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-5 py-3 rounded-2xl cursor-pointer uppercase">📄 SCHEDA COMPLETA (TUTTE LE ABILITÀ)</button>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white px-6 py-3 rounded-2xl cursor-pointer uppercase">🎯 TORNA ALLE 4 ABILITÀ</button>
+      </div>
+    </section>
+
+    <!-- SCHEDA COMPLETA DI STAMPA (TUTTE LE ABILITÀ) -->
+    <section id="full-print-sheet" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6"></section>
+  </main>
+
+  <!-- PIN MODAL -->
+  <div id="pin-modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#183a5a]/60 p-4 flex items-center justify-center">
+    <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] w-full max-w-xs p-5 text-center">
+      <div class="text-3xl mb-1">🔐</div>
+      <h3 id="pin-modal-title" class="text-xl text-[#183a5a] uppercase">AREA DOCENTE</h3>
+      <p id="pin-modal-desc" class="text-xs text-[#1c7ed6] mb-3 uppercase">INSERISCI IL CODICE PIN</p>
+      <input type="password" id="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyTeacherPin()" class="w-full text-center text-2xl tracking-[0.35em] px-4 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-[#f4faff] text-[#183a5a] mb-2" />
+      <div id="pin-error-msg" class="hidden text-xs text-[#9c3838] bg-[#fdeeee] border border-[#e06c75] rounded-xl py-1.5 px-2 mb-2 uppercase">❌ CODICE ERRATO!</div>
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <button type="button" onclick="appendPinDigit('1')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">1</button>
+        <button type="button" onclick="appendPinDigit('2')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">2</button>
+        <button type="button" onclick="appendPinDigit('3')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">3</button>
+        <button type="button" onclick="appendPinDigit('4')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">4</button>
+        <button type="button" onclick="appendPinDigit('5')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">5</button>
+        <button type="button" onclick="appendPinDigit('6')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">6</button>
+        <button type="button" onclick="appendPinDigit('7')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">7</button>
+        <button type="button" onclick="appendPinDigit('8')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">8</button>
+        <button type="button" onclick="appendPinDigit('9')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">9</button>
+        <button type="button" onclick="clearPinInput()" class="btn-kids py-2.5 rounded-xl bg-[#fdeeee] border-2 border-[#e06c75] text-sm text-[#9c3838] cursor-pointer uppercase">CANC</button>
+        <button type="button" onclick="appendPinDigit('0')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">0</button>
+        <button type="button" onclick="verifyTeacherPin()" class="btn-kids py-2.5 rounded-xl bg-[#40c057] border-b-[3px] border-[#2b8a3e] text-sm text-white cursor-pointer uppercase">OK</button>
+      </div>
+      <button type="button" onclick="closeTeacherPinModal()" class="btn-kids w-full py-2 rounded-xl bg-white border border-[#bfe0fc] text-xs cursor-pointer uppercase">ANNULLA</button>
+    </div>
+  </div>
+
+  <!-- TEACHER REGISTER MODAL -->
+  <div id="teacher-modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#183a5a]/60 p-2 sm:p-4 flex items-center justify-center">
+    <div id="teacher-modal-card" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] w-full max-w-5xl max-h-[92vh] overflow-y-auto p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">📊 REGISTRO CLASSE • UNIT 3</h2>
+          <p class="text-xs sm:text-sm text-[#1c7ed6] uppercase">VALUTAZIONI IN DECIMI (0–10) PER LISTENING, SPEAKING, READING, WRITING E MEDIA.</p>
+        </div>
+        <button type="button" onclick="closeTeacherModal()" class="no-print btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2 rounded-2xl text-sm cursor-pointer uppercase">✖️ CHIUDI</button>
+      </div>
+
+      <div class="no-print bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-sm text-[#183a5a] uppercase">☁️ COLLEGAMENTO FOGLIO GOOGLE (APPS SCRIPT URL):</span>
+          <span id="sheet-config-badge" class="text-xs px-2.5 py-0.5 rounded-lg bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] uppercase">ATTIVO</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="input-google-sheet-url" class="flex-1 px-3 py-2 rounded-xl border-2 border-[#bfe0fc] bg-white text-xs sm:text-sm" style="text-transform:none;" />
+          <button type="button" onclick="saveGoogleSheetUrl()" class="btn-kids bg-[#40c057] border-b-[3px] border-[#2b8a3e] text-white px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">💾 SALVA URL</button>
+          <button type="button" onclick="testGoogleSheetConnection()" class="btn-kids bg-[#339af0] border-b-[3px] border-[#1c7ed6] text-white px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">🧪 TEST CONNESSIONE</button>
+        </div>
+        <div id="sheet-test-feedback" class="hidden mt-2 text-xs px-3 py-1.5 rounded-xl uppercase"></div>
+      </div>
+
+      <div id="class-stats-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+
+      <div class="no-print flex flex-wrap items-center gap-2.5 mb-4">
+        <button type="button" onclick="exportClassCSV()" class="btn-kids bg-[#40c057] border-b-[4px] border-[#2b8a3e] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer uppercase">📥 SCARICA EXCEL / CSV</button>
+        <button type="button" onclick="window.print()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer uppercase">🖨️ STAMPA TABELLA</button>
+        <button type="button" onclick="closeTeacherModal();openFullPrintSheet();" class="btn-kids bg-[#845ef7] border-b-[4px] border-[#5f3dc4] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer uppercase">📄 SCHEDA COMPLETA ALUNNO</button>
+        <button type="button" onclick="clearAllClassRecords()" class="btn-kids bg-[#fa5252] border-b-[4px] border-[#c92a2a] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer uppercase">🗑️ CANCELLA TUTTO</button>
+      </div>
+
+      <div class="overflow-x-auto border-2 border-[#bfe0fc] rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#e7f5ff] text-[#183a5a] border-b-2 border-[#bfe0fc] uppercase">
+              <th class="p-2.5">COGNOME</th><th class="p-2.5">NOME</th><th class="p-2.5">CLASSE</th>
+              <th class="p-2.5 text-center">LISTENING</th><th class="p-2.5 text-center">SPEAKING</th>
+              <th class="p-2.5 text-center">READING</th><th class="p-2.5 text-center">WRITING</th><th class="p-2.5 text-center">MEDIA</th>
+              <th class="no-print p-2.5 text-center">ELIMINA</th>
+            </tr>
+          </thead>
+          <tbody id="class-records-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UNIT_NAME = 'Unit 3';
+    const DEFAULT_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzVzC1Gpeofkt-jxryFDWdYsakaD0yZE5Wx4sHMeWuiRBlBgvfD2GDTEDczkEmViP710Q/exec';
+    const DEFAULT_TEACHER_PIN = '2908';
+    const STORAGE_KEY = 'english_unit3_skills_records_v1';
+    const STUDENT_PROFILE_KEY = 'english_pc_assigned_student_v1';
+    const SHEET_URL_STORAGE_KEY = 'english_unit3_google_sheet_url';
+    const PIN_STORAGE_KEY = 'english_unit3_teacher_pin';
+
+    let lastSubmittedPayload = null;
+    let currentPinAction = 'REGISTER';
+    let teacherUnlockedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+    let sessionSubmittedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+    let skillSummaries = {};
+    let listeningPlayState = {
+      1: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      2: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      3: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      4: { playsUsed: 0, maxPlays: 2, extraUnlocked: false }
+    };
+
+    function getGoogleSheetUrl() {
+      try { const s = localStorage.getItem(SHEET_URL_STORAGE_KEY); if (s && s.trim()) return s.trim(); } catch (e) {}
+      return DEFAULT_GOOGLE_SHEET_URL;
+    }
+    function getTeacherPin() {
+      try { const s = localStorage.getItem(PIN_STORAGE_KEY); if (s && s.trim()) return s.trim(); } catch (e) {}
+      return DEFAULT_TEACHER_PIN;
+    }
+    function saveAssignedStudentToPC(nome, cognome, classe) {
+      try { if (nome || cognome) localStorage.setItem(STUDENT_PROFILE_KEY, JSON.stringify({ nome, cognome, classe })); } catch (e) {}
+    }
+    function restoreAssignedStudentFromPC() {
+      try {
+        const raw = localStorage.getItem(STUDENT_PROFILE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.nome) document.getElementById('input-nome').value = d.nome.toUpperCase();
+        if (d.cognome) document.getElementById('input-cognome').value = d.cognome.toUpperCase();
+        if (d.classe) document.getElementById('input-classe').value = d.classe.toUpperCase();
+        syncStudentInputs(false);
+      } catch (e) {}
+    }
+
+    function calculateGrade10(correct, total) { return total > 0 ? Math.round((correct / total) * 10) : 0; }
+    function getItalianGradeEvaluation(g) {
+      g = Number(g);
+      if (g <= 5) return { label: 'NON SUFFICIENTE', textColor: 'text-[#9c3838]', bgClass: 'bg-[#fdeeee]', borderClass: 'border-[#e06c75]' };
+      if (g === 6) return { label: 'SUFFICIENTE', textColor: 'text-[#8a6100]', bgClass: 'bg-[#fff9db]', borderClass: 'border-[#fcc419]' };
+      if (g === 7) return { label: 'DISCRETO', textColor: 'text-[#1c7ed6]', bgClass: 'bg-[#e7f5ff]', borderClass: 'border-[#339af0]' };
+      if (g === 8) return { label: 'BUONO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#e3f7ed]', borderClass: 'border-[#52b080]' };
+      if (g === 9) return { label: 'DISTINTO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#d3f9d8]', borderClass: 'border-[#40c057]' };
+      return { label: 'OTTIMO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#d3f9d8]', borderClass: 'border-[#2b8a3e]' };
+    }
+    function computeStudentAverage(rec) {
+      const vals = [rec.listening, rec.speaking, rec.reading, rec.writing].filter(v => v !== '' && v !== null && v !== undefined && !isNaN(Number(v))).map(Number);
+      return vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : null;
+    }
+
+    // AUDIO NATURALE E CHIARO
+    let speechRate = 1.0, isSlowMode = false, sequenceTimer = null, cachedVoice = null;
+    function getPreferredEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const preferredNames = [
+        'Google UK English Female', 'Google UK English Male',
+        'Microsoft Libby Online (Natural)', 'Microsoft Sonia Online (Natural)',
+        'Microsoft Aria Online (Natural)', 'Microsoft Jenny Online (Natural)',
+        'Samantha', 'Serena', 'Kate', 'Daniel', 'Karen', 'Moira'
+      ];
+      for (const name of preferredNames) {
+        const found = voices.find(v => v.name && v.name.toLowerCase().includes(name.toLowerCase()));
+        if (found) return found;
+      }
+      const gb = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-gb'));
+      if (gb) return gb;
+      const en = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+      return en || null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => { cachedVoice = getPreferredEnglishVoice(); };
+    }
+    function stopAllSpeech() {
+      if (sequenceTimer) { clearTimeout(sequenceTimer); sequenceTimer = null; }
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    function speakSingle(text, onDone = null) {
+      stopAllSpeech();
+      if (!('speechSynthesis' in window)) { if (onDone) onDone(); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = cachedVoice || getPreferredEnglishVoice();
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-GB'; }
+      u.rate = isSlowMode ? 0.72 : 0.90;
+      u.pitch = 1.05;
+      u.volume = 1.0;
+      if (onDone) {
+        u.onend = onDone;
+        u.onerror = onDone;
+      }
+      window.speechSynthesis.speak(u);
+    }
+    function speakSequence(phrases, pauseMs = 1400) {
+      stopAllSpeech();
+      let idx = 0;
+      const next = () => {
+        if (idx >= phrases.length) return;
+        speakSingle(phrases[idx++], () => { sequenceTimer = setTimeout(next, pauseMs); });
+      };
+      next();
+    }
+    function toggleSpeechSpeed() {
+      isSlowMode = !isSlowMode;
+      speechRate = isSlowMode ? 0.8 : 1.0;
+      document.getElementById('btn-speed').textContent = isSlowMode ? '🐢 0.8X' : '🔊 1.0X';
+    }
+
+    function openTeacherPinModal(action = 'REGISTER') {
+      stopAllSpeech();
+      currentPinAction = action;
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error-msg').classList.add('hidden');
+      document.getElementById('pin-modal-backdrop').classList.remove('hidden');
+    }
+    function closeTeacherPinModal() { document.getElementById('pin-modal-backdrop').classList.add('hidden'); }
+    function appendPinDigit(d) { const i = document.getElementById('pin-input'); if (i.value.length < 8) i.value += d; }
+    function clearPinInput() { document.getElementById('pin-input').value = ''; }
+    function verifyTeacherPin() {
+      if ((document.getElementById('pin-input').value || '').trim() === getTeacherPin()) {
+        closeTeacherPinModal();
+        if (currentPinAction.startsWith('UNLOCK_EX')) {
+          const n = Number(currentPinAction.replace('UNLOCK_EX', ''));
+          listeningPlayState[n].extraUnlocked = true;
+          listeningPlayState[n].maxPlays = 3;
+          updateListeningAudioControls(n);
+        } else if (currentPinAction.startsWith('UNLOCK_SKILL_')) {
+          const sk = currentPinAction.replace('UNLOCK_SKILL_', '');
+          teacherUnlockedSkills[sk] = true;
+          sessionSubmittedSkills[sk] = false;
+          updateHubCardsLockState();
+          openSkillCategory(sk);
+        } else {
+          openTeacherModal();
+        }
+      } else {
+        document.getElementById('pin-error-msg').classList.remove('hidden');
+      }
+    }
+    function updateListeningAudioControls(n) {
+      const st = listeningPlayState[n];
+      const btn = document.getElementById(`btn-play-ex${n}`);
+      if (!btn || !st) return;
+      const rem = Math.max(0, st.maxPlays - st.playsUsed);
+      btn.disabled = rem === 0;
+      btn.innerHTML = rem > 0 ? `<span>🔊</span><span>ASCOLTA TUTTO (${rem} RIMASTI)</span>` : `<span>🔇</span><span>TERMINATI</span>`;
+    }
+
+    function loadClassRecords() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; } }
+    function isSkillSubmittedForCurrentStudent(sk) {
+      if (teacherUnlockedSkills[sk]) return false;
+      if (sessionSubmittedSkills[sk]) return true;
+      const nome = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const cognome = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const classe = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      const rec = loadClassRecords().find(r => r.cognome === cognome && r.nome === nome && r.classe === classe);
+      if (!rec) return false;
+      const v = rec[sk.toLowerCase()];
+      return v !== '' && v !== null && v !== undefined;
+    }
+    function updateHubCardsLockState() {
+      ['LISTENING', 'SPEAKING', 'READING', 'WRITING'].forEach(sk => {
+        const badge = document.getElementById(`hub-badge-${sk}`);
+        if (!badge) return;
+        if (isSkillSubmittedForCurrentStudent(sk)) {
+          badge.textContent = '🔒 CONSEGNATA';
+          badge.className = 'bg-[#64748b] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase';
+        } else {
+          badge.textContent = 'APRI ➡️';
+          badge.className = 'bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase';
+        }
+      });
+    }
+    function syncStudentInputs(persist = true) {
+      const n = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const c = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const cl = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (persist) saveAssignedStudentToPC(n, c, cl);
+      const b = document.getElementById('student-badge');
+      if (n || c) {
+        b.classList.remove('hidden'); b.classList.add('flex');
+        document.getElementById('student-badge-text').textContent = `${c} ${n} (${cl || '-'})`;
+      }
+      if (n && c && cl) document.getElementById('hub-error').classList.add('hidden');
+      updateHubCardsLockState();
+    }
+    function getStudentInfo() {
+      const nome = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const cognome = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const classe = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (!nome || !cognome || !classe) { document.getElementById('hub-error').classList.remove('hidden'); return null; }
+      return { nome, cognome, classe };
+    }
+    function hideAllMainViews() {
+      ['screen-hub', 'skill-section-listening', 'skill-section-speaking', 'skill-section-reading', 'skill-section-writing', 'screen-results', 'full-print-sheet'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+    function goToSkillHub(focus = false) {
+      stopAllSpeech();
+      hideAllMainViews();
+      document.getElementById('screen-hub').classList.remove('hidden');
+      document.getElementById('active-skill-pill').classList.add('hidden');
+      document.getElementById('app-main-title').textContent = 'UNIT 3: MY BODY & MONSTERS';
+      updateHubCardsLockState();
+      if (focus) setTimeout(() => document.getElementById('input-nome').focus(), 50);
+    }
+    function openSkillCategory(sk) {
+      if (!getStudentInfo()) { goToSkillHub(true); return; }
+      if (isSkillSubmittedForCurrentStudent(sk)) { openTeacherPinModal(`UNLOCK_SKILL_${sk}`); return; }
+      stopAllSpeech();
+      hideAllMainViews();
+      document.getElementById('active-skill-pill').classList.remove('hidden');
+      document.getElementById('active-skill-pill').textContent = `🏠 ${sk} • CAMBIA`;
+      document.getElementById('app-main-title').textContent = `UNIT 3 • ${sk}`;
+      document.getElementById(`skill-section-${sk.toLowerCase()}`).classList.remove('hidden');
+      if (sk === 'LISTENING') goToStep(1);
+      if (sk === 'SPEAKING') renderSpeakingSection();
+      if (sk === 'READING') goToReadingStep(1);
+      if (sk === 'WRITING') goToWritingStep(1);
+    }
+    function goToStep(stepNum) {
+      stopAllSpeech();
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById(`step-${n}`).classList.toggle('hidden', n !== stepNum);
+        const btn = document.getElementById(`tab-btn-${n}`);
+        btn.className = n === stepNum
+          ? 'btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer'
+          : 'btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+      });
+    }
+    function goToReadingStep(stepNum) {
+      [1, 2, 3].forEach(n => {
+        document.getElementById(`read-step-${n}`).classList.toggle('hidden', n !== stepNum);
+        const btn = document.getElementById(`read-tab-btn-${n}`);
+        btn.className = n === stepNum
+          ? 'btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer'
+          : 'btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex items-center justify-center gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+      });
+    }
+    function goToWritingStep(stepNum) {
+      [1, 2].forEach(n => {
+        document.getElementById(`write-step-${n}`).classList.toggle('hidden', n !== stepNum);
+        const btn = document.getElementById(`write-tab-btn-${n}`);
+        btn.className = n === stepNum
+          ? 'btn-kids py-2.5 px-3 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base flex items-center justify-center gap-1.5 bg-[#845ef7] border-[#5f3dc4] text-white cursor-pointer'
+          : 'btn-kids py-2.5 px-3 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+      });
+    }
+
+    // LISTENING ES. 1
+    const ex1Items = [
+      { id: 'eye', label: 'EYE', emoji: '👁️', correctNum: 1, audioText: 'Number 1. Eye.' },
+      { id: 'mouth', label: 'MOUTH', emoji: '👄', correctNum: 2, audioText: 'Number 2. Mouth.' },
+      { id: 'arm', label: 'ARM', emoji: '💪', correctNum: 3, audioText: 'Number 3. Arm.' },
+      { id: 'leg', label: 'LEG', emoji: '🦵', correctNum: 4, audioText: 'Number 4. Leg.' },
+      { id: 'ear', label: 'EAR', emoji: '👂', correctNum: 5, audioText: 'Number 5. Ear.' },
+      { id: 'nose', label: 'NOSE', emoji: '👃', correctNum: 6, audioText: 'Number 6. Nose.' },
+      { id: 'foot', label: 'FOOT', emoji: '🦶', correctNum: 7, audioText: 'Number 7. Foot.' },
+      { id: 'hand', label: 'HAND', emoji: '✋', correctNum: 8, audioText: 'Number 8. Hand.' },
+      { id: 'hair', label: 'HAIR', emoji: '💇', correctNum: 9, audioText: 'Number 9. Hair.' },
+      { id: 'tummy', label: 'TUMMY', emoji: '🫃', correctNum: 10, audioText: 'Number 10. Tummy.' }
+    ];
+    let ex1Answers = {}, ex1ActiveNum = 1;
+    function playAllEx1() {
+      const st = listeningPlayState[1];
+      if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++; updateListeningAudioControls(1);
+      speakSequence(ex1Items.map(x => x.audioText), 1300);
+    }
+    function renderEx1() {
+      document.getElementById('ex1-active-hint').textContent = `NUMERO ATTIVO: ${ex1ActiveNum}`;
+      const bar = document.getElementById('ex1-audio-bar'); bar.innerHTML = '';
+      for (let n = 1; n <= 10; n++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = n;
+        b.onclick = () => { ex1ActiveNum = n; renderEx1(); };
+        b.className = `btn-kids py-2 rounded-xl border-2 text-sm cursor-pointer ${ex1ActiveNum === n ? 'bg-[#339af0] border-[#1c7ed6] text-white' : 'bg-white border-[#bfe0fc]'}`;
+        bar.appendChild(b);
+      }
+      const grid = document.getElementById('ex1-grid'); grid.innerHTML = '';
+      [...ex1Items].sort((a, b) => a.label.localeCompare(b.label)).forEach(it => {
+        const val = ex1Answers[it.id];
+        const card = document.createElement('div');
+        card.onclick = () => {
+          Object.keys(ex1Answers).forEach(k => { if (ex1Answers[k] === ex1ActiveNum) delete ex1Answers[k]; });
+          ex1Answers[it.id] = ex1ActiveNum;
+          if (ex1ActiveNum < 10) ex1ActiveNum++;
+          renderEx1();
+        };
+        card.className = `btn-kids rounded-2xl border-2 p-3 text-center cursor-pointer ${val ? 'bg-[#e3f7ed] border-[#52b080]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        card.innerHTML = `<div class="text-4xl mb-1">${it.emoji}</div><div class="text-xs text-[#183a5a] mb-1">${it.label}</div><span class="inline-block px-3 py-1 rounded-lg text-sm ${val ? 'bg-[#40c057] text-white' : 'bg-white border border-dashed border-[#339af0] text-[#339af0]'}">${val || '?'}</span>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // LISTENING ES. 2
+    const ex2Items = [
+      {
+        id: 'A', correct: 2,
+        audio: "Number 2. I've got long hair and a big nose.",
+        svg: `<svg viewBox="0 0 180 180" class="w-44 h-44 mx-auto">
+          <path d="M36,54 Q16,112 38,156 M144,54 Q164,112 142,156" stroke="#d6336c" stroke-width="20" stroke-linecap="round" fill="none"/>
+          <path d="M48,58 Q30,116 46,158 M132,58 Q150,116 134,158" stroke="#f783ac" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <ellipse cx="90" cy="94" rx="44" ry="50" fill="#ffe8cc" stroke="#183a5a" stroke-width="3.5"/>
+          <path d="M42,66 Q90,12 138,66 Q90,46 42,66 Z" fill="#f783ac" stroke="#183a5a" stroke-width="3.5"/>
+          <circle cx="70" cy="80" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="110" cy="80" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/>
+          <circle cx="70" cy="80" r="3" fill="#183a5a"/><circle cx="110" cy="80" r="3" fill="#183a5a"/>
+          <ellipse cx="90" cy="106" rx="26" ry="19" fill="#ff6b6b" stroke="#183a5a" stroke-width="3"/>
+          <ellipse cx="80" cy="100" rx="7" ry="4" fill="#ffc9c9"/>
+          <path d="M76,132 Q90,139 104,132" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'B', correct: 4,
+        audio: "Number 4. I've got big eyes and long legs.",
+        svg: `<svg viewBox="0 0 180 180" class="w-44 h-44 mx-auto">
+          <rect x="64" y="88" width="14" height="74" rx="6" fill="#4dabf7" stroke="#183a5a" stroke-width="3"/>
+          <rect x="102" y="88" width="14" height="74" rx="6" fill="#4dabf7" stroke="#183a5a" stroke-width="3"/>
+          <ellipse cx="62" cy="164" rx="16" ry="8" fill="#1c7ed6" stroke="#183a5a" stroke-width="2.5"/>
+          <ellipse cx="118" cy="164" rx="16" ry="8" fill="#1c7ed6" stroke="#183a5a" stroke-width="2.5"/>
+          <ellipse cx="90" cy="60" rx="46" ry="38" fill="#74c0fc" stroke="#183a5a" stroke-width="3.5"/>
+          <circle cx="68" cy="54" r="19" fill="#fff" stroke="#183a5a" stroke-width="3"/>
+          <circle cx="112" cy="54" r="19" fill="#fff" stroke="#183a5a" stroke-width="3"/>
+          <circle cx="68" cy="54" r="7" fill="#183a5a"/><circle cx="112" cy="54" r="7" fill="#183a5a"/>
+          <circle cx="71" cy="51" r="2.5" fill="#fff"/><circle cx="115" cy="51" r="2.5" fill="#fff"/>
+          <path d="M74,80 Q90,89 106,80" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'C', correct: 6,
+        audio: "Number 6. I've got big ears and a big tummy.",
+        svg: `<svg viewBox="0 0 180 180" class="w-44 h-44 mx-auto">
+          <ellipse cx="26" cy="74" rx="24" ry="34" transform="rotate(-12 26 74)" fill="#69db7c" stroke="#183a5a" stroke-width="3.5"/>
+          <ellipse cx="154" cy="74" rx="24" ry="34" transform="rotate(12 154 74)" fill="#69db7c" stroke="#183a5a" stroke-width="3.5"/>
+          <ellipse cx="26" cy="74" rx="12" ry="20" transform="rotate(-12 26 74)" fill="#d3f9d8"/>
+          <ellipse cx="154" cy="74" rx="12" ry="20" transform="rotate(12 154 74)" fill="#d3f9d8"/>
+          <ellipse cx="90" cy="102" rx="52" ry="58" fill="#8ce99a" stroke="#183a5a" stroke-width="3.5"/>
+          <ellipse cx="90" cy="126" rx="40" ry="30" fill="#d3f9d8" stroke="#40c057" stroke-width="2.5"/>
+          <circle cx="72" cy="72" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="108" cy="72" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/>
+          <circle cx="72" cy="72" r="3" fill="#183a5a"/><circle cx="108" cy="72" r="3" fill="#183a5a"/>
+          <path d="M76,88 Q90,96 104,88" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'D', correct: 1,
+        audio: "Number 1. I've got short hair and big hands.",
+        svg: `<svg viewBox="0 0 180 180" class="w-44 h-44 mx-auto">
+          <path d="M68,40 L76,18 L90,34 L104,18 L112,40" fill="none" stroke="#183a5a" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M28,82 C12,70 4,84 14,96 C4,102 10,118 24,112 C26,128 42,124 44,106 C56,98 44,78 28,82 Z" fill="#ff922b" stroke="#183a5a" stroke-width="3"/>
+          <path d="M152,82 C168,70 176,84 166,96 C176,102 170,118 156,112 C154,128 138,124 136,106 C124,98 136,78 152,82 Z" fill="#ff922b" stroke="#183a5a" stroke-width="3"/>
+          <ellipse cx="90" cy="94" rx="42" ry="50" fill="#fcc419" stroke="#183a5a" stroke-width="3.5"/>
+          <circle cx="74" cy="78" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="106" cy="78" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/>
+          <circle cx="74" cy="78" r="3" fill="#183a5a"/><circle cx="106" cy="78" r="3" fill="#183a5a"/>
+          <path d="M72,108 Q90,122 108,108" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'E', correct: 3,
+        audio: "Number 3. I've got a big mouth and long arms.",
+        svg: `<svg viewBox="0 0 180 180" class="w-44 h-44 mx-auto">
+          <rect x="4" y="84" width="56" height="14" rx="7" fill="#cc5de8" stroke="#183a5a" stroke-width="3"/>
+          <rect x="120" y="84" width="56" height="14" rx="7" fill="#cc5de8" stroke="#183a5a" stroke-width="3"/>
+          <ellipse cx="90" cy="90" rx="42" ry="50" fill="#e599f7" stroke="#183a5a" stroke-width="3.5"/>
+          <circle cx="74" cy="68" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="106" cy="68" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/>
+          <circle cx="74" cy="68" r="3" fill="#183a5a"/><circle cx="106" cy="68" r="3" fill="#183a5a"/>
+          <path d="M54,90 Q90,138 126,90 Z" fill="#fa5252" stroke="#183a5a" stroke-width="3"/>
+          <rect x="70" y="92" width="11" height="10" fill="#fff" stroke="#183a5a" stroke-width="1.5"/>
+          <rect x="99" y="92" width="11" height="10" fill="#fff" stroke="#183a5a" stroke-width="1.5"/>
+        </svg>`
+      },
+      {
+        id: 'F', correct: 5,
+        audio: "Number 5. I've got small eyes and long feet.",
+        svg: `<svg viewBox="0 0 180 180" class="w-44 h-44 mx-auto">
+          <ellipse cx="44" cy="150" rx="40" ry="13" fill="#ff6b6b" stroke="#183a5a" stroke-width="3"/>
+          <ellipse cx="136" cy="150" rx="40" ry="13" fill="#ff6b6b" stroke="#183a5a" stroke-width="3"/>
+          <rect x="66" y="114" width="14" height="34" fill="#845ef7" stroke="#183a5a" stroke-width="3"/>
+          <rect x="100" y="114" width="14" height="34" fill="#845ef7" stroke="#183a5a" stroke-width="3"/>
+          <ellipse cx="90" cy="78" rx="44" ry="44" fill="#b197fc" stroke="#183a5a" stroke-width="3.5"/>
+          <circle cx="74" cy="68" r="4" fill="#183a5a"/><circle cx="106" cy="68" r="4" fill="#183a5a"/>
+          <path d="M74,94 Q90,104 106,94" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+    let ex2Answers = {}, ex2ActiveNum = 1;
+    function playAllEx2() {
+      const st = listeningPlayState[2];
+      if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++; updateListeningAudioControls(2);
+      speakSequence([...ex2Items].sort((a, b) => a.correct - b.correct).map(x => x.audio), 1600);
+    }
+    function renderEx2() {
+      document.getElementById('ex2-active-hint').textContent = `NUMERO ATTIVO: ${ex2ActiveNum}`;
+      const bar = document.getElementById('ex2-audio-bar'); bar.innerHTML = '';
+      for (let n = 1; n <= 6; n++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = n;
+        b.onclick = () => { ex2ActiveNum = n; renderEx2(); };
+        b.className = `btn-kids py-2 rounded-xl border-2 text-sm cursor-pointer ${ex2ActiveNum === n ? 'bg-[#339af0] border-[#1c7ed6] text-white' : 'bg-white border-[#bfe0fc]'}`;
+        bar.appendChild(b);
+      }
+      const g = document.getElementById('ex2-grid'); g.innerHTML = '';
+      ex2Items.forEach(it => {
+        const val = ex2Answers[it.id];
+        const c = document.createElement('div');
+        c.onclick = () => {
+          Object.keys(ex2Answers).forEach(k => { if (ex2Answers[k] === ex2ActiveNum) delete ex2Answers[k]; });
+          ex2Answers[it.id] = ex2ActiveNum;
+          if (ex2ActiveNum < 6) ex2ActiveNum++;
+          renderEx2();
+        };
+        c.className = `btn-kids rounded-2xl border-2 p-3 flex flex-col items-center gap-2 text-center cursor-pointer ${val ? 'bg-[#e3f7ed] border-[#52b080]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        c.innerHTML = `<div class="text-base text-[#1c7ed6] uppercase">PERSONAGGIO ${it.id}</div>${it.svg}<span class="inline-block px-4 py-1.5 rounded-xl text-base ${val ? 'bg-[#40c057] text-white' : 'bg-white border-2 border-dashed border-[#339af0] text-[#339af0]'}">${val || '?'}</span>`;
+        g.appendChild(c);
+      });
+    }
+
+    const monsterTarget = { hair: 'green', eyes: 'purple', mouth: 'yellow', ears: 'pink', arms: 'brown', hands: 'orange', legs: 'black', feet: 'red' };
+    const colorPaletteList = [
+      { id: 'green', hex: '#51cf66' }, { id: 'purple', hex: '#9775fa' }, { id: 'yellow', hex: '#ffd43b' },
+      { id: 'pink', hex: '#f783ac' }, { id: 'brown', hex: '#a97142' }, { id: 'orange', hex: '#ff922b' },
+      { id: 'black', hex: '#343a40' }, { id: 'red', hex: '#ff6b6b' }, { id: 'blue', hex: '#339af0' }
+    ];
+    let selectedBrush = 'green', monsterAnswers = {};
+    function playAllEx3() {
+      const st = listeningPlayState[3];
+      if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++; updateListeningAudioControls(3);
+      speakSequence([
+        'Colour the hair green.', 'Colour the eyes purple.', 'Colour the mouth yellow.',
+        'Colour the ears pink.', 'Colour the arms brown.', 'Colour the hands orange.',
+        'Colour the legs black.', 'Colour the feet red.'
+      ], 1500);
+    }
+    function renderColorPalette() {
+      const p = document.getElementById('color-palette'); p.innerHTML = '';
+      colorPaletteList.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.onclick = () => { selectedBrush = c.id; renderColorPalette(); };
+        b.className = `btn-kids w-9 h-9 rounded-full border-2 cursor-pointer ${selectedBrush === c.id ? 'border-[#183a5a] scale-110 ring-2 ring-[#339af0]' : 'border-white'}`;
+        b.style.backgroundColor = c.hex;
+        p.appendChild(b);
+      });
+    }
+    function paintMonsterPart(partKey, idsStr) {
+      const c = colorPaletteList.find(x => x.id === selectedBrush);
+      if (!c) return;
+      monsterAnswers[partKey] = c.id;
+      idsStr.split(',').forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('fill', c.hex); });
+      renderMonsterStatus();
+    }
+    function renderMonsterStatus() {
+      document.getElementById('monster-status').innerHTML = Object.keys(monsterTarget).map(k => `<div>${k.toUpperCase()}: <span class="text-[#1c7ed6]">${(monsterAnswers[k] || '-').toUpperCase()}</span></div>`).join('');
+    }
+
+    // LISTENING ES. 4
+    const ex4Items = [
+      {
+        id: 1, title: 'DOG', text: "I've got long ears.", correct: 'T',
+        svg: `<svg viewBox="0 0 150 150" class="w-36 h-36 mx-auto"><ellipse cx="30" cy="86" rx="18" ry="42" transform="rotate(14 30 86)" fill="#8d5524" stroke="#183a5a" stroke-width="3.5"/><ellipse cx="120" cy="86" rx="18" ry="42" transform="rotate(-14 120 86)" fill="#8d5524" stroke="#183a5a" stroke-width="3.5"/><circle cx="75" cy="70" r="36" fill="#d0a98f" stroke="#183a5a" stroke-width="3.5"/><ellipse cx="75" cy="84" rx="18" ry="14" fill="#f3d9b1"/><circle cx="60" cy="58" r="5" fill="#183a5a"/><circle cx="90" cy="58" r="5" fill="#183a5a"/><ellipse cx="75" cy="76" rx="10" ry="7" fill="#183a5a"/><path d="M64,90 Q75,100 86,90" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/><path d="M71,94 Q75,110 79,94 Z" fill="#ff6b6b" stroke="#183a5a" stroke-width="1.5"/></svg>`
+      },
+      {
+        id: 2, title: 'CAT', text: "I've got a big nose.", correct: 'F',
+        svg: `<svg viewBox="0 0 150 150" class="w-36 h-36 mx-auto"><polygon points="36,56 50,16 68,46" fill="#ffa94d" stroke="#183a5a" stroke-width="3.5"/><polygon points="114,56 100,16 82,46" fill="#ffa94d" stroke="#183a5a" stroke-width="3.5"/><polygon points="46,48 54,28 62,44" fill="#ffc9c9"/><polygon points="104,48 96,28 88,44" fill="#ffc9c9"/><circle cx="75" cy="76" r="36" fill="#ffd8a8" stroke="#183a5a" stroke-width="3.5"/><circle cx="60" cy="64" r="6" fill="#183a5a"/><circle cx="90" cy="64" r="6" fill="#183a5a"/><polygon points="71,76 79,76 75,81" fill="#ff6b6b" stroke="#183a5a" stroke-width="1.5"/><path d="M66,88 Q75,93 84,88" fill="none" stroke="#183a5a" stroke-width="2.5" stroke-linecap="round"/><path d="M24,74 L52,78 M24,86 L52,82 M126,74 L98,78 M126,86 L98,82" stroke="#183a5a" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 3, title: 'GIRL', text: "I've got short hair.", correct: 'F',
+        svg: `<svg viewBox="0 0 150 150" class="w-36 h-36 mx-auto"><path d="M32,54 Q18,108 34,136 M118,54 Q132,108 116,136" stroke="#6d4c41" stroke-width="18" stroke-linecap="round" fill="none"/><circle cx="75" cy="68" r="32" fill="#ffdbac" stroke="#183a5a" stroke-width="3.5"/><path d="M38,60 Q75,14 112,60 Q75,42 38,60 Z" fill="#8d5524" stroke="#183a5a" stroke-width="3.5"/><circle cx="62" cy="64" r="4.5" fill="#183a5a"/><circle cx="88" cy="64" r="4.5" fill="#183a5a"/><circle cx="52" cy="74" r="5" fill="#ffc9c9"/><circle cx="98" cy="74" r="5" fill="#ffc9c9"/><path d="M64,84 Q75,94 86,84" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/><rect x="50" y="38" width="14" height="6" rx="3" fill="#ff6b6b" stroke="#183a5a" stroke-width="1.5"/></svg>`
+      }
+    ];
+    let ex4Answers = {};
+    function playAllEx4() {
+      const st = listeningPlayState[4];
+      if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++; updateListeningAudioControls(4);
+      speakSequence(ex4Items.map(x => `Number ${x.id}. ${x.text}`), 1600);
+    }
+    function renderEx4() {
+      const g = document.getElementById('ex4-grid'); g.innerHTML = '';
+      ex4Items.forEach(it => {
+        const ch = ex4Answers[it.id] || '';
+        const c = document.createElement('div');
+        c.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-4 text-center space-y-2';
+        c.innerHTML = `${it.svg}<div class="text-lg text-[#183a5a] uppercase mb-2">${it.id}. ${it.title}</div><div class="flex justify-center gap-2">
+          <button type="button" onclick="ex4Answers[${it.id}]='T';renderEx4()" class="btn-kids w-12 h-12 rounded-xl border-2 text-lg cursor-pointer ${ch === 'T' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#183a5a]'}">T</button>
+          <button type="button" onclick="ex4Answers[${it.id}]='F';renderEx4()" class="btn-kids w-12 h-12 rounded-xl border-2 text-lg cursor-pointer ${ch === 'F' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#183a5a]'}">F</button>
+        </div>`;
+        g.appendChild(c);
+      });
+    }
+
+    function submitListeningTest() {
+      const student = getStudentInfo(); if (!student) return;
+
+      let s1 = 0;
+      const r1 = ex1Items.map(it => {
+        const given = ex1Answers[it.id] || '-';
+        const ok = Number(given) === it.correctNum;
+        if (ok) s1++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.label}: ${given}${ok ? '' : ` (${it.correctNum})`}</div>`;
+      }).join('');
+
+      let s2 = 0;
+      const r2 = ex2Items.map(it => {
+        const given = ex2Answers[it.id] || '-';
+        const ok = Number(given) === it.correct;
+        if (ok) s2++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.id}: ${given}${ok ? '' : ` (${it.correct})`}</div>`;
+      }).join('');
+
+      let s3 = 0;
+      const r3 = Object.keys(monsterTarget).map(k => {
+        const given = (monsterAnswers[k] || '-').toUpperCase();
+        const corr = monsterTarget[k].toUpperCase();
+        const ok = monsterAnswers[k] === monsterTarget[k];
+        if (ok) s3++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${k.toUpperCase()}: ${given}${ok ? '' : ` (${corr})`}</div>`;
+      }).join('');
+
+      let s4 = 0;
+      const r4 = ex4Items.map(it => {
+        const given = ex4Answers[it.id] || '-';
+        const ok = given === it.correct;
+        if (ok) s4++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.id}. ${it.title}: ${given}${ok ? '' : ` (${it.correct})`}</div>`;
+      }).join('');
+
+      const tot = s1 + s2 + s3 + s4, max = 27;
+      skillSummaries.LISTENING = `1. BODY: ${s1}/10 • 2. WHO: ${s2}/6 • 3. COLOUR: ${s3}/8 • 4. T/F: ${s4}/3`;
+      const reviewHtml = `
+        <div class="review-block"><div class="review-block-title">1. BODY (${s1}/10)</div><div class="review-grid-5">${r1}</div></div>
+        <div class="review-block"><div class="review-block-title">2. WHO IS SPEAKING (${s2}/6)</div><div class="review-grid-3">${r2}</div></div>
+        <div class="review-block"><div class="review-block-title">3. COLOUR THE MONSTER (${s3}/8)</div><div class="review-grid-2">${r3}</div></div>
+        <div class="review-block"><div class="review-block-title">4. TRUE / FALSE (${s4}/3)</div><div class="review-grid-3">${r4}</div></div>
+      `;
+
+      renderFinalResultsScreen({
+        student, abilita: 'LISTENING', votoDecimi: calculateGrade10(tot, max),
+        evaluation: getItalianGradeEvaluation(calculateGrade10(tot, max)),
+        totalCorrect: tot, maxScore: max, errorsCount: max - tot, reviewHtml
+      });
+    }
+
+    // SPEAKING
+    const speakingQuestions = [
+      "What can you see?", "How many monsters can you see?", "Where are they?", "Point to a small nose.",
+      "Point to long ears.", "Point to a big tummy.", "Point to short hair.", "Point to long legs.",
+      "Who's got big hands?", "Who's got big feet?", "Who's got long arms?", "Who's got a big mouth?"
+    ];
+    let speakingGrades = {};
+    function playAllSpeakingQuestions() { speakSequence(speakingQuestions, 1600); }
+    function renderSpeakingSection() {
+      document.getElementById('speaking-live-counter').textContent = `${Object.keys(speakingGrades).length} / 12 VALUTATE`;
+      const list = document.getElementById('speaking-questions-list'); list.innerHTML = '';
+      speakingQuestions.forEach((q, idx) => {
+        const g = speakingGrades[idx];
+        const row = document.createElement('div');
+        row.className = `rounded-2xl border-2 p-3 flex items-center justify-between gap-2 ${g === true ? 'bg-[#e3f7ed] border-[#52b080]' : g === false ? 'bg-[#fdeeee] border-[#e06c75]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        row.innerHTML = `<div class="text-sm sm:text-base text-[#183a5a]">${idx + 1}. ${q}</div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="speakSingle('${q.replace(/'/g, "\\'")}')" class="btn-kids bg-[#339af0] text-white px-2.5 py-1 rounded-xl text-xs cursor-pointer">🔊</button>
+            <button type="button" onclick="speakingGrades[${idx}]=true;renderSpeakingSection()" class="btn-kids px-2.5 py-1 rounded-xl border-2 text-xs cursor-pointer ${g === true ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#bfe0fc]'}">OK</button>
+            <button type="button" onclick="speakingGrades[${idx}]=false;renderSpeakingSection()" class="btn-kids px-2.5 py-1 rounded-xl border-2 text-xs cursor-pointer ${g === false ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#bfe0fc]'}">NO</button>
+          </div>`;
+        list.appendChild(row);
+      });
+    }
+    function submitSpeakingTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let tot = 0;
+      const rSp = speakingQuestions.map((q, idx) => {
+        const ok = speakingGrades[idx] === true;
+        const status = speakingGrades[idx] === true ? 'OK' : (speakingGrades[idx] === false ? 'NO' : '-');
+        if (ok) tot++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${idx + 1}. ${q} [${status}]</div>`;
+      }).join('');
+
+      const max = speakingQuestions.length;
+      skillSummaries.SPEAKING = `RISPOSTE ORALI CORRETTE: ${tot} / ${max}`;
+      const reviewHtml = `<div class="review-block"><div class="review-block-title">SPEAKING (${tot}/${max})</div><div class="review-grid-2">${rSp}</div></div>`;
+
+      renderFinalResultsScreen({
+        student, abilita: 'SPEAKING', votoDecimi: calculateGrade10(tot, max),
+        evaluation: getItalianGradeEvaluation(calculateGrade10(tot, max)),
+        totalCorrect: tot, maxScore: max, errorsCount: max - tot, reviewHtml
+      });
+    }
+
+    // READING ES. 1
+    function getReadingMonstersHTML() {
+      return `
+        <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 text-center">
+          <div class="text-base text-[#1c7ed6] uppercase mb-1">MONSTER A</div>
+          <svg viewBox="0 0 220 220" class="w-48 h-48 mx-auto">
+            <circle cx="58" cy="84" r="10" fill="#ffc9c9" stroke="#183a5a" stroke-width="3"/>
+            <circle cx="162" cy="84" r="10" fill="#ffc9c9" stroke="#183a5a" stroke-width="3"/>
+            <rect x="44" y="108" width="24" height="12" rx="6" fill="#ffc9c9" stroke="#183a5a" stroke-width="3"/>
+            <rect x="152" y="108" width="24" height="12" rx="6" fill="#ffc9c9" stroke="#183a5a" stroke-width="3"/>
+            <circle cx="40" cy="114" r="8" fill="#ff8787" stroke="#183a5a" stroke-width="2.5"/>
+            <circle cx="180" cy="114" r="8" fill="#ff8787" stroke="#183a5a" stroke-width="2.5"/>
+            <rect x="86" y="162" width="14" height="28" rx="6" fill="#ffc9c9" stroke="#183a5a" stroke-width="3"/>
+            <rect x="120" y="162" width="14" height="28" rx="6" fill="#ffc9c9" stroke="#183a5a" stroke-width="3"/>
+            <ellipse cx="90" cy="194" rx="14" ry="8" fill="#c92a2a" stroke="#183a5a" stroke-width="2.5"/>
+            <ellipse cx="130" cy="194" rx="14" ry="8" fill="#c92a2a" stroke="#183a5a" stroke-width="2.5"/>
+            <ellipse cx="110" cy="108" rx="56" ry="62" fill="#ffc9c9" stroke="#183a5a" stroke-width="3.5"/>
+            <ellipse cx="110" cy="136" rx="40" ry="28" fill="#ffe3e3" stroke="#ff8787" stroke-width="2.5"/>
+            <path d="M88,48 L96,26 L108,44 L120,26 L128,46" fill="none" stroke="#183a5a" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="92" cy="76" r="5" fill="#183a5a"/><circle cx="128" cy="76" r="5" fill="#183a5a"/>
+            <circle cx="110" cy="88" r="5" fill="#ff6b6b" stroke="#183a5a" stroke-width="2"/>
+            <path d="M78,98 Q110,132 142,98 Z" fill="#fa5252" stroke="#183a5a" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 text-center">
+          <div class="text-base text-[#1c7ed6] uppercase mb-1">MONSTER B</div>
+          <svg viewBox="0 0 220 220" class="w-48 h-48 mx-auto">
+            <rect x="86" y="124" width="14" height="72" rx="6" fill="#74c0fc" stroke="#183a5a" stroke-width="3"/>
+            <rect x="120" y="124" width="14" height="72" rx="6" fill="#74c0fc" stroke="#183a5a" stroke-width="3"/>
+            <ellipse cx="86" cy="200" rx="18" ry="8" fill="#1c7ed6" stroke="#183a5a" stroke-width="2.5"/>
+            <ellipse cx="134" cy="200" rx="18" ry="8" fill="#1c7ed6" stroke="#183a5a" stroke-width="2.5"/>
+            <ellipse cx="110" cy="88" rx="40" ry="48" fill="#a5d8ff" stroke="#183a5a" stroke-width="3.5"/>
+            <circle cx="94" cy="74" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="94" cy="74" r="3.5" fill="#183a5a"/>
+            <circle cx="126" cy="74" r="8" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="126" cy="74" r="3.5" fill="#183a5a"/>
+            <path d="M100,102 Q110,108 120,102" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 text-center">
+          <div class="text-base text-[#1c7ed6] uppercase mb-1">MONSTER C</div>
+          <svg viewBox="0 0 220 220" class="w-48 h-48 mx-auto">
+            <ellipse cx="48" cy="84" rx="26" ry="18" fill="#8ce99a" stroke="#183a5a" stroke-width="3"/>
+            <ellipse cx="172" cy="84" rx="26" ry="18" fill="#8ce99a" stroke="#183a5a" stroke-width="3"/>
+            <rect x="18" y="106" width="54" height="12" rx="6" fill="#8ce99a" stroke="#183a5a" stroke-width="3"/>
+            <rect x="148" y="106" width="54" height="12" rx="6" fill="#8ce99a" stroke="#183a5a" stroke-width="3"/>
+            <circle cx="16" cy="112" r="16" fill="#40c057" stroke="#183a5a" stroke-width="3"/>
+            <circle cx="204" cy="112" r="16" fill="#40c057" stroke="#183a5a" stroke-width="3"/>
+            <rect x="88" y="152" width="13" height="28" rx="5" fill="#8ce99a" stroke="#183a5a" stroke-width="3"/>
+            <rect x="119" y="152" width="13" height="28" rx="5" fill="#8ce99a" stroke="#183a5a" stroke-width="3"/>
+            <ellipse cx="72" cy="184" rx="30" ry="9" fill="#2b8a3e" stroke="#183a5a" stroke-width="2.5"/>
+            <ellipse cx="148" cy="184" rx="30" ry="9" fill="#2b8a3e" stroke="#183a5a" stroke-width="2.5"/>
+            <ellipse cx="110" cy="106" rx="38" ry="52" fill="#b2f2bb" stroke="#183a5a" stroke-width="3.5"/>
+            <circle cx="94" cy="78" r="14" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="94" cy="78" r="5" fill="#183a5a"/>
+            <circle cx="126" cy="78" r="14" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="126" cy="78" r="5" fill="#183a5a"/>
+            <ellipse cx="110" cy="104" rx="19" ry="7" fill="#40c057" stroke="#183a5a" stroke-width="2.5"/>
+            <path d="M102,126 Q110,130 118,126" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    // READING ES. 2: COSTRUTTORE GUIDATO CON DISEGNI (100% AUTOMATICO)
+    const builderConfig = [
+      {
+        key: 'hair', title: '1. HAIR', correct: 'long',
+        options: [
+          {
+            val: 'long',
+            svg: `<svg viewBox="0 0 80 60" class="w-16 h-12 mx-auto"><path d="M18,22 Q8,42 16,54 M62,22 Q72,42 64,54" stroke="#7950f2" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M16,24 Q40,2 64,24 Q40,14 16,24 Z" fill="#9775fa" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          },
+          {
+            val: 'short',
+            svg: `<svg viewBox="0 0 80 60" class="w-16 h-12 mx-auto"><path d="M22,38 L28,18 L36,32 L44,14 L52,32 L60,18 L64,38" fill="none" stroke="#7950f2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+          }
+        ]
+      },
+      {
+        key: 'eyes', title: '2. EYES', correct: 'two_small',
+        options: [
+          {
+            val: 'two_small',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><circle cx="24" cy="25" r="7" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="24" cy="25" r="3" fill="#183a5a"/><circle cx="56" cy="25" r="7" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="56" cy="25" r="3" fill="#183a5a"/></svg>`
+          },
+          {
+            val: 'two_big',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><circle cx="22" cy="25" r="15" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="22" cy="25" r="5" fill="#183a5a"/><circle cx="58" cy="25" r="15" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="58" cy="25" r="5" fill="#183a5a"/></svg>`
+          },
+          {
+            val: 'one',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><circle cx="40" cy="25" r="16" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="40" cy="25" r="6" fill="#183a5a"/></svg>`
+          }
+        ]
+      },
+      {
+        key: 'nose', title: '3. NOSE', correct: 'big',
+        options: [
+          {
+            val: 'big',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><ellipse cx="40" cy="25" rx="20" ry="14" fill="#ff6b6b" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          },
+          {
+            val: 'small',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><circle cx="40" cy="25" r="7" fill="#ff6b6b" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          }
+        ]
+      },
+      {
+        key: 'mouth', title: '4. MOUTH', correct: 'big',
+        options: [
+          {
+            val: 'big',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><path d="M12,14 Q40,50 68,14 Z" fill="#fa5252" stroke="#183a5a" stroke-width="2.5"/><rect x="26" y="16" width="8" height="6" fill="#fff" stroke="#183a5a" stroke-width="1"/><rect x="46" y="16" width="8" height="6" fill="#fff" stroke="#183a5a" stroke-width="1"/></svg>`
+          },
+          {
+            val: 'small',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><path d="M26,24 Q40,34 54,24" fill="none" stroke="#183a5a" stroke-width="3.5" stroke-linecap="round"/></svg>`
+          }
+        ]
+      },
+      {
+        key: 'arms', title: '5. ARMS', correct: 'two_long',
+        options: [
+          {
+            val: 'two_long',
+            svg: `<svg viewBox="0 0 80 40" class="w-16 h-8 mx-auto"><rect x="4" y="14" width="32" height="10" rx="5" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/><rect x="44" y="14" width="32" height="10" rx="5" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          },
+          {
+            val: 'two_short',
+            svg: `<svg viewBox="0 0 80 40" class="w-16 h-8 mx-auto"><rect x="16" y="14" width="16" height="10" rx="5" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/><rect x="48" y="14" width="16" height="10" rx="5" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          }
+        ]
+      },
+      {
+        key: 'hands', title: '6. HANDS', correct: 'two_small',
+        options: [
+          {
+            val: 'two_small',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><circle cx="24" cy="25" r="8" fill="#ff922b" stroke="#183a5a" stroke-width="2.5"/><circle cx="56" cy="25" r="8" fill="#ff922b" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          },
+          {
+            val: 'two_big',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><circle cx="22" cy="25" r="15" fill="#ff922b" stroke="#183a5a" stroke-width="2.5"/><circle cx="58" cy="25" r="15" fill="#ff922b" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          }
+        ]
+      },
+      {
+        key: 'legs', title: '7. LEGS', correct: 'one_short',
+        options: [
+          {
+            val: 'one_short',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><rect x="33" y="16" width="14" height="22" rx="5" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          },
+          {
+            val: 'two_long',
+            svg: `<svg viewBox="0 0 80 50" class="w-16 h-10 mx-auto"><rect x="22" y="6" width="12" height="38" rx="5" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/><rect x="46" y="6" width="12" height="38" rx="5" fill="#69db7c" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          }
+        ]
+      },
+      {
+        key: 'feet', title: '8. FOOT / FEET', correct: 'big',
+        options: [
+          {
+            val: 'big',
+            svg: `<svg viewBox="0 0 80 44" class="w-16 h-9 mx-auto"><ellipse cx="40" cy="22" rx="28" ry="12" fill="#fa5252" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          },
+          {
+            val: 'small',
+            svg: `<svg viewBox="0 0 80 44" class="w-16 h-9 mx-auto"><ellipse cx="26" cy="22" rx="11" ry="6" fill="#fa5252" stroke="#183a5a" stroke-width="2.5"/><ellipse cx="54" cy="22" rx="11" ry="6" fill="#fa5252" stroke="#183a5a" stroke-width="2.5"/></svg>`
+          }
+        ]
+      }
+    ];
+    let builderState = {};
+
+    function resetMonsterBuilder() {
+      builderState = {};
+      renderMonsterBuilder();
+    }
+
+    function selectBuilderOption(key, val) {
+      builderState[key] = val;
+      renderMonsterBuilder();
+    }
+
+    function renderMonsterBuilderSVG() {
+      const s = builderState;
+      const parts = [];
+
+      // Hair
+      if (s.hair === 'long') {
+        parts.push(`<path d="M84,96 Q58,156 76,206 M196,96 Q222,156 204,206" stroke="#7950f2" stroke-width="26" stroke-linecap="round" fill="none"/>`);
+        parts.push(`<path d="M84,90 Q140,26 196,90 Q140,66 84,90 Z" fill="#9775fa" stroke="#183a5a" stroke-width="3.5"/>`);
+      } else if (s.hair === 'short') {
+        parts.push(`<path d="M108,74 L118,50 L132,68 L146,48 L158,68 L170,52 L176,74" fill="none" stroke="#7950f2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`);
+      }
+
+      // Arms + Hands
+      const armLen = s.arms === 'two_long' ? 68 : (s.arms === 'two_short' ? 32 : 0);
+      const handR = s.hands === 'two_big' ? 18 : (s.hands === 'two_small' ? 8 : 0);
+      if (armLen > 0) {
+        const lx = 88 - armLen;
+        const rx = 192;
+        parts.push(`<rect x="${lx}" y="148" width="${armLen}" height="14" rx="7" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>`);
+        parts.push(`<rect x="${rx}" y="148" width="${armLen}" height="14" rx="7" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>`);
+        if (handR > 0) {
+          parts.push(`<circle cx="${lx}" cy="155" r="${handR}" fill="#ff922b" stroke="#183a5a" stroke-width="3"/>`);
+          parts.push(`<circle cx="${rx + armLen}" cy="155" r="${handR}" fill="#ff922b" stroke="#183a5a" stroke-width="3"/>`);
+        }
+      }
+
+      // Legs + Feet
+      const footRx = s.feet === 'big' ? 34 : (s.feet === 'small' ? 15 : 0);
+      const footRy = s.feet === 'big' ? 14 : (s.feet === 'small' ? 7 : 0);
+      if (s.legs === 'one_short') {
+        parts.push(`<rect x="129" y="208" width="22" height="32" rx="8" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>`);
+        if (footRx > 0) {
+          parts.push(`<ellipse cx="140" cy="246" rx="${footRx}" ry="${footRy}" fill="#fa5252" stroke="#183a5a" stroke-width="3"/>`);
+        }
+      } else if (s.legs === 'two_long') {
+        parts.push(`<rect x="108" y="204" width="16" height="54" rx="6" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>`);
+        parts.push(`<rect x="156" y="204" width="16" height="54" rx="6" fill="#69db7c" stroke="#183a5a" stroke-width="3"/>`);
+        if (footRx > 0) {
+          parts.push(`<ellipse cx="110" cy="260" rx="${Math.min(footRx, 26)}" ry="${footRy}" fill="#fa5252" stroke="#183a5a" stroke-width="3"/>`);
+          parts.push(`<ellipse cx="170" cy="260" rx="${Math.min(footRx, 26)}" ry="${footRy}" fill="#fa5252" stroke="#183a5a" stroke-width="3"/>`);
+        }
+      }
+
+      // Body
+      parts.push(`<ellipse cx="140" cy="144" rx="58" ry="68" fill="#8ce99a" stroke="#183a5a" stroke-width="3.5"/>`);
+      parts.push(`<ellipse cx="140" cy="176" rx="34" ry="22" fill="#d3f9d8"/>`);
+
+      // Eyes
+      if (s.eyes === 'two_small') {
+        parts.push(`<circle cx="118" cy="116" r="7" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="118" cy="116" r="3" fill="#183a5a"/>`);
+        parts.push(`<circle cx="162" cy="116" r="7" fill="#fff" stroke="#183a5a" stroke-width="2.5"/><circle cx="162" cy="116" r="3" fill="#183a5a"/>`);
+      } else if (s.eyes === 'two_big') {
+        parts.push(`<circle cx="116" cy="116" r="18" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="116" cy="116" r="6" fill="#183a5a"/>`);
+        parts.push(`<circle cx="164" cy="116" r="18" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="164" cy="116" r="6" fill="#183a5a"/>`);
+      } else if (s.eyes === 'one') {
+        parts.push(`<circle cx="140" cy="114" r="20" fill="#fff" stroke="#183a5a" stroke-width="3"/><circle cx="140" cy="114" r="7" fill="#183a5a"/>`);
+      }
+
+      // Nose
+      if (s.nose === 'big') {
+        parts.push(`<ellipse cx="140" cy="142" rx="18" ry="13" fill="#ff6b6b" stroke="#183a5a" stroke-width="3"/>`);
+      } else if (s.nose === 'small') {
+        parts.push(`<circle cx="140" cy="138" r="5" fill="#ff6b6b" stroke="#183a5a" stroke-width="2.5"/>`);
+      }
+
+      // Mouth
+      if (s.mouth === 'big') {
+        parts.push(`<path d="M104,164 Q140,206 176,164 Z" fill="#fa5252" stroke="#183a5a" stroke-width="3"/>`);
+        parts.push(`<rect x="122" y="166" width="10" height="8" fill="#fff" stroke="#183a5a" stroke-width="1.5"/>`);
+        parts.push(`<rect x="148" y="166" width="10" height="8" fill="#fff" stroke="#183a5a" stroke-width="1.5"/>`);
+      } else if (s.mouth === 'small') {
+        parts.push(`<path d="M128,166 Q140,174 152,166" fill="none" stroke="#183a5a" stroke-width="3" stroke-linecap="round"/>`);
+      }
+
+      return parts.join('');
+    }
+
+    function renderMonsterBuilder() {
+      const doneCount = builderConfig.filter(c => builderState[c.key]).length;
+      const badge = document.getElementById('builder-progress-badge');
+      if (badge) badge.textContent = `${doneCount} / ${builderConfig.length} SCELTI`;
+
+      const svg = document.getElementById('builder-monster-svg');
+      if (svg) svg.innerHTML = renderMonsterBuilderSVG();
+
+      const controls = document.getElementById('builder-controls');
+      if (!controls) return;
+      controls.innerHTML = builderConfig.map(c => `
+        <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3">
+          <div class="text-xs sm:text-sm text-[#1c7ed6] mb-2 uppercase">${c.title}</div>
+          <div class="flex flex-wrap gap-2">
+            ${c.options.map(opt => `
+              <button type="button" onclick="selectBuilderOption('${c.key}', '${opt.val}')"
+                class="btn-kids flex-1 min-w-[70px] p-2 rounded-xl border-2 cursor-pointer flex items-center justify-center ${builderState[c.key] === opt.val ? 'bg-[#e7f5ff] border-[#339af0] ring-2 ring-[#339af0]' : 'bg-white border-[#bfe0fc] hover:border-[#339af0]'}">
+                ${opt.svg}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // READING ES. 3 (1F, 2F, 3F, 4T, 5T, 6F)
+    const readEx3Items = [
+      { id: 1, text: "I've got long ears.", correct: 'F' },
+      { id: 2, text: "I've got small hands.", correct: 'F' },
+      { id: 3, text: "I've got a small tummy.", correct: 'F' },
+      { id: 4, text: "I've got short legs.", correct: 'T' },
+      { id: 5, text: "I've got long hair.", correct: 'T' },
+      { id: 6, text: "I've got a big mouth.", correct: 'F' }
+    ];
+    let readEx3Answers = {};
+    function renderReadEx3() {
+      const l = document.getElementById('read-ex3-list'); l.innerHTML = '';
+      readEx3Items.forEach(it => {
+        const ch = readEx3Answers[it.id] || '';
+        const d = document.createElement('div');
+        d.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex items-center justify-between gap-2';
+        d.innerHTML = `<span class="text-sm sm:text-base">${it.id}. "${it.text}"</span><div class="flex gap-1.5">
+          <button type="button" onclick="readEx3Answers[${it.id}]='T';renderReadEx3()" class="btn-kids w-9 h-9 rounded-xl border-2 cursor-pointer ${ch === 'T' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#183a5a]'}">T</button>
+          <button type="button" onclick="readEx3Answers[${it.id}]='F';renderReadEx3()" class="btn-kids w-9 h-9 rounded-xl border-2 cursor-pointer ${ch === 'F' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#183a5a]'}">F</button>
+        </div>`;
+        l.appendChild(d);
+      });
+    }
+
+    function submitReadingTest() {
+      const student = getStudentInfo(); if (!student) return;
+
+      const m1 = document.getElementById('r1-match-1').value || '-';
+      const m2 = document.getElementById('r1-match-2').value || '-';
+      const okM1 = m1 === 'C', okM2 = m2 === 'A';
+      const s1 = (okM1 ? 1 : 0) + (okM2 ? 1 : 0);
+      const r1 = `
+        <div class="review-item-pill ${okM1 ? 'ok' : 'ko'}">${okM1 ? '✅' : '❌'} TESTO 1: ${m1}${okM1 ? '' : ' (C)'}</div>
+        <div class="review-item-pill ${okM2 ? 'ok' : 'ko'}">${okM2 ? '✅' : '❌'} TESTO 2: ${m2}${okM2 ? '' : ' (A)'}</div>
+      `;
+
+      let s2 = 0;
+      const r2 = builderConfig.map(c => {
+        const given = (builderState[c.key] || '-').toUpperCase().replace('_', ' ');
+        const corr = c.correct.toUpperCase().replace('_', ' ');
+        const ok = builderState[c.key] === c.correct;
+        if (ok) s2++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${c.title}: ${given}${ok ? '' : ` (${corr})`}</div>`;
+      }).join('');
+
+      let s3 = 0;
+      const r3 = readEx3Items.map(it => {
+        const given = readEx3Answers[it.id] || '-';
+        const ok = given === it.correct;
+        if (ok) s3++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} N.${it.id}: ${given}${ok ? '' : ` (${it.correct})`}</div>`;
+      }).join('');
+
+      const tot = s1 + s2 + s3, max = 2 + builderConfig.length + 6;
+      skillSummaries.READING = `1. MATCH: ${s1}/2 • 2. BUILD: ${s2}/8 • 3. TRUE/FALSE: ${s3}/6`;
+      const reviewHtml = `
+        <div class="review-block"><div class="review-block-title">1. MATCH (${s1}/2)</div><div class="review-grid-2">${r1}</div></div>
+        <div class="review-block">
+          <div class="review-block-title">2. BUILD THE MONSTER (${s2}/8)</div>
+          <div class="flex flex-wrap items-center gap-3">
+            <svg viewBox="0 0 280 280" class="w-24 h-24 bg-[#f8fbff] rounded-xl border border-[#bfe0fc] shrink-0">${renderMonsterBuilderSVG()}</svg>
+            <div class="flex-1 review-grid-2">${r2}</div>
+          </div>
+        </div>
+        <div class="review-block"><div class="review-block-title">3. TRUE / FALSE (${s3}/6)</div><div class="review-grid-3">${r3}</div></div>
+      `;
+
+      renderFinalResultsScreen({
+        student, abilita: 'READING', votoDecimi: calculateGrade10(tot, max),
+        evaluation: getItalianGradeEvaluation(calculateGrade10(tot, max)),
+        totalCorrect: tot, maxScore: max, errorsCount: max - tot, reviewHtml
+      });
+    }
+
+    // WRITING
+    const CW_ROWS = 11, CW_COLS = 11;
+    const cwWords = [
+      { num: 1, word: 'FOOT', r: 0, c: 2, dir: 'V' },
+      { num: 2, word: 'EYES', r: 1, c: 0, dir: 'H' },
+      { num: 3, word: 'NOSE', r: 3, c: 0, dir: 'H' },
+      { num: 4, word: 'ARM', r: 3, c: 5, dir: 'V' },
+      { num: 5, word: 'EAR', r: 3, c: 3, dir: 'V' },
+      { num: 6, word: 'HAND', r: 5, c: 1, dir: 'H' },
+      { num: 7, word: 'TUMMY', r: 7, c: 1, dir: 'H' },
+      { num: 8, word: 'MOUTH', r: 5, c: 7, dir: 'V' },
+      { num: 9, word: 'HAIR', r: 9, c: 4, dir: 'H' },
+      { num: 10, word: 'LEG', r: 0, c: 8, dir: 'V' }
+    ];
+    let cwSolution = Array.from({ length: CW_ROWS }, () => Array(CW_COLS).fill(null));
+    let cwNums = Array.from({ length: CW_ROWS }, () => Array(CW_COLS).fill(''));
+    cwWords.forEach(w => {
+      cwNums[w.r][w.c] = w.num;
+      for (let i = 0; i < w.word.length; i++) {
+        const rr = w.r + (w.dir === 'V' ? i : 0);
+        const cc = w.c + (w.dir === 'H' ? i : 0);
+        if (rr < CW_ROWS && cc < CW_COLS) cwSolution[rr][cc] = w.word[i];
+      }
+    });
+    function renderCrossword() {
+      const g = document.getElementById('crossword-grid');
+      g.style.gridTemplateColumns = `repeat(${CW_COLS}, 36px)`;
+      g.innerHTML = '';
+      for (let r = 0; r < CW_ROWS; r++) {
+        for (let c = 0; c < CW_COLS; c++) {
+          if (cwSolution[r][c]) {
+            const w = document.createElement('div');
+            w.className = 'relative';
+            if (cwNums[r][c]) {
+              const s = document.createElement('span'); s.className = 'cw-num'; s.textContent = cwNums[r][c]; w.appendChild(s);
+            }
+            const inp = document.createElement('input');
+            inp.maxLength = 1; inp.className = 'cw-cell'; inp.dataset.r = r; inp.dataset.c = c;
+            w.appendChild(inp); g.appendChild(w);
+          } else {
+            const e = document.createElement('div'); e.className = 'cw-empty'; g.appendChild(e);
+          }
+        }
+      }
+    }
+
+    function evaluateWritingDescription(text, requiredWords) {
+      const clean = (text || '').toLowerCase();
+      const foundWords = requiredWords.filter(w => new RegExp(`\\b${w}s?\\b`).test(clean));
+      const adjectives = ['long', 'short', 'big', 'small', 'red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'black', 'white', 'brown'];
+      const foundAdj = adjectives.filter(a => new RegExp(`\\b${a}\\b`).test(clean));
+      const hasSentenceStructure = /(i'?ve got|i have got)/.test(clean);
+      const adjScore = foundAdj.length >= 2 ? 2 : (foundAdj.length === 1 ? 1 : 0);
+      const structScore = hasSentenceStructure ? 1 : 0;
+      return {
+        bodyOk: foundWords.length, bodyMax: requiredWords.length,
+        adjScore, structScore,
+        total: foundWords.length + adjScore + structScore,
+        max: requiredWords.length + 3
+      };
+    }
+
+    function submitWritingTest() {
+      const student = getStudentInfo(); if (!student) return;
+      const t1 = document.getElementById('w1-text-1').value;
+      const t2 = document.getElementById('w1-text-2').value;
+      const ev1 = evaluateWritingDescription(t1, ['eye', 'mouth', 'arm', 'hand', 'leg', 'feet']);
+      const ev2 = evaluateWritingDescription(t2, ['hair', 'eye', 'ear', 'nose', 'mouth', 'arm', 'hand', 'leg', 'feet']);
+
+      let cwOk = 0, cwTot = 0;
+      const cwWordResults = cwWords.map(w => {
+        let wordOk = true;
+        let typed = '';
+        for (let i = 0; i < w.word.length; i++) {
+          const rr = w.r + (w.dir === 'V' ? i : 0);
+          const cc = w.c + (w.dir === 'H' ? i : 0);
+          const inp = document.querySelector(`.cw-cell[data-r="${rr}"][data-c="${cc}"]`);
+          const ch = inp ? (inp.value.trim().toUpperCase() || '_') : '_';
+          typed += ch;
+          if (ch !== w.word[i]) wordOk = false;
+        }
+        return `<div class="review-item-pill ${wordOk ? 'ok' : 'ko'}">${wordOk ? '✅' : '❌'} ${w.num}. ${typed}${wordOk ? '' : ` (${w.word})`}</div>`;
+      }).join('');
+
+      document.querySelectorAll('.cw-cell').forEach(inp => {
+        cwTot++;
+        const r = Number(inp.dataset.r), c = Number(inp.dataset.c);
+        if (inp.value.trim().toUpperCase() === cwSolution[r][c]) cwOk++;
+      });
+
+      const tot = ev1.total + ev2.total + cwOk;
+      const max = ev1.max + ev2.max + cwTot;
+      skillSummaries.WRITING = `M1: ${ev1.total}/${ev1.max} • M2: ${ev2.total}/${ev2.max} • CRUCIVERBA: ${cwOk}/${cwTot}`;
+      const reviewHtml = `
+        <div class="review-block">
+          <div class="review-block-title">1. LOOK &amp; WRITE (${ev1.total + ev2.total}/${ev1.max + ev2.max})</div>
+          <div class="review-grid-2">
+            <div class="review-item-pill ${ev1.total >= ev1.max - 2 ? 'ok' : 'ko'}">MONSTER 1: PAROLE ${ev1.bodyOk}/${ev1.bodyMax} • AGG ${ev1.adjScore}/2 • I'VE GOT ${ev1.structScore}/1</div>
+            <div class="review-item-pill ${ev2.total >= ev2.max - 2 ? 'ok' : 'ko'}">MONSTER 2: PAROLE ${ev2.bodyOk}/${ev2.bodyMax} • AGG ${ev2.adjScore}/2 • I'VE GOT ${ev2.structScore}/1</div>
+          </div>
+        </div>
+        <div class="review-block">
+          <div class="review-block-title">2. CROSSWORD (${cwOk}/${cwTot} LETTERE)</div>
+          <div class="review-grid-5">${cwWordResults}</div>
+        </div>
+      `;
+
+      renderFinalResultsScreen({
+        student, abilita: 'WRITING', votoDecimi: calculateGrade10(tot, max),
+        evaluation: getItalianGradeEvaluation(calculateGrade10(tot, max)),
+        totalCorrect: tot, maxScore: max, errorsCount: max - tot, reviewHtml
+      });
+    }
+
+    function saveStudentSkillGrade({ cognome, nome, classe, abilita, votoDecimi, reviewHtml = '' }) {
+      const records = loadClassRecords();
+      const idx = records.findIndex(r => r.cognome === cognome && r.nome === nome && r.classe === classe);
+      let rec = idx >= 0
+        ? records[idx]
+        : { cognome, nome, classe, listening: '', speaking: '', reading: '', writing: '', mediaTotale: null, details: {} };
+      if (!rec.details) rec.details = {};
+      rec[abilita.toLowerCase()] = votoDecimi;
+      if (reviewHtml) rec.details[abilita] = reviewHtml;
+      rec.mediaTotale = computeStudentAverage(rec);
+      if (idx >= 0) records[idx] = rec; else records.push(rec);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+      return rec;
+    }
+
+    // SCHEDA COMPLETA DI STAMPA (MAX 2 PAGINE A4) CON FIRMA DOCENTE E GENITORI
+    function openFullPrintSheet() {
+      stopAllSpeech();
+      const nome = (document.getElementById('input-nome').value || '').trim().toUpperCase() || '____________';
+      const cognome = (document.getElementById('input-cognome').value || '').trim().toUpperCase() || '____________';
+      const classe = (document.getElementById('input-classe').value || '').trim().toUpperCase() || '____';
+      const rec = loadClassRecords().find(r => r.cognome === cognome && r.nome === nome && r.classe === classe) || { listening: '', speaking: '', reading: '', writing: '', details: {} };
+      const media = computeStudentAverage(rec);
+      const today = new Date().toLocaleDateString('it-IT');
+      const fmt = v => (v !== '' && v !== null && v !== undefined) ? `${v} / 10 (${getItalianGradeEvaluation(v).label})` : 'NON SVOLTA';
+
+      const toCompact = html => (html || '')
+        .replace(/review-block-title/g, 'fp-ex-title')
+        .replace(/review-block/g, 'fp-ex-group')
+        .replace(/review-grid-2/g, 'fp-grid-2')
+        .replace(/review-grid-3/g, 'fp-grid-3')
+        .replace(/review-grid-5/g, 'fp-grid-5')
+        .replace(/review-item-pill/g, 'fp-pill');
+
+      const detailBlock = sk => (rec.details && rec.details[sk])
+        ? toCompact(rec.details[sk])
+        : `<div class="text-xs text-[#64748b] uppercase">${skillSummaries[sk] || 'NON SVOLTA'}</div>`;
+
+      const skillCard = (icon, sk, votoVal, addBreak = false) => `
+        <div class="fp-skill-card ${addBreak ? 'fp-page-break' : ''}">
+          <div class="fp-skill-header">
+            <span>${icon} ${sk}</span>
+            <span class="text-[#1c7ed6]">${fmt(votoVal)}</span>
+          </div>
+          ${detailBlock(sk)}
+        </div>
+      `;
+
+      const sheet = document.getElementById('full-print-sheet');
+      sheet.innerHTML = `
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-4 py-2 rounded-xl text-sm cursor-pointer uppercase">⬅️ TORNA AL MENU</button>
+          <button type="button" onclick="window.print()" class="btn-kids bg-[#40c057] border-b-[4px] border-[#2b8a3e] text-white px-5 py-2 rounded-xl text-sm cursor-pointer uppercase">🖨️ STAMPA SCHEDA (MAX 2 PAGINE A4)</button>
+        </div>
+
+        <div class="space-y-2">
+          <!-- INTESTAZIONE PAGINA 1 -->
+          <div class="flex flex-wrap items-center justify-between border-b-2 border-[#bfe0fc] pb-2 mb-2">
+            <div>
+              <div class="text-[11px] text-[#1c7ed6] uppercase">INGLESE • CLASSE 2ª PRIMARIA</div>
+              <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">SCHEDA COMPLETA • UNIT 3: MY BODY &amp; MONSTERS</h2>
+            </div>
+            <div class="text-right text-xs text-[#183a5a] uppercase">DATA: ${today}</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 bg-[#f4faff] border border-[#bfe0fc] rounded-xl p-2 text-xs uppercase mb-2">
+            <div><strong>COGNOME:</strong> ${cognome}</div>
+            <div><strong>NOME:</strong> ${nome}</div>
+            <div><strong>CLASSE:</strong> ${classe}</div>
+          </div>
+
+          <!-- PAGINA 1: LISTENING + SPEAKING -->
+          ${skillCard('🎧', 'LISTENING', rec.listening, false)}
+          ${skillCard('🗣️', 'SPEAKING', rec.speaking, true)}
+
+          <!-- PAGINA 2: READING + WRITING + MEDIA E FIRME -->
+          ${skillCard('📖', 'READING', rec.reading, false)}
+          ${skillCard('✏️', 'WRITING', rec.writing, false)}
+
+          <div class="bg-[#e3f7ed] border-2 border-[#52b080] rounded-xl p-3 uppercase space-y-3 mt-2">
+            <div class="text-base text-[#1b5e3c] flex flex-wrap justify-between items-center gap-2">
+              <span><strong>MEDIA COMPLESSIVA:</strong> ${media !== null ? `${media} / 10` : '—'}</span>
+              <span class="text-xs">${cognome} ${nome} (${classe})</span>
+            </div>
+            <div class="grid grid-cols-2 gap-6 pt-2 text-xs text-[#1b5e3c]">
+              <div>FIRMA DOCENTE: _____________________________</div>
+              <div>FIRMA DEI GENITORI: _________________________</div>
+            </div>
+          </div>
+        </div>
+      `;
+      hideAllMainViews();
+      sheet.classList.remove('hidden');
+    }
+
+    function renderFinalResultsScreen({ student, abilita, votoDecimi, evaluation, totalCorrect, maxScore, errorsCount, reviewHtml }) {
+      sessionSubmittedSkills[abilita] = true;
+      teacherUnlockedSkills[abilita] = false;
+      const updated = saveStudentSkillGrade({ cognome: student.cognome, nome: student.nome, classe: student.classe, abilita, votoDecimi, reviewHtml });
+      updateHubCardsLockState();
+
+      document.getElementById('student-summary-banner').innerHTML = `<div><strong>ALUNNO:</strong> ${student.cognome} ${student.nome}</div><div><strong>CLASSE:</strong> ${student.classe} • <strong>ABILITÀ:</strong> ${abilita}</div>`;
+      const gb = document.getElementById('final-grade-box');
+      gb.className = `md:col-span-6 ${evaluation.bgClass} border-2 ${evaluation.borderClass} rounded-2xl p-4 flex flex-col items-center justify-center text-center`;
+      document.getElementById('final-grade-value').className = `text-3xl sm:text-4xl ${evaluation.textColor} mt-0.5`;
+      document.getElementById('final-grade-value').textContent = `${votoDecimi} / 10`;
+      document.getElementById('final-grade-label').className = `text-xl sm:text-2xl ${evaluation.textColor} uppercase mt-0.5`;
+      document.getElementById('final-grade-label').textContent = evaluation.label;
+      document.getElementById('final-raw-errors').textContent = `${totalCorrect} SU ${maxScore} PUNTI • ${errorsCount} ERRORI`;
+      document.getElementById('detailed-review').innerHTML = reviewHtml;
+
+      hideAllMainViews();
+      document.getElementById('screen-results').classList.remove('hidden');
+
+      lastSubmittedPayload = {
+        unit: UNIT_NAME,
+        cognome: updated.cognome,
+        nome: updated.nome,
+        classe: updated.classe,
+        abilita,
+        listening: updated.listening !== '' ? updated.listening : '',
+        speaking: updated.speaking !== '' ? updated.speaking : '',
+        reading: updated.reading !== '' ? updated.reading : '',
+        writing: updated.writing !== '' ? updated.writing : '',
+        mediaTotale: updated.mediaTotale !== null ? updated.mediaTotale : ''
+      };
+      sendResultsToGoogleSheet(lastSubmittedPayload);
+    }
+
+    async function sendResultsToGoogleSheet(payload) {
+      const textEl = document.getElementById('cloud-sync-text');
+      try {
+        await fetch(getGoogleSheetUrl(), {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        textEl.textContent = `✅ VOTO DI ${payload.abilita} (${UNIT_NAME}) INVIATO AL FOGLIO GOOGLE!`;
+      } catch (e) {
+        textEl.textContent = '⚠️ OFFLINE: SALVATO IN MEMORIA LOCALE.';
+        document.getElementById('btn-retry-sync').classList.remove('hidden');
+      }
+    }
+    function retryLastCloudSync() { if (lastSubmittedPayload) sendResultsToGoogleSheet(lastSubmittedPayload); }
+    function saveGoogleSheetUrl() {
+      const u = (document.getElementById('input-google-sheet-url').value || '').trim();
+      if (u) localStorage.setItem(SHEET_URL_STORAGE_KEY, u);
+      const el = document.getElementById('sheet-test-feedback');
+      el.textContent = '✅ URL SALVATO!'; el.classList.remove('hidden');
+    }
+    async function testGoogleSheetConnection() {
+      await sendResultsToGoogleSheet({ unit: UNIT_NAME, cognome: 'TEST', nome: 'CONNESSIONE', classe: '2A', abilita: 'TEST', listening: 10, speaking: 10, reading: 10, writing: 10, mediaTotale: 10 });
+      const el = document.getElementById('sheet-test-feedback');
+      el.textContent = '✅ RIGA DI TEST INVIATA A ' + UNIT_NAME; el.classList.remove('hidden');
+    }
+
+    function openTeacherModal() {
+      document.getElementById('input-google-sheet-url').value = getGoogleSheetUrl();
+      const records = loadClassRecords();
+      const tbody = document.getElementById('class-records-tbody');
+      if (!records.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-[#64748b] uppercase">NESSUN DATO SALVATO SU QUESTO DISPOSITIVO</td></tr>`;
+      } else {
+        tbody.innerHTML = records.map((r, idx) => `
+          <tr class="border-b border-[#e3f2fd]">
+            <td class="p-2.5">${r.cognome}</td>
+            <td class="p-2.5">${r.nome}</td>
+            <td class="p-2.5">${r.classe}</td>
+            <td class="p-2.5 text-center">${r.listening !== '' && r.listening !== undefined ? r.listening : '—'}</td>
+            <td class="p-2.5 text-center">${r.speaking !== '' && r.speaking !== undefined ? r.speaking : '—'}</td>
+            <td class="p-2.5 text-center">${r.reading !== '' && r.reading !== undefined ? r.reading : '—'}</td>
+            <td class="p-2.5 text-center">${r.writing !== '' && r.writing !== undefined ? r.writing : '—'}</td>
+            <td class="p-2.5 text-center">${computeStudentAverage(r) !== null ? computeStudentAverage(r) : '—'}</td>
+            <td class="no-print p-2.5 text-center">
+              <button type="button" onclick="deleteSingleStudentRecord(${idx})" class="btn-kids bg-[#fdeeee] border border-[#e06c75] text-[#9c3838] px-2.5 py-1 rounded-lg text-xs cursor-pointer" title="Elimina alunno">🗑️</button>
+            </td>
+          </tr>`).join('');
+      }
+      document.getElementById('teacher-modal-backdrop').classList.remove('hidden');
+    }
+    function deleteSingleStudentRecord(index) {
+      const records = loadClassRecords();
+      const rec = records[index];
+      if (!rec) return;
+      if (!confirm(`Vuoi eliminare i dati di ${rec.cognome} ${rec.nome} (${rec.classe})?`)) return;
+      records.splice(index, 1);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+      updateHubCardsLockState();
+      openTeacherModal();
+    }
+    function clearAllClassRecords() {
+      if (!confirm('Vuoi eliminare TUTTI i dati salvati sul registro locale di questo dispositivo per Unit 3?')) return;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(STUDENT_PROFILE_KEY);
+      } catch (e) {}
+      sessionSubmittedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+      teacherUnlockedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+      skillSummaries = {};
+      updateHubCardsLockState();
+      openTeacherModal();
+    }
+    function closeTeacherModal() { document.getElementById('teacher-modal-backdrop').classList.add('hidden'); }
+    function exportClassCSV() {
+      const records = loadClassRecords();
+      let csv = 'Cognome;Nome;Classe;Listening;Speaking;Reading;Writing;Media\n';
+      records.forEach(r => { csv += `"${r.cognome}";"${r.nome}";"${r.classe}";"${r.listening}";"${r.speaking}";"${r.reading}";"${r.writing}";"${computeStudentAverage(r) || ''}"\n`; });
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Registro_Unit3.csv'; a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      cachedVoice = getPreferredEnglishVoice();
+      renderEx1(); renderEx2(); renderColorPalette(); renderMonsterStatus(); renderEx4();
+      renderSpeakingSection();
+      document.getElementById('reading-monsters-panel-1').innerHTML = getReadingMonstersHTML();
+      renderMonsterBuilder();
+      renderReadEx3(); renderCrossword();
+      restoreAssignedStudentFromPC();
+      [1, 2, 3, 4].forEach(n => updateListeningAudioControls(n));
+      updateHubCardsLockState();
+    });
+  </script>
+</body>
+</html>
