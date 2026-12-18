@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>UNIT 4 - ENGLISH SKILLS TEST (CLASSE 2ª)</title>
+
+  <!-- Google Fonts: Sniglet Regular (400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sniglet&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      font-family: 'Sniglet', Verdana, Arial, sans-serif !important;
+      font-weight: 400 !important;
+      text-transform: uppercase !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #f0f8ff;
+      color: #183a5a;
+      overflow-x: hidden;
+    }
+
+    input[type="url"] {
+      text-transform: none !important;
+    }
+
+    .btn-kids {
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-kids:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .speaking-pulse {
+      animation: pulseRing 0.55s ease-in-out infinite;
+    }
+
+    .animal-art {
+      font-size: 3.4rem;
+      line-height: 1;
+      user-select: none;
+      filter: drop-shadow(0 2px 3px rgba(24, 58, 90, 0.15));
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 7mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #main-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #full-print-sheet:not(.hidden) {
+        display: block !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      #full-print-sheet .fp-header {
+        border: 1.5px solid #bfe0fc !important;
+        border-radius: 12px !important;
+        background: #f4faff !important;
+        padding: 8px 12px !important;
+        margin-bottom: 7px !important;
+      }
+      #full-print-sheet .fp-grades-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        margin-bottom: 7px !important;
+      }
+      #full-print-sheet .fp-grade-card {
+        padding: 6px !important;
+        border-radius: 10px !important;
+      }
+      #full-print-sheet .fp-signature-box {
+        padding: 8px 12px !important;
+        margin-bottom: 8px !important;
+        border-radius: 10px !important;
+        font-size: 11px !important;
+        page-break-inside: avoid !important;
+      }
+      #full-print-sheet .fp-skill-block {
+        padding: 8px 10px !important;
+        margin-bottom: 8px !important;
+        border-radius: 12px !important;
+        border-width: 1.5px !important;
+        page-break-inside: avoid !important;
+      }
+      #full-print-sheet .fp-page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+      #full-print-sheet .fp-grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 4px 6px !important;
+      }
+      #full-print-sheet .fp-grid-4 {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 4px 5px !important;
+      }
+      #full-print-sheet .fp-grid-5 {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 4px 5px !important;
+      }
+      #full-print-sheet .fp-pill {
+        padding: 3px 6px !important;
+        border-radius: 6px !important;
+        font-size: 9.5px !important;
+        line-height: 1.25 !important;
+      }
+      #teacher-modal-backdrop { position: static !important; background: transparent !important; padding: 0 !important; }
+      #teacher-modal-card { max-height: none !important; overflow: visible !important; border: 1.5px solid #bfe0fc !important; padding: 8px !important; }
+      .review-block { page-break-inside: avoid !important; break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="no-print max-w-5xl mx-auto mb-3 bg-white rounded-[22px] border-2 border-[#bfe0fc] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <button type="button" onclick="goToSkillHub()" title="TORNA ALLA SCELTA DELLE 4 ABILITÀ" class="w-10 h-10 rounded-2xl bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white flex items-center justify-center text-xl cursor-pointer btn-kids">
+        🇬🇧
+      </button>
+      <div>
+        <div class="text-xs text-[#1c7ed6] tracking-wide">
+          INGLESE • CLASSE 2ª PRIMARIA
+        </div>
+        <h1 id="app-main-title" class="text-base sm:text-xl text-[#183a5a] leading-tight">
+          UNIT 4: ENGLISH SKILLS TEST
+        </h1>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <button type="button" id="active-skill-pill" onclick="goToSkillHub()" class="hidden btn-kids bg-[#e7f5ff] border-2 border-[#339af0] text-[#1c7ed6] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+        🏠 MENU ABILITÀ
+      </button>
+
+      <button type="button" id="student-badge" onclick="goToSkillHub(true)" class="hidden btn-kids bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm items-center gap-1.5 cursor-pointer">
+        <span>👤</span>
+        <span id="student-badge-text">ALUNNO</span>
+      </button>
+
+      <button type="button" id="btn-speed" onclick="toggleSpeechSpeed()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+        🔊 1.0X
+      </button>
+
+      <button type="button" onclick="openTeacherPinModal('REGISTER')" title="AREA RISERVATA DOCENTE" class="btn-kids bg-[#f8fbff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+        🔐
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="main-shell" class="max-w-5xl mx-auto">
+
+    <!-- =========================================================
+         SCHERMATA 0: HUB 4 ABILITÀ
+         ========================================================= -->
+    <section id="screen-hub" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+      <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-[20px] p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎒</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a]">I TUOI DATI (POSTAZIONE ASSEGNATA)</h2>
+          </div>
+          <span class="text-xs sm:text-sm text-[#1c7ed6] bg-white border border-[#bfe0fc] px-3 py-1 rounded-xl">
+            SALVATI IN AUTOMATICO SU QUESTO PC
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="input-nome" class="block text-sm text-[#183a5a] mb-1">NOME *</label>
+            <input type="text" id="input-nome" placeholder="ES. GIULIA" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none" />
+          </div>
+          <div>
+            <label for="input-cognome" class="block text-sm text-[#183a5a] mb-1">COGNOME *</label>
+            <input type="text" id="input-cognome" placeholder="ES. ROSSI" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none" />
+          </div>
+          <div>
+            <label for="input-classe" class="block text-sm text-[#183a5a] mb-1">CLASSE *</label>
+            <input type="text" id="input-classe" value="2A" placeholder="ES. 2A" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="hub-error" class="hidden mt-3 bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2 rounded-2xl text-sm text-center">
+          ⚠️ SCRIVI IL TUO NOME, COGNOME E CLASSE PRIMA DI APRIRE UNA SEZIONE!
+        </div>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a]">SCEGLI L'ABILITÀ DA SVOLGERE</h2>
+        <p class="text-sm text-[#1c7ed6]">OGNI ABILITÀ VIENE VALUTATA IN DECIMI (0 – 10). UNA VOLTA CONSEGNATA, È SBLOCCABILE SOLO DAL DOCENTE.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" id="hub-card-LISTENING" onclick="openSkillCategory('LISTENING')" class="btn-kids text-left bg-[#e7f5ff] hover:bg-[#d0ebff] border-2 border-b-[6px] border-[#339af0] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#339af0] text-white flex items-center justify-center text-3xl shrink-0">🎧</div>
+            <div>
+              <div class="text-xs text-[#1c7ed6]">ABILITÀ 1 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a]">LISTENING</div>
+              <div id="hub-sub-LISTENING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">COLORA, CHI PARLA E NUMERA GLI ANIMALI</div>
+            </div>
+          </div>
+          <span id="hub-badge-LISTENING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-SPEAKING" onclick="openSkillCategory('SPEAKING')" class="btn-kids text-left bg-[#fff9db] hover:bg-[#fff3bf] border-2 border-b-[6px] border-[#fcc419] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#fcc419] text-[#183a5a] flex items-center justify-center text-3xl shrink-0">🗣️</div>
+            <div>
+              <div class="text-xs text-[#b07d00]">ABILITÀ 2 • 15 DOMANDE ORALI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a]">SPEAKING</div>
+              <div id="hub-sub-SPEAKING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">OSSERVA LA FATTORIA E RISPONDI ALLE DOMANDE</div>
+            </div>
+          </div>
+          <span id="hub-badge-SPEAKING" class="bg-[#fcc419] text-[#183a5a] text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-READING" onclick="openSkillCategory('READING')" class="btn-kids text-left bg-[#e3f7ed] hover:bg-[#d3f9d8] border-2 border-b-[6px] border-[#52b080] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#40c057] text-white flex items-center justify-center text-3xl shrink-0">📖</div>
+            <div>
+              <div class="text-xs text-[#1b5e3c]">ABILITÀ 3 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a]">READING</div>
+              <div id="hub-sub-READING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">TRUE/FALSE, COLLEGA E CAN/CAN'T</div>
+            </div>
+          </div>
+          <span id="hub-badge-READING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-WRITING" onclick="openSkillCategory('WRITING')" class="btn-kids text-left bg-[#f3f0ff] hover:bg-[#e5dbff] border-2 border-b-[6px] border-[#9775fa] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#845ef7] text-white flex items-center justify-center text-3xl shrink-0">✏️</div>
+            <div>
+              <div class="text-xs text-[#5f3dc4]">ABILITÀ 4 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a]">WRITING</div>
+              <div id="hub-sub-WRITING" class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">ANAGRAMMI, FRASI CON CAN/CAN'T E COMPLETA</div>
+            </div>
+          </div>
+          <span id="hub-badge-WRITING" class="bg-[#845ef7] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0">APRI ➡️</span>
+        </button>
+      </div>
+
+      <div class="mt-5 pt-4 border-t-2 border-[#e3f2fd] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#1c7ed6] text-center sm:text-left">
+          📄 HAI COMPLETATO LE ABILITÀ? STAMPA IL RIEPILOGO CON TUTTE LE RISPOSTE.
+        </div>
+        <button type="button" onclick="printAllSkillsSummary()" class="btn-kids w-full sm:w-auto bg-[#339af0] hover:bg-[#228be6] border-b-[5px] border-[#1c7ed6] text-white text-base sm:text-lg px-6 py-3 rounded-2xl flex items-center justify-center gap-2 cursor-pointer shrink-0">
+          <span>🖨️</span>
+          <span>STAMPA TUTTI I RISULTATI</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 1: LISTENING (3 ESERCIZI - 24 PUNTI)
+         ========================================================= -->
+    <div id="skill-section-listening" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎧</span>
+          <span class="text-lg sm:text-xl text-[#183a5a]">CATEGORIA: LISTENING (UNIT 4)</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <nav class="no-print grid grid-cols-3 gap-2 mb-3">
+        <button type="button" id="l-tab-1" onclick="goToListeningStep(1)" class="btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer">
+          <span class="bg-white text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">1</span>
+          <span>LISTEN &amp; COLOUR</span>
+        </button>
+        <button type="button" id="l-tab-2" onclick="goToListeningStep(2)" class="btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">2</span>
+          <span>WHO IS SPEAKING?</span>
+        </button>
+        <button type="button" id="l-tab-3" onclick="goToListeningStep(3)" class="btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-7 h-7 rounded-full flex items-center justify-center text-base">3</span>
+          <span>LISTEN &amp; NUMBER</span>
+        </button>
+      </nav>
+
+      <!-- L-STEP 1 -->
+      <section id="l-step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl text-[#183a5a]">1. LISTEN AND COLOUR.</h2>
+            <p class="text-sm text-[#1c7ed6]">ASCOLTA (MAX 2 VOLTE), SCEGLI IL COLORE E TOCCA IL RIQUADRO DELL'ANIMALE.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex1" onclick="playAllEx1()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">🔊 ASCOLTA TUTTO (2 RIMASTI)</button>
+            <button type="button" id="btn-unlock-ex1" onclick="openTeacherPinModal('UNLOCK_EX1')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs sm:text-sm cursor-pointer">🔓 +1 ASCOLTO</button>
+          </div>
+        </div>
+        <div class="sticky top-2 z-20 bg-white border-2 border-[#bfe0fc] rounded-[20px] p-2.5 mb-5 flex flex-wrap items-center justify-center gap-2">
+          <span class="text-sm text-[#183a5a] mr-1">🎨 PENNELLO:</span>
+          <div id="ex1-color-palette" class="flex flex-wrap items-center justify-center gap-2"></div>
+        </div>
+        <div id="ex1-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4"></div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToListeningStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer">VAI ALL'ESERCIZIO 2 ➡️</button>
+        </div>
+      </section>
+
+      <!-- L-STEP 2 -->
+      <section id="l-step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl text-[#183a5a]">2. WHO IS SPEAKING? LISTEN AND NUMBER.</h2>
+            <p class="text-sm text-[#1c7ed6]">ASCOLTA LE FRASI (MAX 2 VOLTE) E NUMERA DA 1 A 4 L'ANIMALE CHE PARLA.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex2" onclick="playAllEx2()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">🔊 ASCOLTA TUTTO (2 RIMASTI)</button>
+            <button type="button" id="btn-unlock-ex2" onclick="openTeacherPinModal('UNLOCK_EX2')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs sm:text-sm cursor-pointer">🔓 +1 ASCOLTO</button>
+          </div>
+        </div>
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm text-[#183a5a]">🔢 SCEGLI IL NUMERO DA INSERIRE:</span>
+            <span id="ex2-active-hint" class="text-xs sm:text-sm bg-[#339af0] text-white px-3 py-1 rounded-xl">NUMERO ATTIVO: 1</span>
+          </div>
+          <div id="ex2-audio-bar" class="grid grid-cols-4 gap-2 max-w-md"></div>
+        </div>
+        <div id="ex2-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToListeningStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base px-5 py-2.5 rounded-2xl cursor-pointer">⬅️ ESERCIZIO 1</button>
+          <button type="button" onclick="goToListeningStep(3)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer">VAI ALL'ESERCIZIO 3 ➡️</button>
+        </div>
+      </section>
+
+      <!-- L-STEP 3 -->
+      <section id="l-step-3" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl text-[#183a5a]">3. LISTEN AND NUMBER.</h2>
+            <p class="text-sm text-[#1c7ed6]">ASCOLTA L'AUDIO (MAX 2 VOLTE) E TOCCA L'IMMAGINE GIUSTA PER OGNI NUMERO (1–10).</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex3" onclick="playAllEx3()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">🔊 ASCOLTA TUTTO (2 RIMASTI)</button>
+            <button type="button" id="btn-unlock-ex3" onclick="openTeacherPinModal('UNLOCK_EX3')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs sm:text-sm cursor-pointer">🔓 +1 ASCOLTO</button>
+          </div>
+        </div>
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm text-[#183a5a]">🔢 SCEGLI IL NUMERO DA INSERIRE:</span>
+            <span id="ex3-active-hint" class="text-xs sm:text-sm bg-[#339af0] text-white px-3 py-1 rounded-xl">NUMERO ATTIVO: 1</span>
+          </div>
+          <div id="ex3-audio-bar" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+        </div>
+        <div id="ex3-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4"></div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToListeningStep(2)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base px-5 py-2.5 rounded-2xl cursor-pointer">⬅️ ESERCIZIO 2</button>
+          <button type="button" onclick="submitListeningTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3.5 rounded-2xl cursor-pointer">✅ CONSEGNA LISTENING</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         CATEGORIA 2: SPEAKING (FATTORIA + 15 DOMANDE)
+         ========================================================= -->
+    <section id="skill-section-speaking" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🗣️</span>
+          <span class="text-lg sm:text-xl text-[#183a5a]">CATEGORIA: SPEAKING (UNIT 4)</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl text-[#183a5a]">LOOK, LISTEN AND ANSWER.</h2>
+            <p class="text-sm text-[#1c7ed6]">OSSERVA LA FATTORIA E RISPONDI ALLE 15 DOMANDE IN INGLESE.</p>
+          </div>
+          <button type="button" onclick="playAllSpeakingQuestions()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm sm:text-base cursor-pointer">🔊 ASCOLTA TUTTE LE DOMANDE</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-6 lg:sticky lg:top-3 bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-[24px] p-3">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs sm:text-sm text-[#183a5a]">🖼️ SCENA DELLA FATTORIA</span>
+              <button type="button" id="btn-clear-speaking-highlight" onclick="clearSpeakingHighlight()" class="hidden btn-kids bg-[#fff3bf] border border-[#fcc419] text-[#8a6100] px-2.5 py-0.5 rounded-lg text-xs cursor-pointer">PULISCI</button>
+            </div>
+            <div id="speaking-scene-container" class="w-full rounded-2xl overflow-hidden border-2 border-[#bfe0fc] bg-white"></div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-2.5">
+            <div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-[#8a6100] flex items-center justify-between gap-2">
+              <span>👩‍🏫 VALUTAZIONE ORALE (15 DOMANDE):</span>
+              <span id="speaking-live-counter">0 / 15 VALUTATE</span>
+            </div>
+            <div id="speaking-questions-list" class="space-y-2.5"></div>
+            <div class="mt-4 pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base px-5 py-2.5 rounded-2xl cursor-pointer">⬅️ MENU ABILITÀ</button>
+              <button type="button" onclick="submitSpeakingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-6 py-3.5 rounded-2xl cursor-pointer">✅ CONSEGNA SPEAKING</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 3: READING (3 ESERCIZI - 19 PUNTI)
+         ========================================================= -->
+    <div id="skill-section-reading" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📖</span>
+          <span class="text-lg sm:text-xl text-[#183a5a]">CATEGORIA: READING (UNIT 4)</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <nav class="no-print grid grid-cols-3 gap-2 mb-3">
+        <button type="button" id="r-tab-1" onclick="goToReadingStep(1)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-[#40c057] border-[#2b8a3e] text-white cursor-pointer">1. TRUE / FALSE (6)</button>
+        <button type="button" id="r-tab-2" onclick="goToReadingStep(2)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">2. READ &amp; MATCH (5)</button>
+        <button type="button" id="r-tab-3" onclick="goToReadingStep(3)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">3. CAN / CAN'T (8)</button>
+      </nav>
+
+      <!-- R-STEP 1 -->
+      <section id="r-step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] mb-1">1. READ AND CIRCLE T (TRUE) OR F (FALSE).</h2>
+        <p class="text-sm text-[#1c7ed6] mb-4">CONTA GLI ANIMALI NEL RIQUADRO E SCEGLI T (VERO) O F (FALSO).</p>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-5 bg-[#f4faff] border-2 border-[#bfe0fc] rounded-3xl p-5 text-center space-y-4">
+            <div class="flex justify-center gap-3 text-5xl"><span>🦆</span><span>🦆</span><span>🦆</span></div>
+            <div class="flex justify-center items-center gap-4 text-5xl">
+              <div class="flex gap-2"><span>🐔</span><span>🐔</span></div>
+              <div><span>🫏</span></div>
+            </div>
+            <div class="flex justify-center gap-4 text-5xl"><span>🐥</span><span>🐥</span></div>
+          </div>
+          <div id="r-ex1-list" class="md:col-span-7 space-y-2.5"></div>
+        </div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToReadingStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer">VAI ALL'ESERCIZIO 2 ➡️</button>
+        </div>
+      </section>
+
+      <!-- R-STEP 2 -->
+      <section id="r-step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] mb-1">2. READ AND MATCH.</h2>
+        <p class="text-sm text-[#1c7ed6] mb-4">SCEGLI LA FRASE GIUSTA PER OGNI COPPIA DI ANIMALI.</p>
+        <div id="r-ex2-list" class="space-y-3"></div>
+        <div class="mt-6 flex flex-wrap justify-between gap-3">
+          <button type="button" onclick="goToReadingStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer">⬅️ ESERCIZIO 1</button>
+          <button type="button" onclick="goToReadingStep(3)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer">VAI ALL'ESERCIZIO 3 ➡️</button>
+        </div>
+      </section>
+
+      <!-- R-STEP 3 -->
+      <section id="r-step-3" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] mb-1">3. READ AND CIRCLE T (TRUE) OR F (FALSE).</h2>
+        <p class="text-sm text-[#1c7ed6] mb-4">LEGGI COSA DICE OGNI ANIMALE E SCEGLI T (VERO) O F (FALSO).</p>
+        <div id="r-ex3-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        <div class="mt-6 pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap justify-between gap-3">
+          <button type="button" onclick="goToReadingStep(2)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer">⬅️ ESERCIZIO 2</button>
+          <button type="button" onclick="submitReadingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3.5 rounded-2xl cursor-pointer">✅ CONSEGNA READING</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         CATEGORIA 4: WRITING (3 ESERCIZI - 32 PUNTI)
+         ========================================================= -->
+    <div id="skill-section-writing" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">✏️</span>
+          <span class="text-lg sm:text-xl text-[#183a5a]">CATEGORIA: WRITING (UNIT 4)</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <nav class="no-print grid grid-cols-3 gap-2 mb-3">
+        <button type="button" id="w-tab-1" onclick="goToWritingStep(1)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-[#845ef7] border-[#5f3dc4] text-white cursor-pointer">1. ANAGRAMMI (14)</button>
+        <button type="button" id="w-tab-2" onclick="goToWritingStep(2)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">2. CAN / CAN'T (8)</button>
+        <button type="button" id="w-tab-3" onclick="goToWritingStep(3)" class="btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">3. COMPLETE (10)</button>
+      </nav>
+
+      <!-- W-STEP 1 -->
+      <section id="w-step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] mb-1">1. PUT THE LETTERS IN ORDER AND WRITE THE WORDS.</h2>
+        <p class="text-sm text-[#1c7ed6] mb-4">RIORDINA LE LETTERE E SCRIVI LA PAROLA INGLESE CORRETTA.</p>
+        <div id="w-ex1-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToWritingStep(2)" class="btn-kids bg-[#845ef7] border-b-[5px] border-[#5f3dc4] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer">VAI ALL'ESERCIZIO 2 ➡️</button>
+        </div>
+      </section>
+
+      <!-- W-STEP 2 -->
+      <section id="w-step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] mb-1">2. WRITE 2 AFFIRMATIVE (CAN) AND 2 NEGATIVE (CAN'T) SENTENCES.</h2>
+        <p class="text-sm text-[#1c7ed6] mb-4">PER OGNI ANIMALE SCRIVI 2 FRASI CON <b>CAN</b> E 2 FRASI CON <b>CAN'T</b> (NON RIPETERE LO STESSO VERBO).</p>
+        <div class="space-y-5">
+          <div class="bg-[#e3f7ed] border-2 border-[#52b080] rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-3 text-center">
+              <div class="text-7xl">🐸</div>
+              <div class="text-lg text-[#1b5e3c] mt-1">FROG</div>
+            </div>
+            <div id="w-ex2-frog" class="sm:col-span-9 space-y-2.5"></div>
+          </div>
+          <div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-3 text-center">
+              <div class="text-7xl">🐑</div>
+              <div class="text-lg text-[#8a6100] mt-1">SHEEP</div>
+            </div>
+            <div id="w-ex2-sheep" class="sm:col-span-9 space-y-2.5"></div>
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap justify-between gap-3">
+          <button type="button" onclick="goToWritingStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer">⬅️ ESERCIZIO 1</button>
+          <button type="button" onclick="goToWritingStep(3)" class="btn-kids bg-[#845ef7] border-b-[5px] border-[#5f3dc4] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer">VAI ALL'ESERCIZIO 3 ➡️</button>
+        </div>
+      </section>
+
+      <!-- W-STEP 3 -->
+      <section id="w-step-3" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] mb-1">3. COMPLETE.</h2>
+        <p class="text-sm text-[#1c7ed6] mb-4">OSSERVA I 10 ANIMALI NUMERATI E COMPLETA LE FRASI.</p>
+        <div id="w-ex3-gallery" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-5"></div>
+        <div id="w-ex3-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="mt-6 pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap justify-between gap-3">
+          <button type="button" onclick="goToWritingStep(2)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer">⬅️ ESERCIZIO 2</button>
+          <button type="button" onclick="submitWritingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3.5 rounded-2xl cursor-pointer">✅ CONSEGNA WRITING</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         SCHERMATA RISULTATI
+         ========================================================= -->
+    <section id="screen-results" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <div class="text-4xl sm:text-5xl">🏆</div>
+          <div>
+            <h2 id="res-title-text" class="text-2xl sm:text-3xl text-[#183a5a]">VERIFICA COMPLETATA!</h2>
+            <p id="res-subtitle-text" class="text-sm sm:text-base text-[#1c7ed6]">ECCO LA TUA VALUTAZIONE.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4 items-stretch">
+        <div id="student-summary-banner" class="md:col-span-6 bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-4 flex flex-col justify-center text-base sm:text-lg text-[#183a5a]"></div>
+        <div id="final-grade-box" class="md:col-span-6 bg-[#e3f7ed] border-2 border-[#52b080] rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+          <div class="text-xs text-[#1b5e3c] tracking-wider">VALUTAZIONE FINALE</div>
+          <div id="final-grade-value" class="text-3xl sm:text-4xl text-[#1b5e3c] mt-0.5">10 / 10</div>
+          <div id="final-grade-label" class="text-xl sm:text-2xl text-[#1b5e3c] mt-0.5">OTTIMO</div>
+          <div id="final-raw-errors" class="text-xs sm:text-sm text-[#1b5e3c] mt-1"></div>
+        </div>
+      </div>
+
+      <div id="cloud-sync-banner" class="no-print mb-5 rounded-2xl border-2 px-4 py-3 text-sm sm:text-base flex flex-wrap items-center justify-between gap-2 bg-[#f4faff] border-[#bfe0fc] text-[#183a5a]">
+        <span id="cloud-sync-text">☁️ SALVATAGGIO SUL REGISTRO IN CORSO...</span>
+        <button type="button" id="btn-retry-sync" onclick="retryLastCloudSync()" class="hidden btn-kids bg-[#339af0] text-white px-3 py-1 rounded-xl text-xs sm:text-sm cursor-pointer">🔄 RIPROVA INVIO</button>
+      </div>
+
+      <div id="res-partial-grid" class="grid grid-cols-3 gap-3 mb-5">
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 text-center">
+          <div id="score-label-1" class="text-xs sm:text-sm text-[#1c7ed6]">ES 1</div>
+          <div id="score-ex1" class="text-2xl sm:text-3xl text-[#183a5a] mt-1">0</div>
+        </div>
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 text-center">
+          <div id="score-label-2" class="text-xs sm:text-sm text-[#1c7ed6]">ES 2</div>
+          <div id="score-ex2" class="text-2xl sm:text-3xl text-[#183a5a] mt-1">0</div>
+        </div>
+        <div id="score-card-3" class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 text-center">
+          <div id="score-label-3" class="text-xs sm:text-sm text-[#1c7ed6]">ES 3</div>
+          <div id="score-ex3" class="text-2xl sm:text-3xl text-[#183a5a] mt-1">0</div>
+        </div>
+      </div>
+
+      <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-[20px] p-4 mb-5">
+        <h3 class="text-lg sm:text-xl text-[#183a5a] mb-3">📋 RIEPILOGO RISPOSTE ED ERRORI:</h3>
+        <div id="detailed-review" class="space-y-4"></div>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="printAllSkillsSummary()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] text-base sm:text-lg px-5 py-3 rounded-2xl cursor-pointer">🖨️ STAMPA SCHEDA COMPLETA</button>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-base sm:text-lg px-6 py-3 rounded-2xl cursor-pointer">🎯 TORNA ALLE 4 ABILITÀ</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCHEDA STAMPA UNIFICATA (TUTTE E 4 LE ABILITÀ E RISPOSTE)
+         ========================================================= -->
+    <section id="full-print-sheet" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6"></section>
+  </main>
+
+  <!-- PIN DOCENTE MODAL -->
+  <div id="pin-modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#183a5a]/60 p-4 flex items-center justify-center">
+    <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] w-full max-w-xs p-5 text-center">
+      <div class="text-3xl mb-1">🔐</div>
+      <h3 id="pin-modal-title" class="text-xl text-[#183a5a]">AREA DOCENTE</h3>
+      <p id="pin-modal-desc" class="text-xs text-[#1c7ed6] mb-3">INSERISCI IL CODICE PIN</p>
+      <input type="password" id="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyTeacherPin()" class="w-full text-center text-2xl tracking-[0.35em] px-4 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-[#f4faff] text-[#183a5a] mb-2" />
+      <div id="pin-error-msg" class="hidden text-xs text-[#9c3838] bg-[#fdeeee] border border-[#e06c75] rounded-xl py-1.5 px-2 mb-2">❌ CODICE ERRATO!</div>
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <button type="button" onclick="appendPinDigit('1')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">1</button>
+        <button type="button" onclick="appendPinDigit('2')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">2</button>
+        <button type="button" onclick="appendPinDigit('3')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">3</button>
+        <button type="button" onclick="appendPinDigit('4')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">4</button>
+        <button type="button" onclick="appendPinDigit('5')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">5</button>
+        <button type="button" onclick="appendPinDigit('6')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">6</button>
+        <button type="button" onclick="appendPinDigit('7')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">7</button>
+        <button type="button" onclick="appendPinDigit('8')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">8</button>
+        <button type="button" onclick="appendPinDigit('9')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">9</button>
+        <button type="button" onclick="clearPinInput()" class="btn-kids py-2.5 rounded-xl bg-[#fdeeee] border-2 border-[#e06c75] text-sm text-[#9c3838] cursor-pointer">CANC</button>
+        <button type="button" onclick="appendPinDigit('0')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">0</button>
+        <button type="button" onclick="verifyTeacherPin()" class="btn-kids py-2.5 rounded-xl bg-[#40c057] border-b-[3px] border-[#2b8a3e] text-sm text-white cursor-pointer">OK</button>
+      </div>
+      <button type="button" onclick="closeTeacherPinModal()" class="btn-kids w-full py-2 rounded-xl bg-white border border-[#bfe0fc] text-xs cursor-pointer">ANNULLA</button>
+    </div>
+  </div>
+
+  <!-- REGISTRO CLASSE MODAL (COMPLETO COME UNIT 1) -->
+  <div id="teacher-modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#183a5a]/60 p-2 sm:p-4 flex items-center justify-center">
+    <div id="teacher-modal-card" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] w-full max-w-5xl max-h-[92vh] overflow-y-auto p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl text-[#183a5a]">📊 REGISTRO CLASSE • 5 RISULTATI PER ALUNNO</h2>
+          <p class="text-xs sm:text-sm text-[#1c7ed6]">VALUTAZIONI IN DECIMI (0–10) PER LISTENING, SPEAKING, READING, WRITING E MEDIA TOTALE.</p>
+        </div>
+        <button type="button" onclick="closeTeacherModal()" class="no-print btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2 rounded-2xl text-sm cursor-pointer">✖️ CHIUDI</button>
+      </div>
+
+      <!-- Collegamento Foglio Google -->
+      <div class="no-print bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="text-xs sm:text-sm text-[#183a5a]">☁️ COLLEGAMENTO FOGLIO GOOGLE (APPS SCRIPT URL):</div>
+          <span id="sheet-status-badge" class="bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] text-xs px-3 py-1 rounded-xl">COLLEGATO</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="teacher-sheet-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2 rounded-xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-xs sm:text-sm focus:border-[#339af0] focus:outline-none" />
+          <button type="button" onclick="saveSheetUrl()" class="btn-kids bg-[#40c057] border-b-[4px] border-[#2b8a3e] text-white px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer shrink-0">💾 SALVA URL</button>
+          <button type="button" onclick="testSheetConnection()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer shrink-0">🔗 TEST CONNESSIONE</button>
+        </div>
+        <div id="sheet-test-feedback" class="hidden mt-2 text-xs px-3 py-1.5 rounded-xl border"></div>
+      </div>
+
+      <!-- Cambia Codice PIN Docente -->
+      <div class="no-print bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl p-3.5 mb-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-[#8a6100]">🔑 CAMBIA CODICE PIN DOCENTE:</div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input type="password" id="new-pin-input" maxlength="8" inputmode="numeric" placeholder="NUOVO PIN" class="w-full sm:w-36 px-3.5 py-2 rounded-xl border-2 border-[#fcc419] bg-white text-[#183a5a] text-sm text-center focus:outline-none" />
+          <button type="button" onclick="updateTeacherPin()" class="btn-kids bg-[#fcc419] border-b-[4px] border-[#e67700] text-[#183a5a] px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer shrink-0">AGGIORNA PIN</button>
+        </div>
+      </div>
+
+      <!-- 4 Schede Statistiche -->
+      <div id="class-stats-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+
+      <!-- Pulsanti Azione -->
+      <div class="no-print flex flex-wrap items-center gap-2.5 mb-4">
+        <button type="button" onclick="exportClassCSV()" class="btn-kids bg-[#40c057] border-b-[4px] border-[#2b8a3e] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer">📥 SCARICA EXCEL / CSV</button>
+        <button type="button" onclick="window.print()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer">🖨️ STAMPA TABELLA CLASSE</button>
+        <button type="button" onclick="handleClearClassClick()" class="btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2.5 rounded-2xl text-sm cursor-pointer ml-auto">🗑️ <span id="btn-clear-class-text">SVUOTA REGISTRO LOCALE (FINE ANNO)</span></button>
+      </div>
+
+      <!-- Tabella -->
+      <div class="overflow-x-auto border-2 border-[#bfe0fc] rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#e7f5ff] text-[#183a5a] border-b-2 border-[#bfe0fc]">
+              <th class="p-2.5">COGNOME</th>
+              <th class="p-2.5">NOME</th>
+              <th class="p-2.5">CLASSE</th>
+              <th class="p-2.5 text-center">LISTENING (/10)</th>
+              <th class="p-2.5 text-center">SPEAKING (/10)</th>
+              <th class="p-2.5 text-center">READING (/10)</th>
+              <th class="p-2.5 text-center">WRITING (/10)</th>
+              <th class="p-2.5 text-center">MEDIA TOTALE (/10)</th>
+            </tr>
+          </thead>
+          <tbody id="class-records-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzVzC1Gpeofkt-jxryFDWdYsakaD0yZE5Wx4sHMeWuiRBlBgvfD2GDTEDczkEmViP710Q/exec';
+    const SHEET_TAB_NAME = '4: UNIT4';
+    const SHEET_URL_STORAGE_KEY = 'english_unit4_sheet_url';
+    const STORAGE_KEY = 'english_unit4_skills_records_v3';
+    const STUDENT_PROFILE_KEY = 'english_pc_assigned_student_v1';
+    const PIN_STORAGE_KEY = 'english_unit4_teacher_pin';
+    const DEFAULT_TEACHER_PIN = '2908';
+
+    const ANIMAL_EMOJI = {
+      bird: '🐦', pig: '🐷', hen: '🐔', cow: '🐄', frog: '🐸', sheep: '🐑',
+      duck: '🦆', duckling: '🐥', swan: '🦢', horse: '🐴', donkey: '🫏',
+      rooster: '🐓', mouse: '🐭', dog: '🐶'
+    };
+
+    let teacherUnlockedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+    let sessionSubmittedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+    let currentStudentSkillDetails = {};
+    let listeningPlayState = {
+      1: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      2: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      3: { playsUsed: 0, maxPlays: 2, extraUnlocked: false }
+    };
+    let lastSubmittedPayload = null;
+    let currentPinAction = 'REGISTER';
+
+    // =========================================================
+    // MOTORE AUDIO NATURALE BRITISH ENGLISH
+    // =========================================================
+    let speechRate = 1.0, isSlowMode = false, sequenceTimer = null, activeSpeakingBtn = null, britishVoice = null, currentUtterance = null, activeAudio = null, playToken = 0, lastSpeakTrigger = 0, lastSpokenWord = '', sharedAudioCtx = null;
+    const PRELOAD_POOL = {};
+    const EXTRA_WORDS = [
+      'the', 'is', 'pink', 'yellow', 'red', 'blue', 'black', 'purple', 'brown', 'white', 'green', 'orange',
+      'bird', 'pig', 'hen', 'cow', 'frog', 'sheep', 'duck', 'duckling', 'swan', 'horse', 'donkey', 'rooster', 'mouse',
+      'i', 'can', 'fly', 'run', 'jump', 'swim', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
+      'number', 'what', 'you', 'see', 'where', 'it', 'colour', 'on', 'how', 'many', 'birds', 'an', 'big', 'or', 'small',
+      'a', 'point', 'to', 'and', 'name', 'animals', 'numbers', 'in', 'under'
+    ];
+    function getDictionaryUrl(word) { return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=1`; }
+    function warmWordCache(word) {
+      const key = String(word || '').trim().toLowerCase();
+      if (!key || PRELOAD_POOL[key]) return PRELOAD_POOL[key];
+      const a = new Audio(); a.referrerPolicy = 'no-referrer'; a.preload = 'auto'; a.src = getDictionaryUrl(key);
+      PRELOAD_POOL[key] = a; return a;
+    }
+    EXTRA_WORDS.forEach(w => warmWordCache(w));
+    function unlockAudioOnLim() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) { if (!sharedAudioCtx) sharedAudioCtx = new Ctx(); if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume(); }
+        if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+      } catch (e) {}
+    }
+    document.addEventListener('pointerdown', unlockAudioOnLim, { passive: true });
+    const MALE_VOICE_REGEX = /\b(male|daniel|george|arthur|oliver|ryan|thomas|harry|jack|james|william|charlie|alfie|fred|alex|david|mark|paul|richard|lee|rishi|aaron|gordon|reed|rocko|grandpa|eddy|junior|albert|ralph|bruce|jester|organ|cellos|zarvox|whisper)\b/i;
+    const FEMALE_VOICE_REGEX = /\b(female|libby|sonia|serena|kate|stephanie|martha|hazel|susan|amy|emma|fiona|samantha|karen|moira|tessa|zira|jenny|aria|michelle|ana|ava|allison|victoria|nicky|shelley|sandy|flo|grandma)\b/i;
+    function findBestBritishFemaleVoice() {
+      try {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+        const enVoices = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('en'));
+        const nonMale = enVoices.filter(v => !MALE_VOICE_REGEX.test(v.name || ''));
+        const candidateList = nonMale.length > 0 ? nonMale : (enVoices.length > 0 ? enVoices : voices);
+        const explicitFemale = candidateList.filter(v => FEMALE_VOICE_REGEX.test(v.name || ''));
+        const pool = explicitFemale.length > 0 ? explicitFemale : candidateList;
+        pool.sort((a, b) => {
+          const score = (v) => {
+            const n = (v.name || '').toLowerCase(), l = (v.lang || '').toLowerCase().replace('_', '-');
+            let s = 0;
+            if (FEMALE_VOICE_REGEX.test(n)) s += 90;
+            if (l === 'en-gb' || l.startsWith('en-gb-')) s += 45;
+            if (l.startsWith('en')) s += 20;
+            if (n.includes('google uk english female')) s += 65;
+            if (n.includes('libby') || n.includes('sonia') || n.includes('serena') || n.includes('kate')) s += 55;
+            if (n.includes('natural') || n.includes('enhanced') || n.includes('premium')) s += 30;
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        return pool[0] || null;
+      } catch (e) { return null; }
+    }
+    try {
+      if ('speechSynthesis' in window) {
+        britishVoice = findBestBritishFemaleVoice();
+        if ('onvoiceschanged' in window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => { britishVoice = findBestBritishFemaleVoice(); };
+      }
+    } catch (e) {}
+    function destroyActiveAudio() {
+      if (!activeAudio) return;
+      try { activeAudio.onplay = null; activeAudio.onended = null; activeAudio.onerror = null; activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
+      activeAudio = null;
+    }
+    function stopSpeech() {
+      playToken++; destroyActiveAudio();
+      try { if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel(); } catch (e) {}
+      if (activeSpeakingBtn) { activeSpeakingBtn.classList.remove('speaking-pulse'); activeSpeakingBtn = null; }
+    }
+    function stopAllSpeech() { if (sequenceTimer) { clearTimeout(sequenceTimer); sequenceTimer = null; } stopSpeech(); }
+    function speakOfflineFallback(cleanText, words, token, btnElement, onDone) {
+      if (token !== playToken) return;
+      destroyActiveAudio();
+      try {
+        if (!('speechSynthesis' in window)) { if (btnElement) btnElement.classList.remove('speaking-pulse'); if (onDone) onDone(); return; }
+        britishVoice = findBestBritishFemaleVoice() || britishVoice;
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        currentUtterance = utter;
+        utter.voice = britishVoice || null;
+        utter.lang = britishVoice ? (britishVoice.lang || 'en-GB') : 'en-GB';
+        utter.volume = 1.0; utter.pitch = 1.05; utter.rate = speechRate === 1.0 ? 0.92 : 0.76;
+        utter.onend = utter.onerror = () => { if (token === playToken) { if (btnElement) btnElement.classList.remove('speaking-pulse'); if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null; if (onDone) onDone(); } };
+        window.speechSynthesis.speak(utter);
+      } catch (e) { if (token === playToken && onDone) onDone(); }
+    }
+    function speakEnglish(text, force = true, btnElement = null, onDone = null) {
+      if (!text) { if (onDone) onDone(); return; }
+      const cleanText = String(text).trim().toLowerCase().replace(/[.!?]+$/g, '');
+      const words = cleanText.replace(/[.,!?;:()"]/g, ' ').split(/\s+/).filter(Boolean);
+      if (!words.length) { if (onDone) onDone(); return; }
+      const now = Date.now();
+      if (!force && cleanText === lastSpokenWord && (now - lastSpeakTrigger) < 500) return;
+      if (force && (now - lastSpeakTrigger) < 250) return;
+      lastSpeakTrigger = now; lastSpokenWord = cleanText;
+      stopSpeech();
+      if (btnElement) { activeSpeakingBtn = btnElement; btnElement.classList.add('speaking-pulse'); }
+      const token = playToken, wordRate = speechRate === 1.0 ? 1.03 : 0.82;
+      let idx = 0;
+      const playNextWord = () => {
+        if (token !== playToken) return;
+        if (idx >= words.length) { if (btnElement) btnElement.classList.remove('speaking-pulse'); if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null; if (onDone) onDone(); return; }
+        const word = words[idx++];
+        let settled = false, started = false, watchdog = null;
+        const onWordFail = () => { if (watchdog) clearTimeout(watchdog); if (settled || started || token !== playToken) return; settled = true; speakOfflineFallback(cleanText, words, token, btnElement, onDone); };
+        try {
+          const audio = warmWordCache(word) || new Audio();
+          audio.onplay = null; audio.onended = null; audio.onerror = null; audio.pause(); audio.currentTime = 0;
+          activeAudio = audio;
+          watchdog = setTimeout(() => { if (!started && !settled && token === playToken) onWordFail(); }, 1600);
+          audio.onplay = () => { if (watchdog) clearTimeout(watchdog); if (token === playToken) started = true; };
+          audio.onended = () => { if (watchdog) clearTimeout(watchdog); if (settled || token !== playToken) return; settled = true; playNextWord(); };
+          audio.onerror = onWordFail; audio.playbackRate = wordRate;
+          const p = audio.play(); if (p && typeof p.catch === 'function') p.catch(onWordFail);
+        } catch (e) { onWordFail(); }
+      };
+      playNextWord();
+    }
+    function speakSingle(text, btnElement = null, onDone = null) { if (sequenceTimer) { clearTimeout(sequenceTimer); sequenceTimer = null; } speakEnglish(text, true, btnElement, onDone); }
+    function speakSequence(phrases, pauseMs = 1150) {
+      stopAllSpeech();
+      let idx = 0;
+      function next() { if (idx >= phrases.length) return; const t = phrases[idx++]; speakEnglish(t, true, null, () => { sequenceTimer = setTimeout(next, pauseMs); }); }
+      next();
+    }
+    function toggleSpeechSpeed() {
+      isSlowMode = !isSlowMode; speechRate = isSlowMode ? 0.8 : 1.0;
+      const btn = document.getElementById('btn-speed');
+      btn.textContent = isSlowMode ? '🐢 0.8X' : '🔊 1.0X';
+      btn.className = isSlowMode ? 'btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer' : 'btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer';
+    }
+
+    // =========================================================
+    // UTILS ALUNNO, BLOCCO ABILITÀ & VALUTAZIONE
+    // =========================================================
+    function calculateGrade10(correct, total) { return total > 0 ? Math.round((correct / total) * 10) : 0; }
+    function getEval(g) {
+      if (g <= 5) return { label: 'NON SUFFICIENTE', textColor: 'text-[#9c3838]', bgClass: 'bg-[#fdeeee]', borderClass: 'border-[#e06c75]' };
+      if (g === 6) return { label: 'SUFFICIENTE', textColor: 'text-[#8a6100]', bgClass: 'bg-[#fff9db]', borderClass: 'border-[#fcc419]' };
+      if (g === 7) return { label: 'DISCRETO', textColor: 'text-[#1c7ed6]', bgClass: 'bg-[#e7f5ff]', borderClass: 'border-[#339af0]' };
+      if (g === 8) return { label: 'BUONO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#e3f7ed]', borderClass: 'border-[#52b080]' };
+      if (g === 9) return { label: 'DISTINTO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#d3f9d8]', borderClass: 'border-[#40c057]' };
+      return { label: 'OTTIMO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#d3f9d8]', borderClass: 'border-[#2b8a3e]' };
+    }
+    function computeStudentAverage(rec) {
+      const vals = [rec.listening, rec.speaking, rec.reading, rec.writing].filter(v => v !== '' && v !== null && v !== undefined && !isNaN(Number(v))).map(Number);
+      if (!vals.length) return null;
+      return Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
+    }
+    function getStudentInfo() {
+      const n = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const c = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const cl = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (!n || !c || !cl) { document.getElementById('hub-error').classList.remove('hidden'); return null; }
+      return { nome: n, cognome: c, classe: cl };
+    }
+    function syncStudentInputs() {
+      const n = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const c = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const cl = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (n || c) {
+        try { localStorage.setItem(STUDENT_PROFILE_KEY, JSON.stringify({ nome: n, cognome: c, classe: cl })); } catch (e) {}
+        document.getElementById('student-badge').classList.remove('hidden');
+        document.getElementById('student-badge').classList.add('flex');
+        document.getElementById('student-badge-text').textContent = `${c} ${n} (${cl})`;
+      }
+      if (n && c && cl) document.getElementById('hub-error').classList.add('hidden');
+      updateHubCardsLockState();
+    }
+
+    function isSkillSubmittedForCurrentStudent(skillName) {
+      if (teacherUnlockedSkills[skillName]) return false;
+      if (sessionSubmittedSkills[skillName]) return true;
+      const n = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const c = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const cl = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (!n || !c || !cl) return false;
+      const rec = loadRecords().find(r => r.cognome === c && r.nome === n && r.classe === cl);
+      if (!rec) return false;
+      const val = rec[skillName.toLowerCase()];
+      return val !== '' && val !== null && val !== undefined;
+    }
+
+    function getSavedSkillGrade(skillName) {
+      const n = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const c = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const cl = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (!n || !c || !cl) return null;
+      const rec = loadRecords().find(r => r.cognome === c && r.nome === n && r.classe === cl);
+      if (!rec) return null;
+      const val = rec[skillName.toLowerCase()];
+      return (val !== '' && val !== null && val !== undefined) ? val : null;
+    }
+
+    function updateHubCardsLockState() {
+      const configs = [
+        { key: 'LISTENING', sub: 'COLORA, CHI PARLA E NUMERA GLI ANIMALI', cls: 'btn-kids text-left bg-[#e7f5ff] hover:bg-[#d0ebff] border-2 border-b-[6px] border-[#339af0] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer', bCls: 'bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0' },
+        { key: 'SPEAKING', sub: 'OSSERVA LA FATTORIA E RISPONDI ALLE DOMANDE', cls: 'btn-kids text-left bg-[#fff9db] hover:bg-[#fff3bf] border-2 border-b-[6px] border-[#fcc419] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer', bCls: 'bg-[#fcc419] text-[#183a5a] text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0' },
+        { key: 'READING', sub: "TRUE/FALSE, COLLEGA E CAN/CAN'T", cls: 'btn-kids text-left bg-[#e3f7ed] hover:bg-[#d3f9d8] border-2 border-b-[6px] border-[#52b080] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer', bCls: 'bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0' },
+        { key: 'WRITING', sub: "ANAGRAMMI, FRASI CON CAN/CAN'T E COMPLETA", cls: 'btn-kids text-left bg-[#f3f0ff] hover:bg-[#e5dbff] border-2 border-b-[6px] border-[#9775fa] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer', bCls: 'bg-[#845ef7] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0' }
+      ];
+      configs.forEach(cfg => {
+        const card = document.getElementById(`hub-card-${cfg.key}`);
+        const sub = document.getElementById(`hub-sub-${cfg.key}`);
+        const badge = document.getElementById(`hub-badge-${cfg.key}`);
+        if (!card || !sub || !badge) return;
+        const locked = isSkillSubmittedForCurrentStudent(cfg.key);
+        const grade = getSavedSkillGrade(cfg.key);
+        if (locked) {
+          card.className = 'btn-kids text-left bg-[#f1f5f9] border-2 border-b-[6px] border-[#94a3b8] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer opacity-95';
+          sub.textContent = grade !== null ? `✅ GIÀ CONSEGNATA • VOTO: ${grade} / 10 (SBLOCCABILE CON PIN DOCENTE)` : '✅ GIÀ CONSEGNATA (SBLOCCABILE SOLO CON PIN DOCENTE)';
+          badge.className = 'bg-[#64748b] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0';
+          badge.textContent = '🔒 CONSEGNATA';
+        } else {
+          card.className = cfg.cls;
+          sub.textContent = cfg.sub;
+          badge.className = cfg.bCls;
+          badge.textContent = 'APRI ➡️';
+        }
+      });
+    }
+
+    // --- NAVIGAZIONE ---
+    function hideAll() {
+      ['screen-hub', 'skill-section-listening', 'skill-section-speaking', 'skill-section-reading', 'skill-section-writing', 'screen-results', 'full-print-sheet'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+    function goToSkillHub(focusInput = false) {
+      stopAllSpeech(); hideAll();
+      document.getElementById('screen-hub').classList.remove('hidden');
+      document.getElementById('active-skill-pill').classList.add('hidden');
+      document.getElementById('app-main-title').textContent = 'UNIT 4: ENGLISH SKILLS TEST';
+      updateHubCardsLockState();
+      if (focusInput) setTimeout(() => document.getElementById('input-nome').focus(), 50);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openSkillCategory(cat) {
+      if (!getStudentInfo()) { goToSkillHub(true); return; }
+      if (isSkillSubmittedForCurrentStudent(cat)) { openTeacherPinModal(`UNLOCK_SKILL_${cat}`); return; }
+      stopAllSpeech(); hideAll();
+      document.getElementById('active-skill-pill').classList.remove('hidden');
+      document.getElementById('app-main-title').textContent = `UNIT 4 • ${cat}`;
+      if (cat === 'LISTENING') { document.getElementById('skill-section-listening').classList.remove('hidden'); goToListeningStep(1); }
+      if (cat === 'SPEAKING') { document.getElementById('skill-section-speaking').classList.remove('hidden'); renderSpeakingSection(); }
+      if (cat === 'READING') { document.getElementById('skill-section-reading').classList.remove('hidden'); goToReadingStep(1); }
+      if (cat === 'WRITING') { document.getElementById('skill-section-writing').classList.remove('hidden'); goToWritingStep(1); }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function goToListeningStep(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`l-step-${i}`).classList.toggle('hidden', i !== n);
+        document.getElementById(`l-tab-${i}`).className = i === n
+          ? 'btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer'
+          : 'btn-kids py-3 px-2 sm:px-4 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-lg flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+      });
+    }
+    function goToReadingStep(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`r-step-${i}`).classList.toggle('hidden', i !== n);
+        document.getElementById(`r-tab-${i}`).className = i === n
+          ? 'btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-[#40c057] border-[#2b8a3e] text-white cursor-pointer'
+          : 'btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+      });
+    }
+    function goToWritingStep(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`w-step-${i}`).classList.toggle('hidden', i !== n);
+        document.getElementById(`w-tab-${i}`).className = i === n
+          ? 'btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-[#845ef7] border-[#5f3dc4] text-white cursor-pointer'
+          : 'btn-kids py-3 px-2 rounded-[22px] border-2 border-b-[5px] text-sm sm:text-base bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+      });
+    }
+
+    // --- LISTENING ---
+    const colorPaletteList = [
+      { id: 'pink', hex: '#f783ac', label: 'PINK' }, { id: 'yellow', hex: '#ffd43b', label: 'YELLOW' },
+      { id: 'red', hex: '#ff6b6b', label: 'RED' }, { id: 'blue', hex: '#339af0', label: 'BLUE' },
+      { id: 'black', hex: '#343a40', label: 'BLACK' }, { id: 'purple', hex: '#9775fa', label: 'PURPLE' },
+      { id: 'brown', hex: '#a97142', label: 'BROWN' }, { id: 'white', hex: '#f8fafc', label: 'WHITE' },
+      { id: 'green', hex: '#51cf66', label: 'GREEN' }, { id: 'orange', hex: '#ff922b', label: 'ORANGE' }
+    ];
+    const ex1Items = [
+      { pos: 1, type: 'duckling', label: 'DUCKLING', correctColor: 'white' },
+      { pos: 2, type: 'horse', label: 'HORSE', correctColor: 'orange' },
+      { pos: 3, type: 'sheep', label: 'SHEEP', correctColor: 'purple' },
+      { pos: 4, type: 'frog', label: 'FROG', correctColor: 'black' },
+      { pos: 5, type: 'pig', label: 'PIG', correctColor: 'yellow' },
+      { pos: 6, type: 'swan', label: 'SWAN', correctColor: 'green' },
+      { pos: 7, type: 'bird', label: 'BIRD', correctColor: 'pink' },
+      { pos: 8, type: 'duck', label: 'DUCK', correctColor: 'brown' },
+      { pos: 9, type: 'hen', label: 'HEN', correctColor: 'red' },
+      { pos: 10, type: 'cow', label: 'COW', correctColor: 'blue' }
+    ];
+    const ex1AudioOrder = [
+      'The bird is pink.', 'The pig is yellow.', 'The hen is red.', 'The cow is blue.',
+      'The frog is black.', 'The sheep is purple.', 'The duck is brown.', 'The duckling is white.',
+      'The swan is green.', 'The horse is orange.'
+    ];
+    const ex2Items = [
+      { id: 'horse', letter: 'A', type: 'horse', correctNum: 2, audioText: 'Number 2. I can run.' },
+      { id: 'bird', letter: 'B', type: 'bird', correctNum: 1, audioText: 'Number 1. I can fly.' },
+      { id: 'frog', letter: 'C', type: 'frog', correctNum: 3, audioText: 'Number 3. I can jump.' },
+      { id: 'duck', letter: 'D', type: 'duck', correctNum: 4, audioText: 'Number 4. I can swim.' }
+    ];
+    const ex3Items = [
+      { id: 'hen', type: 'hen', correctNum: 4, audioText: 'Hen. 4.' },
+      { id: 'horse', type: 'horse', correctNum: 3, audioText: 'Horse. 3.' },
+      { id: 'pig', type: 'pig', correctNum: 2, audioText: 'Pig. 2.' },
+      { id: 'rooster', type: 'rooster', correctNum: 5, audioText: 'Rooster. 5.' },
+      { id: 'donkey', type: 'donkey', correctNum: 1, audioText: 'Donkey. 1.' },
+      { id: 'cow', type: 'cow', correctNum: 10, audioText: 'Cow. 10.' },
+      { id: 'duck', type: 'duck', correctNum: 6, audioText: 'Duck. 6.' },
+      { id: 'mouse', type: 'mouse', correctNum: 8, audioText: 'Mouse. 8.' },
+      { id: 'frog', type: 'frog', correctNum: 7, audioText: 'Frog. 7.' },
+      { id: 'sheep', type: 'sheep', correctNum: 9, audioText: 'Sheep. 9.' }
+    ];
+    let ex1Answers = {}, selectedBrushColor = 'pink', ex2Answers = {}, ex2Active = 1, ex3Answers = {}, ex3Active = 1;
+
+    function updateAudioBtn(ex) {
+      const st = listeningPlayState[ex];
+      const rem = Math.max(0, st.maxPlays - st.playsUsed);
+      const b = document.getElementById(`btn-play-ex${ex}`);
+      if (!b) return;
+      b.disabled = rem === 0;
+      b.textContent = rem > 0 ? `🔊 ASCOLTA TUTTO (${rem} RIMASTI)` : `🔇 TERMINATI (0/${st.maxPlays})`;
+    }
+    function playAllEx1() { const st = listeningPlayState[1]; if (st.playsUsed >= st.maxPlays) return; st.playsUsed++; updateAudioBtn(1); speakSequence(ex1AudioOrder, 1200); }
+    function playAllEx2() { const st = listeningPlayState[2]; if (st.playsUsed >= st.maxPlays) return; st.playsUsed++; updateAudioBtn(2); speakSequence([...ex2Items].sort((a,b)=>a.correctNum-b.correctNum).map(x=>x.audioText), 1300); }
+    function playAllEx3() { const st = listeningPlayState[3]; if (st.playsUsed >= st.maxPlays) return; st.playsUsed++; updateAudioBtn(3); speakSequence([...ex3Items].sort((a,b)=>a.correctNum-b.correctNum).map(x=>x.audioText), 1100); }
+
+    function renderEx1() {
+      const p = document.getElementById('ex1-color-palette'); p.innerHTML = '';
+      colorPaletteList.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.title = c.label;
+        b.onclick = () => { selectedBrushColor = c.id; renderEx1(); };
+        b.className = `btn-kids w-9 h-9 rounded-full border-2 cursor-pointer flex items-center justify-center ${selectedBrushColor===c.id ? 'border-[#183a5a] scale-110 ring-2 ring-[#339af0]' : 'border-[#cbd5e1]'}`;
+        b.style.backgroundColor = c.hex;
+        if (selectedBrushColor === c.id) b.innerHTML = `<span class="${c.id==='white'||c.id==='yellow'?'text-[#183a5a]':'text-white'} text-sm">✔</span>`;
+        p.appendChild(b);
+      });
+      const g = document.getElementById('ex1-grid'); g.innerHTML = '';
+      ex1Items.forEach((item, idx) => {
+        const colId = ex1Answers[item.pos] || '';
+        const colObj = colorPaletteList.find(c => c.id === colId);
+        const card = document.createElement('div');
+        card.onclick = () => { ex1Answers[item.pos] = selectedBrushColor; renderEx1(); };
+        card.className = `btn-kids rounded-[22px] border-2 border-b-[5px] p-3 flex flex-col items-center gap-2 cursor-pointer ${colObj ? 'border-[#183a5a]' : 'border-[#bfe0fc] bg-[#f8fbff]'}`;
+        if (colObj) card.style.backgroundColor = colObj.hex;
+        card.innerHTML = `
+          <div class="w-full flex justify-between items-center">
+            <span class="w-7 h-7 rounded-lg bg-white border border-[#183a5a] text-xs flex items-center justify-center">${idx+1}</span>
+            <span class="text-[11px] bg-white/90 px-2 py-0.5 rounded-lg">${colId || 'TOCCA'}</span>
+          </div>
+          <div class="animal-art my-1">${ANIMAL_EMOJI[item.type]}</div>
+          <div class="text-xs bg-white/90 px-2 py-0.5 rounded-lg">${item.label}</div>
+        `;
+        g.appendChild(card);
+      });
+    }
+    function renderEx2() {
+      document.getElementById('ex2-active-hint').textContent = `NUMERO ATTIVO: ${ex2Active}`;
+      const bar = document.getElementById('ex2-audio-bar'); bar.innerHTML = '';
+      for (let n = 1; n <= 4; n++) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+        b.onclick = () => { ex2Active = n; renderEx2(); };
+        b.className = `btn-kids py-2 rounded-xl border-2 text-base cursor-pointer ${ex2Active===n ? 'bg-[#339af0] border-[#1c7ed6] text-white' : 'bg-white border-[#bfe0fc]'}`;
+        bar.appendChild(b);
+      }
+      const g = document.getElementById('ex2-grid'); g.innerHTML = '';
+      ex2Items.forEach(item => {
+        const val = ex2Answers[item.id];
+        const card = document.createElement('div');
+        card.onclick = () => {
+          Object.keys(ex2Answers).forEach(k => { if (ex2Answers[k] === ex2Active) delete ex2Answers[k]; });
+          ex2Answers[item.id] = ex2Active;
+          if (ex2Active < 4) ex2Active++;
+          renderEx2();
+        };
+        card.className = `btn-kids rounded-[22px] border-2 border-b-[5px] p-4 flex flex-col items-center gap-2 cursor-pointer ${val ? 'bg-[#e3f7ed] border-[#52b080]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        card.innerHTML = `<div class="w-full flex justify-between items-center"><span class="text-lg text-[#1c7ed6]">${item.letter}</span><span class="w-9 h-9 rounded-full flex items-center justify-center text-lg ${val?'bg-[#40c057] text-white':'bg-white border-2 border-dashed border-[#339af0]'}">${val||'?'}</span></div><div class="animal-art my-2">${ANIMAL_EMOJI[item.type]}</div>`;
+        g.appendChild(card);
+      });
+    }
+    function renderEx3() {
+      document.getElementById('ex3-active-hint').textContent = `NUMERO ATTIVO: ${ex3Active}`;
+      const bar = document.getElementById('ex3-audio-bar'); bar.innerHTML = '';
+      for (let n = 1; n <= 10; n++) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+        b.onclick = () => { ex3Active = n; renderEx3(); };
+        b.className = `btn-kids py-2 rounded-xl border-2 text-sm cursor-pointer ${ex3Active===n ? 'bg-[#339af0] border-[#1c7ed6] text-white' : 'bg-white border-[#bfe0fc]'}`;
+        bar.appendChild(b);
+      }
+      const g = document.getElementById('ex3-grid'); g.innerHTML = '';
+      ex3Items.forEach(item => {
+        const val = ex3Answers[item.id];
+        const card = document.createElement('div');
+        card.onclick = () => {
+          Object.keys(ex3Answers).forEach(k => { if (ex3Answers[k] === ex3Active) delete ex3Answers[k]; });
+          ex3Answers[item.id] = ex3Active;
+          if (ex3Active < 10) ex3Active++;
+          renderEx3();
+        };
+        card.className = `btn-kids rounded-[22px] border-2 border-b-[5px] p-3 flex flex-col items-center gap-2 cursor-pointer ${val ? 'bg-[#e3f7ed] border-[#52b080]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        card.innerHTML = `<div class="w-full flex justify-between items-center"><span class="w-8 h-8 rounded-xl flex items-center justify-center text-base ${val?'bg-[#40c057] text-white':'bg-white border-2 border-dashed border-[#339af0]'}">${val||'?'}</span></div><div class="animal-art my-1">${ANIMAL_EMOJI[item.type]}</div>`;
+        g.appendChild(card);
+      });
+    }
+    function submitListeningTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let s1 = 0, s2 = 0, s3 = 0;
+      let h1 = '<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3"><div class="text-xs text-[#1c7ed6] mb-1.5">1. LISTEN & COLOUR (10 PUNTI)</div><div class="fp-grid-5 grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">';
+      ex1Items.forEach(i => { const ok = ex1Answers[i.pos] === i.correctColor; if (ok) s1++; h1 += `<div class="fp-pill p-1.5 rounded-lg border ${ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${ok?'✅':'❌'} ${i.label}: ${ex1Answers[i.pos]||'-'} (${i.correctColor})</div>`; });
+      h1 += '</div></div>';
+      let h2 = '<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3"><div class="text-xs text-[#1c7ed6] mb-1.5">2. WHO IS SPEAKING? (4 PUNTI)</div><div class="fp-grid-4 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">';
+      ex2Items.forEach(i => { const ok = Number(ex2Answers[i.id]) === i.correctNum; if (ok) s2++; h2 += `<div class="fp-pill p-1.5 rounded-lg border ${ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${ok?'✅':'❌'} ${i.letter}: ${ex2Answers[i.id]||'-'} (${i.correctNum})</div>`; });
+      h2 += '</div></div>';
+      let h3 = '<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3"><div class="text-xs text-[#1c7ed6] mb-1.5">3. LISTEN & NUMBER (10 PUNTI)</div><div class="fp-grid-5 grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">';
+      ex3Items.forEach(i => { const ok = Number(ex3Answers[i.id]) === i.correctNum; if (ok) s3++; h3 += `<div class="fp-pill p-1.5 rounded-lg border ${ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${ok?'✅':'❌'} ${i.id}: ${ex3Answers[i.id]||'-'} (${i.correctNum})</div>`; });
+      h3 += '</div></div>';
+      showResults(student, 'LISTENING', s1+s2+s3, 24, ['EX 1', `${s1}/10`, 'EX 2', `${s2}/4`, 'EX 3', `${s3}/10`], h1+h2+h3);
+    }
+
+    // --- SPEAKING ---
+    const speakingQuestions = [
+      { id: 1, question: 'What can you see?', hint: 'A farm and animals.' },
+      { id: 2, question: 'Can you see a hen?', hint: 'Yes, I can.' },
+      { id: 3, question: 'Where is it?', hint: 'It is under the cow.' },
+      { id: 4, question: 'What colour is it?', hint: 'It is grey.' },
+      { id: 5, question: 'Is the sheep on the cow?', hint: "No, it isn't." },
+      { id: 6, question: 'How many birds can you see?', hint: 'One bird flying.' },
+      { id: 7, question: 'Can you see an orange duckling?', hint: 'Yes, I can.' },
+      { id: 8, question: 'Is it big or small?', hint: 'It is small.' },
+      { id: 9, question: 'Is the swan small?', hint: "No, it isn't. It is big." },
+      { id: 10, question: 'Is it black?', hint: "No, it isn't. It is white." },
+      { id: 11, question: 'Can a frog swim?', hint: 'Yes, it can.' },
+      { id: 12, question: 'Can you swim?', hint: "Yes, I can. / No, I can't." },
+      { id: 13, question: 'Can a bird run?', hint: "No, it can't." },
+      { id: 14, question: 'Point to and name the animals.', hint: 'Horse, pig, swan, duck, duckling, bird, sheep, frog, cow, hen.' },
+      { id: 15, question: 'Point to and name the numbers.', hint: '1, 3, 5, 6, 10.' }
+    ];
+    let speakingGrades = {}, speakingHighlight = '';
+    function renderSpeakingSection() {
+      const box = document.getElementById('speaking-scene-container');
+      box.innerHTML = `
+        <div class="relative w-full h-[360px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#a5d8ff] via-[#b2f2bb] to-[#69db7c] p-3 flex flex-col justify-between select-none">
+          <div class="flex justify-between items-start">
+            <div onclick="setSpH('BIRD')" class="cursor-pointer bg-white/80 rounded-xl px-2 py-1 text-3xl">🐦</div>
+            <div onclick="setSpH('NUMBER 10 • SILO & BARN')" class="cursor-pointer flex items-center gap-1">
+              <span class="bg-[#2f9e44] text-white text-sm px-2 py-1 rounded-lg">10</span>
+              <span class="text-5xl">🏚️</span>
+            </div>
+          </div>
+          <div class="flex justify-around items-center">
+            <div onclick="setSpH('HORSE • NUMBER 5')" class="cursor-pointer flex items-center gap-1 bg-white/60 rounded-xl px-2 py-1">
+              <span class="text-5xl">🐴</span><span class="bg-[#e03131] text-white text-xs px-1.5 py-0.5 rounded">5</span>
+            </div>
+            <div onclick="setSpH('PIG')" class="cursor-pointer text-5xl">🐷</div>
+            <div onclick="setSpH('STAGNO: SWAN, DUCK & DUCKLING')" class="cursor-pointer bg-[#4dabf7] border-2 border-[#1c7ed6] rounded-full px-4 py-2 flex items-center gap-2">
+              <span class="text-4xl">🦢</span><span class="text-3xl">🦆</span><span class="text-2xl">🐥</span>
+            </div>
+          </div>
+          <div class="flex justify-around items-end">
+            <div onclick="setSpH('NUMBER 1')" class="cursor-pointer bg-[#ff922b] text-white text-sm px-2 py-1 rounded-lg">1</div>
+            <div onclick="setSpH('SHEEP JUMPING')" class="cursor-pointer text-5xl -translate-y-4">🐑</div>
+            <div onclick="setSpH('FROG')" class="cursor-pointer text-4xl">🐸</div>
+            <div onclick="setSpH('COW (3), DUCKLING ON, HEN UNDER')" class="cursor-pointer flex flex-col items-center bg-white/60 rounded-xl px-2 py-1">
+              <span class="text-2xl">🐥</span>
+              <div class="flex items-center gap-1"><span class="text-5xl">🐄</span><span class="bg-[#ffd43b] text-[#183a5a] text-xs px-1.5 py-0.5 rounded">3</span></div>
+              <span class="text-2xl">🐔</span>
+            </div>
+            <div onclick="setSpH('NUMBER 6')" class="cursor-pointer bg-[#fa5252] text-white text-sm px-2 py-1 rounded-lg">6</div>
+          </div>
+          ${speakingHighlight ? `<div class="absolute top-2 left-1/2 -translate-x-1/2 bg-[#183a5a] text-[#ffd43b] text-xs px-3 py-1 rounded-xl">${speakingHighlight}</div>` : ''}
+        </div>
+      `;
+      document.getElementById('speaking-live-counter').textContent = `${Object.keys(speakingGrades).length} / 15 VALUTATE`;
+      const list = document.getElementById('speaking-questions-list'); list.innerHTML = '';
+      speakingQuestions.forEach(q => {
+        const g = speakingGrades[q.id];
+        const row = document.createElement('div');
+        row.className = `rounded-2xl border-2 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${g===true?'bg-[#e3f7ed] border-[#52b080]':g===false?'bg-[#fdeeee] border-[#e06c75]':'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        row.innerHTML = `
+          <div><div class="text-base text-[#183a5a]">${q.id}. ${q.question}</div><div class="text-xs text-[#1c7ed6]">💡 ${q.hint}</div></div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="speakSingle('${q.question.replace(/'/g,"\\'")}', this)" class="btn-kids bg-[#339af0] text-white px-2.5 py-1 rounded-xl text-xs cursor-pointer">🔊</button>
+            <button type="button" onclick="speakingGrades[${q.id}]=true;renderSpeakingSection();" class="btn-kids px-2.5 py-1 rounded-xl border text-xs cursor-pointer ${g===true?'bg-[#40c057] text-white':'bg-white border-[#bfe0fc]'}">✅ OK</button>
+            <button type="button" onclick="speakingGrades[${q.id}]=false;renderSpeakingSection();" class="btn-kids px-2.5 py-1 rounded-xl border text-xs cursor-pointer ${g===false?'bg-[#fa5252] text-white':'bg-white border-[#bfe0fc]'}">❌ NO</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+    function setSpH(t) { speakingHighlight = t; document.getElementById('btn-clear-speaking-highlight').classList.remove('hidden'); renderSpeakingSection(); }
+    function clearSpeakingHighlight() { speakingHighlight = ''; document.getElementById('btn-clear-speaking-highlight').classList.add('hidden'); renderSpeakingSection(); }
+    function playAllSpeakingQuestions() { speakSequence(speakingQuestions.map(q=>q.question), 1400); }
+    function submitSpeakingTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let ok = 0, html = '<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3"><div class="text-xs text-[#1c7ed6] mb-1.5">SPEAKING • VALUTAZIONE ORALE (15 DOMANDE)</div><div class="fp-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">';
+      speakingQuestions.forEach(q => { const isOk = speakingGrades[q.id] === true; if (isOk) ok++; html += `<div class="fp-pill p-1.5 rounded-lg border ${isOk?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${isOk?'✅':'❌'} ${q.id}. ${q.question}</div>`; });
+      html += '</div></div>';
+      showResults(student, 'SPEAKING', ok, 15, ['CORRETTE', `${ok}/15`, 'DA RIPETERE', `${15-ok}`, 'TOTALE', '15'], html);
+    }
+
+    // --- READING ---
+    const rEx1Data = [
+      { id: 1, text: 'I CAN SEE TWO DUCKS', correct: 'F' }, { id: 2, text: 'I CAN SEE A DONKEY', correct: 'T' },
+      { id: 3, text: 'I CAN SEE A HEN', correct: 'F' }, { id: 4, text: 'I CAN SEE THREE DUCKLINGS', correct: 'F' },
+      { id: 5, text: 'I CAN COUNT EIGHTEEN LEGS', correct: 'T' }, { id: 6, text: 'I CAN COUNT FOURTEEN EYES', correct: 'F' }
+    ];
+    const rEx2Pairs = [
+      { id: 1, emojis: '🐑 🐭', correct: 'A MOUSE AND A SHEEP' }, { id: 2, emojis: '🐸 🐴', correct: 'A FROG AND A HORSE' },
+      { id: 3, emojis: '🐷 🐭', correct: 'A PIG AND A MOUSE' }, { id: 4, emojis: '🦆 🐄', correct: 'A COW AND A DUCK' },
+      { id: 5, emojis: '🐴 🐑', correct: 'A HORSE AND A SHEEP' }
+    ];
+    const rEx2Options = ['A FROG AND A HORSE', 'A MOUSE AND A SHEEP', 'A COW AND A DUCK', 'A PIG AND A MOUSE', 'A HORSE AND A SHEEP'];
+    const rEx3Data = [
+      { id: 1, type: 'hen', text: 'I CAN FLY.', correct: 'F' }, { id: 2, type: 'dog', text: "I CAN'T RUN.", correct: 'F' },
+      { id: 3, type: 'rooster', text: 'I CAN SWIM.', correct: 'F' }, { id: 4, type: 'cow', text: "I CAN'T WALK.", correct: 'F' },
+      { id: 5, type: 'duck', text: "I CAN'T SWIM.", correct: 'F' }, { id: 6, type: 'frog', text: 'I CAN JUMP.', correct: 'T' },
+      { id: 7, type: 'mouse', text: 'I CAN RUN.', correct: 'T' }, { id: 8, type: 'pig', text: "I CAN'T FLY.", correct: 'T' }
+    ];
+    let rEx1Ans = {}, rEx2Ans = {}, rEx3Ans = {};
+
+    function renderReading() {
+      const l1 = document.getElementById('r-ex1-list'); l1.innerHTML = '';
+      rEx1Data.forEach(q => {
+        const a = rEx1Ans[q.id];
+        l1.innerHTML += `<div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex items-center justify-between gap-3"><span class="text-base">${q.id}. ${q.text}</span><div class="flex gap-2"><button type="button" onclick="rEx1Ans[${q.id}]='T';renderReading();" class="btn-kids w-11 h-11 rounded-xl border-2 text-base cursor-pointer ${a==='T'?'bg-[#40c057] border-[#2b8a3e] text-white':'bg-white border-[#bfe0fc]'}">T</button><button type="button" onclick="rEx1Ans[${q.id}]='F';renderReading();" class="btn-kids w-11 h-11 rounded-xl border-2 text-base cursor-pointer ${a==='F'?'bg-[#fa5252] border-[#c92a2a] text-white':'bg-white border-[#bfe0fc]'}">F</button></div></div>`;
+      });
+      const l2 = document.getElementById('r-ex2-list'); l2.innerHTML = '';
+      rEx2Pairs.forEach(p => {
+        const opts = rEx2Options.map(o => `<option value="${o}" ${rEx2Ans[p.id]===o?'selected':''}>${o}</option>`).join('');
+        l2.innerHTML += `<div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3"><div class="bg-white border-2 border-[#bfe0fc] rounded-full px-5 py-2 text-4xl">${p.emojis}</div><select onchange="rEx2Ans[${p.id}]=this.value" class="px-4 py-2.5 rounded-xl border-2 border-[#bfe0fc] bg-white text-base min-w-[230px]"><option value="">-- SCEGLI --</option>${opts}</select></div>`;
+      });
+      const g3 = document.getElementById('r-ex3-grid'); g3.innerHTML = '';
+      rEx3Data.forEach(q => {
+        const a = rEx3Ans[q.id];
+        g3.innerHTML += `<div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 flex flex-col items-center gap-2 text-center"><div class="w-full flex justify-between items-center"><span class="text-xs bg-[#e3f7ed] text-[#1b5e3c] px-2 py-0.5 rounded-lg">${q.id}</span><span class="bg-white border border-[#52b080] rounded-full px-3 py-1 text-sm">"${q.text}"</span></div><div class="animal-art my-1">${ANIMAL_EMOJI[q.type]}</div><div class="flex gap-2 w-full justify-center"><button type="button" onclick="rEx3Ans[${q.id}]='T';renderReading();" class="btn-kids flex-1 py-2 rounded-xl border-2 text-base cursor-pointer ${a==='T'?'bg-[#40c057] border-[#2b8a3e] text-white':'bg-white border-[#bfe0fc]'}">T</button><button type="button" onclick="rEx3Ans[${q.id}]='F';renderReading();" class="btn-kids flex-1 py-2 rounded-xl border-2 text-base cursor-pointer ${a==='F'?'bg-[#fa5252] border-[#c92a2a] text-white':'bg-white border-[#bfe0fc]'}">F</button></div></div>`;
+      });
+    }
+    function submitReadingTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let s1 = 0, s2 = 0, s3 = 0;
+      let html = '<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3"><div class="text-xs text-[#1c7ed6] mb-1.5">READING • RISPOSTE (19 PUNTI)</div><div class="fp-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">';
+      rEx1Data.forEach(q => { const ok = rEx1Ans[q.id] === q.correct; if (ok) s1++; html += `<div class="fp-pill p-1.5 rounded-lg border ${ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${ok?'✅':'❌'} EX1.${q.id}: ${rEx1Ans[q.id]||'-'} (${q.correct})</div>`; });
+      rEx2Pairs.forEach(p => { const ok = rEx2Ans[p.id] === p.correct; if (ok) s2++; html += `<div class="fp-pill p-1.5 rounded-lg border ${ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${ok?'✅':'❌'} EX2.${p.id}: ${rEx2Ans[p.id]||'-'} (${p.correct})</div>`; });
+      rEx3Data.forEach(q => { const ok = rEx3Ans[q.id] === q.correct; if (ok) s3++; html += `<div class="fp-pill p-1.5 rounded-lg border ${ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${ok?'✅':'❌'} EX3.${q.id}: ${rEx3Ans[q.id]||'-'} (${q.correct})</div>`; });
+      html += '</div></div>';
+      showResults(student, 'READING', s1+s2+s3, 19, ['EX 1 T/F', `${s1}/6`, 'EX 2 MATCH', `${s2}/5`, "EX 3 CAN/CAN'T", `${s3}/8`], html);
+    }
+
+    // --- WRITING ---
+    const wEx1Anagrams = [
+      { id: 1, scr: 'DRBI', ans: 'BIRD' }, { id: 2, scr: 'SEEPH', ans: 'SHEEP' },
+      { id: 3, scr: 'SAWN', ans: 'SWAN' }, { id: 4, scr: 'HEORS', ans: 'HORSE' },
+      { id: 5, scr: 'IPG', ans: 'PIG' }, { id: 6, scr: 'ENH', ans: 'HEN' },
+      { id: 7, scr: 'FOGR', ans: 'FROG' }, { id: 8, scr: 'LYF', ans: 'FLY' },
+      { id: 9, scr: 'WOC', ans: 'COW' }, { id: 10, scr: 'MWSI', ans: 'SWIM' },
+      { id: 11, scr: 'CKDU', ans: 'DUCK' }, { id: 12, scr: 'NUR', ans: 'RUN' },
+      { id: 13, scr: 'GINUKLCD', ans: 'DUCKLING' }, { id: 14, scr: 'PUJM', ans: 'JUMP' }
+    ];
+    const wEx3Items = [
+      { n: 1, word: 'ONE', type: 'frog', ans: 'FROG' }, { n: 2, word: 'TWO', type: 'duck', ans: 'DUCK' },
+      { n: 3, word: 'THREE', type: 'sheep', ans: 'SHEEP' }, { n: 4, word: 'FOUR', type: 'hen', ans: 'HEN' },
+      { n: 5, word: 'FIVE', type: 'cow', ans: 'COW' }, { n: 6, word: 'SIX', type: 'bird', ans: 'BIRD' },
+      { n: 7, word: 'SEVEN', type: 'donkey', ans: 'DONKEY' }, { n: 8, word: 'EIGHT', type: 'mouse', ans: 'MOUSE' },
+      { n: 9, word: 'NINE', type: 'pig', ans: 'PIG' }, { n: 10, word: 'TEN', type: 'horse', ans: 'HORSE' }
+    ];
+    const ANIMAL_ABILITIES = {
+      frog: {
+        can: ['JUMP', 'SWIM', 'HOP', 'LEAP', 'EAT', 'SLEEP', 'CROAK', 'SING', 'PLAY', 'WALK', 'MOVE', 'DIVE', 'CLIMB', 'BREATHE'],
+        cant: ['FLY', 'RUN', 'TALK', 'SPEAK', 'READ', 'WRITE', 'DRIVE', 'COOK', 'DRAW', 'PAINT', 'COUNT', 'DANCE', 'SKATE', 'RIDE', 'CYCLE', 'TEXT', 'CALL']
+      },
+      sheep: {
+        can: ['WALK', 'RUN', 'JUMP', 'EAT', 'SLEEP', 'PLAY', 'CLIMB', 'MOVE', 'HOP', 'BLEAT', 'BREATHE', 'STAND', 'LOOK', 'LISTEN', 'HEAR', 'SEE'],
+        cant: ['FLY', 'SWIM', 'TALK', 'SPEAK', 'READ', 'WRITE', 'DRIVE', 'COOK', 'DRAW', 'PAINT', 'COUNT', 'DANCE', 'SKATE', 'RIDE', 'CYCLE', 'SING', 'DIVE']
+      }
+    };
+
+    let wEx1Ans = {}, wEx3Ans = {};
+    let wEx2Ans = {
+      frog: { aff1: '', aff2: '', neg1: '', neg2: '' },
+      sheep: { aff1: '', aff2: '', neg1: '', neg2: '' }
+    };
+
+    function evaluateCanSentence(rawText, animal, expectedType, usedVerbsSet) {
+      const clean = String(rawText || '').trim().toUpperCase().replace(/[’`]/g, "'").replace(/[.!?]+$/g, '').replace(/\s+/g, ' ');
+      if (!clean) return { ok: false, reason: 'VUOTA' };
+      const isNeg = /\b(CAN'T|CANNOT|CANT)\b/.test(clean);
+      const isAff = /\bCAN\b/.test(clean) && !isNeg;
+      if (expectedType === 'aff' && !isAff) return { ok: false, reason: 'USA "CAN"' };
+      if (expectedType === 'neg' && !isNeg) return { ok: false, reason: 'USA "CAN\'T"' };
+      const allowed = ANIMAL_ABILITIES[animal][expectedType === 'aff' ? 'can' : 'cant'];
+      const opposite = ANIMAL_ABILITIES[animal][expectedType === 'aff' ? 'cant' : 'can'];
+      const words = clean.split(' ');
+      const matchedAllowed = words.find(w => allowed.includes(w));
+      const matchedOpposite = words.find(w => opposite.includes(w));
+      if (!matchedAllowed) {
+        if (matchedOpposite) return { ok: false, reason: `NON VERO (${matchedOpposite})` };
+        return { ok: false, reason: 'AZIONE NON VALIDA' };
+      }
+      if (usedVerbsSet.has(matchedAllowed)) return { ok: false, reason: 'RIPETUTA' };
+      usedVerbsSet.add(matchedAllowed);
+      return { ok: true, verb: matchedAllowed, reason: 'OK' };
+    }
+
+    function renderWriting() {
+      const g1 = document.getElementById('w-ex1-grid'); g1.innerHTML = '';
+      wEx1Anagrams.forEach(item => {
+        g1.innerHTML += `<div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex items-center justify-between gap-2"><span class="text-base text-[#5f3dc4]">${item.id}. ${item.scr}</span><input type="text" value="${wEx1Ans[item.id]||''}" oninput="wEx1Ans[${item.id}]=this.value.trim().toUpperCase()" placeholder="..." class="w-36 px-3 py-1.5 rounded-xl border-2 border-[#bfe0fc] bg-white text-center" /></div>`;
+      });
+      const wf = document.getElementById('w-ex2-frog'), ws = document.getElementById('w-ex2-sheep');
+      if (!wf.innerHTML) {
+        wf.innerHTML = `
+          <div class="text-xs text-[#1b5e3c]">✅ 2 FRASI AFFERMATIVE (CAN):</div>
+          <input type="text" value="${wEx2Ans.frog.aff1}" oninput="wEx2Ans.frog.aff1=this.value" placeholder="1. I CAN ..." class="w-full px-3 py-2 rounded-xl border-2 border-[#52b080] bg-white text-sm" />
+          <input type="text" value="${wEx2Ans.frog.aff2}" oninput="wEx2Ans.frog.aff2=this.value" placeholder="2. I CAN ..." class="w-full px-3 py-2 rounded-xl border-2 border-[#52b080] bg-white text-sm" />
+          <div class="text-xs text-[#9c3838] pt-1">❌ 2 FRASI NEGATIVE (CAN'T):</div>
+          <input type="text" value="${wEx2Ans.frog.neg1}" oninput="wEx2Ans.frog.neg1=this.value" placeholder="3. I CAN'T ..." class="w-full px-3 py-2 rounded-xl border-2 border-[#e06c75] bg-white text-sm" />
+          <input type="text" value="${wEx2Ans.frog.neg2}" oninput="wEx2Ans.frog.neg2=this.value" placeholder="4. I CAN'T ..." class="w-full px-3 py-2 rounded-xl border-2 border-[#e06c75] bg-white text-sm" />
+        `;
+        ws.innerHTML = `
+          <div class="text-xs text-[#1b5e3c]">✅ 2 FRASI AFFERMATIVE (CAN):</div>
+          <input type="text" value="${wEx2Ans.sheep.aff1}" oninput="wEx2Ans.sheep.aff1=this.value" placeholder="1. I CAN ..." class="w-full px-3 py-2 rounded-xl border-2 border-[#52b080] bg-white text-sm" />
+          <input type="text" value="${wEx2Ans.sheep.aff2}" oninput="wEx2Ans.sheep.aff2=this.value" placeholder="2. I CAN ..." class="w-full px-3 py-2 rounded-xl border-2 border-[#52b080] bg-white text-sm" />
+          <div class="text-xs text-[#9c3838] pt-1">❌ 2 FRASI NEGATIVE (CAN'T):</div>
+          <input type="text" value="${wEx2Ans.sheep.neg1}" oninput="wEx2Ans.sheep.neg1=this.value" placeholder="3. I CAN'T ..." class="w-full px-3 py-2 rounded-xl border-2 border-[#e06c75] bg-white text-sm" />
+          <input type="text" value="${wEx2Ans.sheep.neg2}" oninput="wEx2Ans.sheep.neg2=this.value" placeholder="4. I CAN'T ..." class="w-full px-3 py-2 rounded-xl border-2 border-[#e06c75] bg-white text-sm" />
+        `;
+      }
+      const gal = document.getElementById('w-ex3-gallery'), inp = document.getElementById('w-ex3-inputs');
+      gal.innerHTML = ''; inp.innerHTML = '';
+      wEx3Items.forEach(item => {
+        gal.innerHTML += `<div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-2 text-center"><div class="text-xs text-[#5f3dc4]">${item.n}</div><div class="animal-art">${ANIMAL_EMOJI[item.type]}</div></div>`;
+        inp.innerHTML += `<div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex items-center justify-between gap-2"><span class="text-sm">NUMBER ${item.word} IS A</span><input type="text" value="${wEx3Ans[item.n]||''}" oninput="wEx3Ans[${item.n}]=this.value.trim().toUpperCase()" placeholder="..." class="w-32 px-3 py-1.5 rounded-xl border-2 border-[#bfe0fc] bg-white text-center" /></div>`;
+      });
+    }
+    function submitWritingTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let s1 = 0, s2 = 0, s3 = 0;
+
+      let h1 = '<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3 mb-2"><div class="text-xs text-[#1c7ed6] mb-1.5">1. ANAGRAMMI (14 PUNTI)</div><div class="fp-grid-4 grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">';
+      wEx1Anagrams.forEach(i => { const ok = (wEx1Ans[i.id]||'').toUpperCase() === i.ans; if (ok) s1++; h1 += `<div class="fp-pill p-1.5 rounded-lg border ${ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${ok?'✅':'❌'} ${i.scr}: ${wEx1Ans[i.id]||'-'} (${i.ans})</div>`; });
+      h1 += '</div></div>';
+
+      let h2 = '<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3 mb-2"><div class="text-xs text-[#1c7ed6] mb-1.5">2. CAN / CAN\'T SENTENCES (8 PUNTI)</div><div class="fp-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">';
+      ['frog', 'sheep'].forEach(animal => {
+        const usedAff = new Set(), usedNeg = new Set();
+        [
+          { k: 'aff1', t: 'aff', lbl: `${animal.toUpperCase()} (+) 1` },
+          { k: 'aff2', t: 'aff', lbl: `${animal.toUpperCase()} (+) 2` },
+          { k: 'neg1', t: 'neg', lbl: `${animal.toUpperCase()} (-) 1` },
+          { k: 'neg2', t: 'neg', lbl: `${animal.toUpperCase()} (-) 2` }
+        ].forEach(slot => {
+          const val = (wEx2Ans[animal][slot.k] || '').trim().toUpperCase();
+          const res = evaluateCanSentence(val, animal, slot.t, slot.t === 'aff' ? usedAff : usedNeg);
+          if (res.ok) s2++;
+          h2 += `<div class="fp-pill p-1.5 rounded-lg border ${res.ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${res.ok?'✅':'❌'} ${slot.lbl}: ${val || '-'} ${!res.ok ? `(${res.reason})` : ''}</div>`;
+        });
+      });
+      h2 += '</div></div>';
+
+      let h3 = '<div class="review-block bg-white border border-[#bfe0fc] rounded-2xl p-3"><div class="text-xs text-[#1c7ed6] mb-1.5">3. COMPLETE (10 PUNTI)</div><div class="fp-grid-5 grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">';
+      wEx3Items.forEach(i => { const ok = (wEx3Ans[i.n]||'').toUpperCase() === i.ans; if (ok) s3++; h3 += `<div class="fp-pill p-1.5 rounded-lg border ${ok?'bg-[#e3f7ed] border-[#52b080]':'bg-[#fdeeee] border-[#e06c75]'}">${ok?'✅':'❌'} ${i.n}: ${wEx3Ans[i.n]||'-'} (${i.ans})</div>`; });
+      h3 += '</div></div>';
+
+      showResults(student, 'WRITING', s1+s2+s3, 32, ['ANAGRAMMI', `${s1}/14`, "CAN / CAN'T", `${s2}/8`, 'COMPLETE', `${s3}/10`], h1+h2+h3);
+    }
+
+    // --- RISULTATI & STAMPA SCHEDA UNIFICATA ---
+    function showResults(student, abilita, correct, total, cards, reviewHtml) {
+      sessionSubmittedSkills[abilita] = true; teacherUnlockedSkills[abilita] = false;
+      const g = calculateGrade10(correct, total), ev = getEval(g);
+      saveRecord(student, abilita, g, reviewHtml, `${correct}/${total}`);
+      const key = `${student.cognome}|${student.nome}|${student.classe}`;
+      if (!currentStudentSkillDetails[key]) currentStudentSkillDetails[key] = {};
+      currentStudentSkillDetails[key][abilita] = { votoDecimi: g, reviewHtml, rawScoreText: `${correct}/${total}` };
+      updateHubCardsLockState();
+
+      document.getElementById('res-title-text').textContent = `${abilita} COMPLETATO!`;
+      document.getElementById('student-summary-banner').innerHTML = `<div>ALUNNO: ${student.cognome} ${student.nome} (${student.classe})</div><div>ABILITÀ: ${abilita} • DATA: ${new Date().toLocaleDateString('it-IT')}</div>`;
+      const gb = document.getElementById('final-grade-box');
+      gb.className = `md:col-span-6 ${ev.bgClass} border-2 ${ev.borderClass} rounded-2xl p-4 flex flex-col items-center justify-center text-center`;
+      document.getElementById('final-grade-value').textContent = `${g} / 10`;
+      document.getElementById('final-grade-label').textContent = ev.label;
+      document.getElementById('final-raw-errors').textContent = `${correct} SU ${total} PUNTI • ${total-correct} ERRORI`;
+      document.getElementById('score-label-1').textContent = cards[0]; document.getElementById('score-ex1').textContent = cards[1];
+      document.getElementById('score-label-2').textContent = cards[2]; document.getElementById('score-ex2').textContent = cards[3];
+      document.getElementById('score-label-3').textContent = cards[4]; document.getElementById('score-ex3').textContent = cards[5];
+      document.getElementById('detailed-review').innerHTML = reviewHtml;
+      hideAll(); document.getElementById('screen-results').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      sendToCloud({ cognome: student.cognome, nome: student.nome, classe: student.classe, abilita, voto: g });
+    }
+
+    function printAllSkillsSummary() {
+      const student = getStudentInfo();
+      if (!student) { goToSkillHub(true); return; }
+      const rec = loadRecords().find(r => r.cognome === student.cognome && r.nome === student.nome && r.classe === student.classe) || { cognome: student.cognome, nome: student.nome, classe: student.classe, listening: '', speaking: '', reading: '', writing: '', details: {} };
+      const mergedDetails = { ...(rec.details || {}), ...(currentStudentSkillDetails[`${student.cognome}|${student.nome}|${student.classe}`] || {}) };
+      const nowStr = new Date().toLocaleDateString('it-IT');
+      const avgVal = computeStudentAverage(rec);
+      const avgEval = avgVal !== null ? getEval(Math.round(avgVal)) : null;
+
+      const cards = [
+        { title: 'LISTENING', icon: '🎧', val: rec.listening, bg: 'bg-[#e7f5ff] border-[#339af0]' },
+        { title: 'SPEAKING', icon: '🗣️', val: rec.speaking, bg: 'bg-[#fff9db] border-[#fcc419]' },
+        { title: 'READING', icon: '📖', val: rec.reading, bg: 'bg-[#e3f7ed] border-[#52b080]' },
+        { title: 'WRITING', icon: '✏️', val: rec.writing, bg: 'bg-[#f3f0ff] border-[#9775fa]' }
+      ].map(sc => {
+        const has = sc.val !== '' && sc.val !== null && sc.val !== undefined, ev = has ? getEval(Number(sc.val)) : null;
+        return `<div class="fp-grade-card border-2 ${sc.bg} rounded-2xl p-3 text-center"><div class="text-xs text-[#183a5a]">${sc.icon} ${sc.title}</div><div class="text-2xl text-[#183a5a] mt-0.5">${has ? `${sc.val} / 10` : '—'}</div><div class="text-xs ${ev ? ev.textColor : 'text-[#64748b]'} mt-0.5">${ev ? ev.label : 'NON SVOLTA'}</div></div>`;
+      }).join('') + `<div class="fp-grade-card border-2 ${avgEval ? `${avgEval.bgClass} ${avgEval.borderClass}` : 'bg-[#f8fbff] border-[#bfe0fc]'} rounded-2xl p-3 text-center"><div class="text-xs text-[#183a5a]">🏆 MEDIA TOTALE</div><div class="text-2xl ${avgEval ? avgEval.textColor : 'text-[#183a5a]'} mt-0.5">${avgVal !== null ? `${avgVal} / 10` : '—'}</div><div class="text-xs ${avgEval ? avgEval.textColor : 'text-[#64748b]'} mt-0.5">${avgEval ? avgEval.label : 'IN CORSO'}</div></div>`;
+
+      let blocks = '', count = 0;
+      ['LISTENING', 'SPEAKING', 'READING', 'WRITING'].forEach(sk => {
+        const g = rec[sk.toLowerCase()];
+        const det = mergedDetails[sk];
+        if ((g !== '' && g !== null && g !== undefined) || det) {
+          const ev = (g !== '' && g !== null && g !== undefined) ? getEval(Number(g)) : null;
+          blocks += `<div class="fp-skill-block ${count === 2 ? 'fp-page-break' : ''} bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-3"><div class="flex items-center justify-between text-sm text-[#183a5a] mb-2 border-b border-[#bfe0fc] pb-1"><span>📌 ${sk} ${det && det.rawScoreText ? `(${det.rawScoreText} PUNTI)` : ''}</span><span class="${ev ? ev.textColor : ''}">${ev ? `VOTO: ${g} / 10 (${ev.label})` : ''}</span></div><div>${det && det.reviewHtml ? det.reviewHtml : ''}</div></div>`;
+          count++;
+        }
+      });
+      if (!blocks) blocks = `<div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl p-4 text-center text-sm text-[#8a6100]">NESSUNA ABILITÀ ANCORA CONSEGNATA.</div>`;
+
+      const sheet = document.getElementById('full-print-sheet');
+      sheet.innerHTML = `<div class="fp-header flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#bfe0fc] pb-3 mb-4"><div><div class="text-xs text-[#1c7ed6]">INGLESE • CLASSE 2ª PRIMARIA • UNIT 4</div><h2 class="text-xl sm:text-2xl text-[#183a5a]">SCHEDA RIEPILOGATIVA: ${student.cognome} ${student.nome} (${student.classe})</h2></div><div class="text-xs sm:text-sm text-[#183a5a]">DATA: ${nowStr}</div></div><div class="fp-grades-grid grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">${cards}</div><div class="fp-signature-box bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#183a5a]"><div>FIRMA DOCENTE: _____________________________</div><div>FIRMA GENITORE: _____________________________</div></div><div>${blocks}</div><div class="no-print mt-5 flex flex-wrap items-center justify-center gap-3"><button type="button" onclick="window.print()" class="btn-kids bg-[#339af0] border-b-[5px] border-[#1c7ed6] text-white text-lg px-6 py-3 rounded-2xl cursor-pointer">🖨️ AVVIA STAMPA A4</button><button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] text-lg px-6 py-3 rounded-2xl cursor-pointer">⬅️ TORNA AL MENU</button></div>`;
+      hideAll(); sheet.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => window.print(), 250);
+    }
+
+    // --- CLOUD, FOGLIO GOOGLE & REGISTRO DOCENTE ---
+    function getActiveSheetUrl() {
+      try {
+        const saved = localStorage.getItem(SHEET_URL_STORAGE_KEY);
+        if (saved && saved.trim()) return saved.trim();
+      } catch (e) {}
+      return DEFAULT_GOOGLE_SHEET_URL;
+    }
+
+    function saveSheetUrl() {
+      const inp = document.getElementById('teacher-sheet-url');
+      const val = (inp.value || '').trim();
+      const badge = document.getElementById('sheet-status-badge');
+      const fb = document.getElementById('sheet-test-feedback');
+      if (!val) {
+        try { localStorage.removeItem(SHEET_URL_STORAGE_KEY); } catch (e) {}
+        badge.textContent = 'NON COLLEGATO';
+        badge.className = 'bg-[#fdeeee] border border-[#e06c75] text-[#9c3838] text-xs px-3 py-1 rounded-xl';
+        fb.textContent = '⚠️ URL RIMOSSO.';
+        fb.className = 'mt-2 text-xs px-3 py-1.5 rounded-xl border bg-[#fdeeee] border-[#e06c75] text-[#9c3838]';
+        fb.classList.remove('hidden');
+        return;
+      }
+      try { localStorage.setItem(SHEET_URL_STORAGE_KEY, val); } catch (e) {}
+      badge.textContent = 'COLLEGATO';
+      badge.className = 'bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] text-xs px-3 py-1 rounded-xl';
+      fb.textContent = '✅ URL DEL FOGLIO GOOGLE SALVATO!';
+      fb.className = 'mt-2 text-xs px-3 py-1.5 rounded-xl border bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]';
+      fb.classList.remove('hidden');
+    }
+
+    async function testSheetConnection() {
+      const inp = document.getElementById('teacher-sheet-url');
+      const url = (inp.value || '').trim() || getActiveSheetUrl();
+      const fb = document.getElementById('sheet-test-feedback');
+      const badge = document.getElementById('sheet-status-badge');
+      fb.classList.remove('hidden');
+      fb.textContent = '⏳ TEST DI CONNESSIONE IN CORSO...';
+      fb.className = 'mt-2 text-xs px-3 py-1.5 rounded-xl border bg-[#e7f5ff] border-[#339af0] text-[#1c7ed6]';
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            unit: SHEET_TAB_NAME,
+            cognome: 'TEST',
+            nome: 'CONNESSIONE',
+            classe: '2A',
+            listening: '',
+            speaking: '',
+            reading: '',
+            writing: ''
+          })
+        });
+        badge.textContent = 'COLLEGATO';
+        badge.className = 'bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] text-xs px-3 py-1 rounded-xl';
+        fb.textContent = `✅ CONNESSIONE RIUSCITA! CONTROLLA LA TAB "${SHEET_TAB_NAME}" SUL FOGLIO GOOGLE.`;
+        fb.className = 'mt-2 text-xs px-3 py-1.5 rounded-xl border bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c]';
+      } catch (e) {
+        badge.textContent = 'ERRORE';
+        badge.className = 'bg-[#fdeeee] border border-[#e06c75] text-[#9c3838] text-xs px-3 py-1 rounded-xl';
+        fb.textContent = '❌ IMPOSSIBILE CONTATTARE IL FOGLIO GOOGLE. VERIFICA L\'URL O LA CONNESSIONE INTERNET.';
+        fb.className = 'mt-2 text-xs px-3 py-1.5 rounded-xl border bg-[#fdeeee] border-[#e06c75] text-[#9c3838]';
+      }
+    }
+
+    function updateTeacherPin() {
+      const inp = document.getElementById('new-pin-input');
+      const newPin = (inp.value || '').trim();
+      if (newPin.length < 4) {
+        alert('INSERISCI UN PIN DI ALMENO 4 CIFRE.');
+        return;
+      }
+      try { localStorage.setItem(PIN_STORAGE_KEY, newPin); } catch (e) {}
+      inp.value = '';
+      alert('✅ CODICE PIN DOCENTE AGGIORNATO CON SUCCESSO!');
+    }
+
+    async function sendToCloud(payload) {
+      const rec = loadRecords().find(r =>
+        r.cognome === payload.cognome &&
+        r.nome === payload.nome &&
+        r.classe === payload.classe
+      ) || { listening: '', speaking: '', reading: '', writing: '' };
+
+      const fullPayload = {
+        unit: SHEET_TAB_NAME,
+        cognome: payload.cognome,
+        nome: payload.nome,
+        classe: payload.classe,
+        listening: rec.listening !== undefined ? rec.listening : '',
+        speaking: rec.speaking !== undefined ? rec.speaking : '',
+        reading: rec.reading !== undefined ? rec.reading : '',
+        writing: rec.writing !== undefined ? rec.writing : ''
+      };
+
+      if (payload.abilita && payload.voto !== undefined) {
+        fullPayload[payload.abilita.toLowerCase()] = payload.voto;
+      }
+
+      lastSubmittedPayload = fullPayload;
+      const t = document.getElementById('cloud-sync-text');
+      const url = getActiveSheetUrl();
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(fullPayload)
+        });
+        t.textContent = `✅ VOTO DI ${payload.abilita || 'VERIFICA'} INVIATO AL FOGLIO GOOGLE (${SHEET_TAB_NAME})!`;
+      } catch (e) {
+        t.textContent = '⚠️ OFFLINE: SALVATO IN MEMORIA LOCALE.';
+        document.getElementById('btn-retry-sync').classList.remove('hidden');
+      }
+    }
+    function retryLastCloudSync() { if (lastSubmittedPayload) sendToCloud(lastSubmittedPayload); }
+
+    function loadRecords() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; } }
+    function saveRecord(s, ab, v, reviewHtml, rawScoreText) {
+      const list = loadRecords();
+      let r = list.find(x => x.cognome === s.cognome && x.nome === s.nome && x.classe === s.classe);
+      if (!r) { r = { cognome: s.cognome, nome: s.nome, classe: s.classe, listening: '', speaking: '', reading: '', writing: '', details: {} }; list.push(r); }
+      if (!r.details) r.details = {};
+      r[ab.toLowerCase()] = v;
+      if (reviewHtml) r.details[ab] = { votoDecimi: v, reviewHtml, rawScoreText: rawScoreText || '' };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+    function openTeacherPinModal(act) { currentPinAction = act; document.getElementById('pin-input').value = ''; document.getElementById('pin-error-msg').classList.add('hidden'); document.getElementById('pin-modal-backdrop').classList.remove('hidden'); }
+    function closeTeacherPinModal() { document.getElementById('pin-modal-backdrop').classList.add('hidden'); }
+    function appendPinDigit(d) { document.getElementById('pin-input').value += d; }
+    function clearPinInput() { document.getElementById('pin-input').value = ''; }
+    function verifyTeacherPin() {
+      const pin = (localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_TEACHER_PIN);
+      if (document.getElementById('pin-input').value === pin) {
+        closeTeacherPinModal();
+        if (currentPinAction.startsWith('UNLOCK_EX')) {
+          const ex = Number(currentPinAction.replace('UNLOCK_EX', ''));
+          listeningPlayState[ex].maxPlays = 3; updateAudioBtn(ex);
+        } else if (currentPinAction.startsWith('UNLOCK_SKILL_')) {
+          const sk = currentPinAction.replace('UNLOCK_SKILL_', '');
+          teacherUnlockedSkills[sk] = true; sessionSubmittedSkills[sk] = false;
+          updateHubCardsLockState(); openSkillCategory(sk);
+        } else {
+          renderTeacherTable(); document.getElementById('teacher-modal-backdrop').classList.remove('hidden');
+        }
+      } else document.getElementById('pin-error-msg').classList.remove('hidden');
+    }
+    function closeTeacherModal() { document.getElementById('teacher-modal-backdrop').classList.add('hidden'); }
+
+    function renderTeacherTable() {
+      const urlInp = document.getElementById('teacher-sheet-url');
+      if (urlInp) urlInp.value = getActiveSheetUrl();
+      const badge = document.getElementById('sheet-status-badge');
+      if (badge) {
+        const hasUrl = !!getActiveSheetUrl();
+        badge.textContent = hasUrl ? 'COLLEGATO' : 'NON COLLEGATO';
+        badge.className = hasUrl
+          ? 'bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] text-xs px-3 py-1 rounded-xl'
+          : 'bg-[#fdeeee] border border-[#e06c75] text-[#9c3838] text-xs px-3 py-1 rounded-xl';
+      }
+
+      const recs = loadRecords();
+      const totalAlunni = recs.length;
+      const avgs = recs.map(r => computeStudentAverage(r)).filter(v => v !== null);
+      const classAvg = avgs.length ? (avgs.reduce((a, b) => a + b, 0) / avgs.length).toFixed(1) : '0.0';
+      const complete4 = recs.filter(r =>
+        r.listening !== '' && r.speaking !== '' && r.reading !== '' && r.writing !== ''
+      ).length;
+      const sufficienti = avgs.filter(v => v >= 6).length;
+
+      const statsRow = document.getElementById('class-stats-row');
+      if (statsRow) {
+        statsRow.innerHTML = `
+          <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 text-center">
+            <div class="text-xs text-[#1c7ed6]">ALUNNI REGISTRATI</div>
+            <div class="text-2xl sm:text-3xl text-[#183a5a] mt-0.5">${totalAlunni}</div>
+          </div>
+          <div class="bg-[#e3f7ed] border-2 border-[#52b080] rounded-2xl p-3 text-center">
+            <div class="text-xs text-[#1b5e3c]">MEDIA CLASSE (/10)</div>
+            <div class="text-2xl sm:text-3xl text-[#1b5e3c] mt-0.5">${classAvg}</div>
+          </div>
+          <div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl p-3 text-center">
+            <div class="text-xs text-[#8a6100]">4 PROVE COMPLETE</div>
+            <div class="text-2xl sm:text-3xl text-[#8a6100] mt-0.5">${complete4}</div>
+          </div>
+          <div class="bg-[#f3f0ff] border-2 border-[#9775fa] rounded-2xl p-3 text-center">
+            <div class="text-xs text-[#5f3dc4]">SUFFICIENTI (≥ 6)</div>
+            <div class="text-2xl sm:text-3xl text-[#5f3dc4] mt-0.5">${sufficienti}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById('class-records-tbody').innerHTML = recs.map(r => {
+        const avg = computeStudentAverage(r);
+        return `<tr class="border-b border-[#e3f2fd]"><td class="p-2.5">${r.cognome}</td><td class="p-2.5">${r.nome}</td><td class="p-2.5">${r.classe}</td><td class="p-2.5 text-center">${r.listening!==''?r.listening:'—'}</td><td class="p-2.5 text-center">${r.speaking!==''?r.speaking:'—'}</td><td class="p-2.5 text-center">${r.reading!==''?r.reading:'—'}</td><td class="p-2.5 text-center">${r.writing!==''?r.writing:'—'}</td><td class="p-2.5 text-center">${avg!==null?avg:'—'}</td></tr>`;
+      }).join('') || '<tr><td colspan="8" class="p-5 text-center text-[#1c7ed6]">NESSUNA VERIFICA SALVATA SU QUESTO PC.</td></tr>';
+    }
+
+    function exportClassCSV() {
+      let csv = 'COGNOME;NOME;CLASSE;LISTENING;SPEAKING;READING;WRITING\n';
+      loadRecords().forEach(r => { csv += `${r.cognome};${r.nome};${r.classe};${r.listening};${r.speaking};${r.reading};${r.writing}\n`; });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv'})); a.download = 'Registro_Unit4.csv'; a.click();
+    }
+    function handleClearClassClick() {
+      localStorage.removeItem(STORAGE_KEY);
+      sessionSubmittedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+      teacherUnlockedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+      currentStudentSkillDetails = {};
+      updateHubCardsLockState();
+      renderTeacherTable();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const s = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY) || 'null');
+        if (s) { document.getElementById('input-nome').value = s.nome||''; document.getElementById('input-cognome').value = s.cognome||''; document.getElementById('input-classe').value = s.classe||'2A'; syncStudentInputs(); }
+      } catch (e) {}
+      renderEx1(); renderEx2(); renderEx3(); renderSpeakingSection(); renderReading(); renderWriting();
+      [1,2,3].forEach(updateAudioBtn);
+      updateHubCardsLockState();
+    });
+  </script>
+</body>
+</html>
