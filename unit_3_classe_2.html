@@ -44,6 +44,14 @@
       transform: translateY(2px);
     }
 
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .speaking-pulse {
+      animation: pulseRing 0.55s ease-in-out infinite;
+    }
+
     .colourable-svg {
       cursor: pointer;
       transition: filter 0.15s ease;
@@ -1069,62 +1077,352 @@
       return vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : null;
     }
 
-    // AUDIO NATURALE E CHIARO
-    let speechRate = 1.0, isSlowMode = false, sequenceTimer = null, cachedVoice = null;
-    function getPreferredEnglishVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices() || [];
-      if (!voices.length) return null;
-      const preferredNames = [
-        'Google UK English Female', 'Google UK English Male',
-        'Microsoft Libby Online (Natural)', 'Microsoft Sonia Online (Natural)',
-        'Microsoft Aria Online (Natural)', 'Microsoft Jenny Online (Natural)',
-        'Samantha', 'Serena', 'Kate', 'Daniel', 'Karen', 'Moira'
-      ];
-      for (const name of preferredNames) {
-        const found = voices.find(v => v.name && v.name.toLowerCase().includes(name.toLowerCase()));
-        if (found) return found;
+    // =========================================================
+    // MOTORE AUDIO BRITISH ENGLISH (UGUALE ALLA UNIT 1: NATURALE E CALMO)
+    // =========================================================
+    let speechRate = 1.0;
+    let isSlowMode = false;
+    let sequenceTimer = null;
+    let activeSpeakingBtn = null;
+    let britishVoice = null;
+    let currentUtterance = null;
+    let activeAudio = null;
+    let playToken = 0;
+    let lastSpeakTrigger = 0;
+    let lastSpokenWord = '';
+    let sharedAudioCtx = null;
+
+    const PRELOAD_POOL = {};
+    const EXTRA_WORDS = [
+      'number', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
+      'eye', 'eyes', 'mouth', 'arm', 'arms', 'leg', 'legs', 'ear', 'ears',
+      'nose', 'foot', 'feet', 'hand', 'hands', 'hair', 'tummy',
+      'long', 'short', 'big', 'small', 'colour', 'the', 'and', 'a',
+      'green', 'purple', 'yellow', 'pink', 'brown', 'orange', 'black', 'red', 'blue',
+      "i've", 'got', 'what', 'can', 'you', 'see', 'how', 'many', 'monsters',
+      'where', 'are', 'they', 'point', 'to', "who's"
+    ];
+
+    function getDictionaryUrl(word) {
+      return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=1`;
+    }
+
+    function warmWordCache(word) {
+      const key = String(word || '').trim().toLowerCase();
+      if (!key || PRELOAD_POOL[key]) return PRELOAD_POOL[key];
+      const a = new Audio();
+      a.referrerPolicy = 'no-referrer';
+      a.preload = 'auto';
+      a.src = getDictionaryUrl(key);
+      PRELOAD_POOL[key] = a;
+      return a;
+    }
+
+    EXTRA_WORDS.forEach(w => warmWordCache(w));
+
+    function unlockAudioOnLim() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) {
+          if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+          if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        }
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('pointerdown', unlockAudioOnLim, { passive: true });
+
+    const MALE_VOICE_REGEX = /\b(male|daniel|george|arthur|oliver|ryan|thomas|harry|jack|james|william|charlie|alfie|fred|alex|david|mark|paul|richard|lee|rishi|aaron|gordon|reed|rocko|grandpa|eddy|junior|albert|ralph|bruce|jester|organ|cellos|zarvox|whisper)\b/i;
+    const FEMALE_VOICE_REGEX = /\b(female|libby|sonia|serena|kate|stephanie|martha|hazel|susan|amy|emma|fiona|samantha|karen|moira|tessa|zira|jenny|aria|michelle|ana|ava|allison|victoria|nicky|shelley|sandy|flo|grandma)\b/i;
+
+    function findBestBritishFemaleVoice() {
+      try {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const enVoices = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('en'));
+        const nonMale = enVoices.filter(v => !MALE_VOICE_REGEX.test(v.name || ''));
+        const candidateList = nonMale.length > 0 ? nonMale : (enVoices.length > 0 ? enVoices : voices);
+
+        const explicitFemale = candidateList.filter(v => FEMALE_VOICE_REGEX.test(v.name || ''));
+        const pool = explicitFemale.length > 0 ? explicitFemale : candidateList;
+
+        pool.sort((a, b) => {
+          const score = (v) => {
+            const n = (v.name || '').toLowerCase();
+            const l = (v.lang || '').toLowerCase().replace('_', '-');
+            let s = 0;
+            if (FEMALE_VOICE_REGEX.test(n)) s += 90;
+            if (l === 'en-gb' || l.startsWith('en-gb-')) s += 45;
+            if (l.startsWith('en')) s += 20;
+            if (n.includes('google uk english female')) s += 65;
+            if (n.includes('libby') || n.includes('sonia') || n.includes('serena') || n.includes('kate')) s += 55;
+            if (n.includes('natural') || n.includes('enhanced') || n.includes('premium')) s += 30;
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        return pool[0] || null;
+      } catch (e) {
+        return null;
       }
-      const gb = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en-gb'));
-      if (gb) return gb;
-      const en = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
-      return en || null;
     }
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.onvoiceschanged = () => { cachedVoice = getPreferredEnglishVoice(); };
+
+    try {
+      if ('speechSynthesis' in window) {
+        britishVoice = findBestBritishFemaleVoice();
+        if ('onvoiceschanged' in window.speechSynthesis) {
+          window.speechSynthesis.onvoiceschanged = () => {
+            britishVoice = findBestBritishFemaleVoice();
+          };
+        }
+      }
+    } catch (e) {}
+
+    function destroyActiveAudio() {
+      if (!activeAudio) return;
+      try {
+        activeAudio.onplay = null;
+        activeAudio.onended = null;
+        activeAudio.onerror = null;
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      } catch (e) {}
+      activeAudio = null;
     }
+
+    function stopSpeech() {
+      playToken++;
+      destroyActiveAudio();
+      try {
+        if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      if (activeSpeakingBtn) {
+        activeSpeakingBtn.classList.remove('speaking-pulse');
+        activeSpeakingBtn = null;
+      }
+    }
+
     function stopAllSpeech() {
-      if (sequenceTimer) { clearTimeout(sequenceTimer); sequenceTimer = null; }
-      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-    }
-    function speakSingle(text, onDone = null) {
-      stopAllSpeech();
-      if (!('speechSynthesis' in window)) { if (onDone) onDone(); return; }
-      const u = new SpeechSynthesisUtterance(text);
-      const voice = cachedVoice || getPreferredEnglishVoice();
-      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-GB'; }
-      u.rate = isSlowMode ? 0.72 : 0.90;
-      u.pitch = 1.05;
-      u.volume = 1.0;
-      if (onDone) {
-        u.onend = onDone;
-        u.onerror = onDone;
+      if (sequenceTimer) {
+        clearTimeout(sequenceTimer);
+        sequenceTimer = null;
       }
-      window.speechSynthesis.speak(u);
+      stopSpeech();
     }
-    function speakSequence(phrases, pauseMs = 1400) {
+
+    function speakOfflineFallback(cleanText, words, token, btnElement, onDone) {
+      if (token !== playToken) return;
+      destroyActiveAudio();
+      try {
+        if (!('speechSynthesis' in window)) {
+          if (btnElement) btnElement.classList.remove('speaking-pulse');
+          if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+          if (onDone) onDone();
+          return;
+        }
+        britishVoice = findBestBritishFemaleVoice() || britishVoice;
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        currentUtterance = utter;
+        if (britishVoice) {
+          utter.voice = britishVoice;
+          utter.lang = britishVoice.lang || 'en-GB';
+        } else {
+          utter.lang = 'en-GB';
+        }
+        utter.volume = 1.0;
+        utter.pitch = 1.05;
+        utter.rate = speechRate === 1.0 ? 0.92 : 0.76;
+
+        utter.onend = () => {
+          currentUtterance = null;
+          if (token === playToken) {
+            if (btnElement) btnElement.classList.remove('speaking-pulse');
+            if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+            if (onDone) onDone();
+          }
+        };
+        utter.onerror = () => {
+          if (token === playToken) {
+            if (btnElement) btnElement.classList.remove('speaking-pulse');
+            if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+            if (onDone) onDone();
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (token === playToken) {
+          if (btnElement) btnElement.classList.remove('speaking-pulse');
+          if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+          if (onDone) onDone();
+        }
+      }
+    }
+
+    function speakEnglish(text, force = true, btnElement = null, onDone = null) {
+      if (!text) {
+        if (onDone) onDone();
+        return;
+      }
+      const cleanText = String(text).trim().toLowerCase().replace(/[.!?]+$/g, '');
+      const words = cleanText
+        .replace(/[.,!?;:()"]/g, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+
+      if (!words.length) {
+        if (onDone) onDone();
+        return;
+      }
+
+      const now = Date.now();
+      if (!force && cleanText === lastSpokenWord && (now - lastSpeakTrigger) < 500) {
+        return;
+      }
+      if (force && (now - lastSpeakTrigger) < 250) {
+        return;
+      }
+      lastSpeakTrigger = now;
+      lastSpokenWord = cleanText;
+
+      stopSpeech();
+
+      if (btnElement) {
+        activeSpeakingBtn = btnElement;
+        btnElement.classList.add('speaking-pulse');
+      }
+
+      const token = playToken;
+      const wordRate = speechRate === 1.0 ? 1.03 : 0.82;
+      let idx = 0;
+
+      const playNextWord = () => {
+        if (token !== playToken) return;
+        if (idx >= words.length) {
+          if (btnElement) btnElement.classList.remove('speaking-pulse');
+          if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+          if (onDone) onDone();
+          return;
+        }
+
+        const currentIdx = idx++;
+        const word = words[currentIdx];
+        let settled = false;
+        let started = false;
+        let watchdog = null;
+
+        const onWordFail = () => {
+          if (watchdog) clearTimeout(watchdog);
+          if (settled || started || token !== playToken) return;
+          settled = true;
+          speakOfflineFallback(cleanText, words, token, btnElement, onDone);
+        };
+
+        try {
+          const audio = warmWordCache(word) || new Audio();
+          audio.onplay = null;
+          audio.onended = null;
+          audio.onerror = null;
+          audio.pause();
+          audio.currentTime = 0;
+          activeAudio = audio;
+
+          watchdog = setTimeout(() => {
+            if (!started && !settled && token === playToken) {
+              onWordFail();
+            }
+          }, 1600);
+
+          audio.onplay = () => {
+            if (watchdog) clearTimeout(watchdog);
+            if (token === playToken) {
+              started = true;
+            }
+          };
+          audio.onended = () => {
+            if (watchdog) clearTimeout(watchdog);
+            if (settled || token !== playToken) return;
+            settled = true;
+            playNextWord();
+          };
+          audio.onerror = onWordFail;
+          audio.playbackRate = wordRate;
+
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(onWordFail);
+          }
+        } catch (e) {
+          onWordFail();
+        }
+      };
+
+      playNextWord();
+    }
+
+    function speakSingle(text, btnElement = null, onDone = null) {
+      if (sequenceTimer) {
+        clearTimeout(sequenceTimer);
+        sequenceTimer = null;
+      }
+      speakEnglish(text, true, btnElement, onDone);
+    }
+
+    function speakSequence(phrases, pauseMs = 1150) {
       stopAllSpeech();
       let idx = 0;
-      const next = () => {
+      function next() {
         if (idx >= phrases.length) return;
-        speakSingle(phrases[idx++], () => { sequenceTimer = setTimeout(next, pauseMs); });
-      };
+        const currentText = phrases[idx];
+        idx++;
+        speakEnglish(currentText, true, null, () => {
+          sequenceTimer = setTimeout(next, pauseMs);
+        });
+      }
       next();
     }
+
+    function playPopSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        const osc = sharedAudioCtx.createOscillator();
+        const gain = sharedAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, sharedAudioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(760, sharedAudioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.08, sharedAudioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(sharedAudioCtx.destination);
+        osc.start();
+        osc.stop(sharedAudioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
     function toggleSpeechSpeed() {
       isSlowMode = !isSlowMode;
       speechRate = isSlowMode ? 0.8 : 1.0;
-      document.getElementById('btn-speed').textContent = isSlowMode ? '🐢 0.8X' : '🔊 1.0X';
+      const btn = document.getElementById('btn-speed');
+      btn.textContent = isSlowMode ? '🐢 0.8X' : '🔊 1.0X';
+      btn.className = isSlowMode
+        ? 'btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase'
+        : 'btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase';
+      playPopSound();
     }
 
     function openTeacherPinModal(action = 'REGISTER') {
@@ -1135,7 +1433,7 @@
       document.getElementById('pin-modal-backdrop').classList.remove('hidden');
     }
     function closeTeacherPinModal() { document.getElementById('pin-modal-backdrop').classList.add('hidden'); }
-    function appendPinDigit(d) { const i = document.getElementById('pin-input'); if (i.value.length < 8) i.value += d; }
+    function appendPinDigit(d) { const i = document.getElementById('pin-input'); if (i.value.length < 8) i.value += d; playPopSound(); }
     function clearPinInput() { document.getElementById('pin-input').value = ''; }
     function verifyTeacherPin() {
       if ((document.getElementById('pin-input').value || '').trim() === getTeacherPin()) {
@@ -1287,7 +1585,7 @@
       const st = listeningPlayState[1];
       if (st.playsUsed >= st.maxPlays) return;
       st.playsUsed++; updateListeningAudioControls(1);
-      speakSequence(ex1Items.map(x => x.audioText), 1300);
+      speakSequence(ex1Items.map(x => x.audioText), 1100);
     }
     function renderEx1() {
       document.getElementById('ex1-active-hint').textContent = `NUMERO ATTIVO: ${ex1ActiveNum}`;
@@ -1296,7 +1594,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = n;
-        b.onclick = () => { ex1ActiveNum = n; renderEx1(); };
+        b.onclick = () => { ex1ActiveNum = n; playPopSound(); renderEx1(); };
         b.className = `btn-kids py-2 rounded-xl border-2 text-sm cursor-pointer ${ex1ActiveNum === n ? 'bg-[#339af0] border-[#1c7ed6] text-white' : 'bg-white border-[#bfe0fc]'}`;
         bar.appendChild(b);
       }
@@ -1308,6 +1606,7 @@
           Object.keys(ex1Answers).forEach(k => { if (ex1Answers[k] === ex1ActiveNum) delete ex1Answers[k]; });
           ex1Answers[it.id] = ex1ActiveNum;
           if (ex1ActiveNum < 10) ex1ActiveNum++;
+          playPopSound();
           renderEx1();
         };
         card.className = `btn-kids rounded-2xl border-2 p-3 text-center cursor-pointer ${val ? 'bg-[#e3f7ed] border-[#52b080]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
@@ -1410,7 +1709,7 @@
       const st = listeningPlayState[2];
       if (st.playsUsed >= st.maxPlays) return;
       st.playsUsed++; updateListeningAudioControls(2);
-      speakSequence([...ex2Items].sort((a, b) => a.correct - b.correct).map(x => x.audio), 1600);
+      speakSequence([...ex2Items].sort((a, b) => a.correct - b.correct).map(x => x.audio), 1300);
     }
     function renderEx2() {
       document.getElementById('ex2-active-hint').textContent = `NUMERO ATTIVO: ${ex2ActiveNum}`;
@@ -1419,7 +1718,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = n;
-        b.onclick = () => { ex2ActiveNum = n; renderEx2(); };
+        b.onclick = () => { ex2ActiveNum = n; playPopSound(); renderEx2(); };
         b.className = `btn-kids py-2 rounded-xl border-2 text-sm cursor-pointer ${ex2ActiveNum === n ? 'bg-[#339af0] border-[#1c7ed6] text-white' : 'bg-white border-[#bfe0fc]'}`;
         bar.appendChild(b);
       }
@@ -1431,6 +1730,7 @@
           Object.keys(ex2Answers).forEach(k => { if (ex2Answers[k] === ex2ActiveNum) delete ex2Answers[k]; });
           ex2Answers[it.id] = ex2ActiveNum;
           if (ex2ActiveNum < 6) ex2ActiveNum++;
+          playPopSound();
           renderEx2();
         };
         c.className = `btn-kids rounded-2xl border-2 p-3 flex flex-col items-center gap-2 text-center cursor-pointer ${val ? 'bg-[#e3f7ed] border-[#52b080]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
@@ -1454,14 +1754,14 @@
         'Colour the hair green.', 'Colour the eyes purple.', 'Colour the mouth yellow.',
         'Colour the ears pink.', 'Colour the arms brown.', 'Colour the hands orange.',
         'Colour the legs black.', 'Colour the feet red.'
-      ], 1500);
+      ], 1200);
     }
     function renderColorPalette() {
       const p = document.getElementById('color-palette'); p.innerHTML = '';
       colorPaletteList.forEach(c => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.onclick = () => { selectedBrush = c.id; renderColorPalette(); };
+        b.onclick = () => { selectedBrush = c.id; playPopSound(); renderColorPalette(); };
         b.className = `btn-kids w-9 h-9 rounded-full border-2 cursor-pointer ${selectedBrush === c.id ? 'border-[#183a5a] scale-110 ring-2 ring-[#339af0]' : 'border-white'}`;
         b.style.backgroundColor = c.hex;
         p.appendChild(b);
@@ -1472,6 +1772,7 @@
       if (!c) return;
       monsterAnswers[partKey] = c.id;
       idsStr.split(',').forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('fill', c.hex); });
+      playPopSound();
       renderMonsterStatus();
     }
     function renderMonsterStatus() {
@@ -1498,7 +1799,7 @@
       const st = listeningPlayState[4];
       if (st.playsUsed >= st.maxPlays) return;
       st.playsUsed++; updateListeningAudioControls(4);
-      speakSequence(ex4Items.map(x => `Number ${x.id}. ${x.text}`), 1600);
+      speakSequence(ex4Items.map(x => `Number ${x.id}. ${x.text}`), 1300);
     }
     function renderEx4() {
       const g = document.getElementById('ex4-grid'); g.innerHTML = '';
@@ -1507,8 +1808,8 @@
         const c = document.createElement('div');
         c.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-4 text-center space-y-2';
         c.innerHTML = `${it.svg}<div class="text-lg text-[#183a5a] uppercase mb-2">${it.id}. ${it.title}</div><div class="flex justify-center gap-2">
-          <button type="button" onclick="ex4Answers[${it.id}]='T';renderEx4()" class="btn-kids w-12 h-12 rounded-xl border-2 text-lg cursor-pointer ${ch === 'T' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#183a5a]'}">T</button>
-          <button type="button" onclick="ex4Answers[${it.id}]='F';renderEx4()" class="btn-kids w-12 h-12 rounded-xl border-2 text-lg cursor-pointer ${ch === 'F' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#183a5a]'}">F</button>
+          <button type="button" onclick="ex4Answers[${it.id}]='T';playPopSound();renderEx4()" class="btn-kids w-12 h-12 rounded-xl border-2 text-lg cursor-pointer ${ch === 'T' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#183a5a]'}">T</button>
+          <button type="button" onclick="ex4Answers[${it.id}]='F';playPopSound();renderEx4()" class="btn-kids w-12 h-12 rounded-xl border-2 text-lg cursor-pointer ${ch === 'F' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#183a5a]'}">F</button>
         </div>`;
         g.appendChild(c);
       });
@@ -1573,7 +1874,7 @@
       "Who's got big hands?", "Who's got big feet?", "Who's got long arms?", "Who's got a big mouth?"
     ];
     let speakingGrades = {};
-    function playAllSpeakingQuestions() { speakSequence(speakingQuestions, 1600); }
+    function playAllSpeakingQuestions() { speakSequence(speakingQuestions, 1400); }
     function renderSpeakingSection() {
       document.getElementById('speaking-live-counter').textContent = `${Object.keys(speakingGrades).length} / 12 VALUTATE`;
       const list = document.getElementById('speaking-questions-list'); list.innerHTML = '';
@@ -1583,9 +1884,9 @@
         row.className = `rounded-2xl border-2 p-3 flex items-center justify-between gap-2 ${g === true ? 'bg-[#e3f7ed] border-[#52b080]' : g === false ? 'bg-[#fdeeee] border-[#e06c75]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
         row.innerHTML = `<div class="text-sm sm:text-base text-[#183a5a]">${idx + 1}. ${q}</div>
           <div class="flex gap-1.5 shrink-0">
-            <button type="button" onclick="speakSingle('${q.replace(/'/g, "\\'")}')" class="btn-kids bg-[#339af0] text-white px-2.5 py-1 rounded-xl text-xs cursor-pointer">🔊</button>
-            <button type="button" onclick="speakingGrades[${idx}]=true;renderSpeakingSection()" class="btn-kids px-2.5 py-1 rounded-xl border-2 text-xs cursor-pointer ${g === true ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#bfe0fc]'}">OK</button>
-            <button type="button" onclick="speakingGrades[${idx}]=false;renderSpeakingSection()" class="btn-kids px-2.5 py-1 rounded-xl border-2 text-xs cursor-pointer ${g === false ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#bfe0fc]'}">NO</button>
+            <button type="button" onclick="speakSingle('${q.replace(/'/g, "\\'")}', this)" class="btn-kids bg-[#339af0] text-white px-2.5 py-1 rounded-xl text-xs cursor-pointer">🔊</button>
+            <button type="button" onclick="speakingGrades[${idx}]=true;playPopSound();renderSpeakingSection()" class="btn-kids px-2.5 py-1 rounded-xl border-2 text-xs cursor-pointer ${g === true ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#bfe0fc]'}">OK</button>
+            <button type="button" onclick="speakingGrades[${idx}]=false;playPopSound();renderSpeakingSection()" class="btn-kids px-2.5 py-1 rounded-xl border-2 text-xs cursor-pointer ${g === false ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#bfe0fc]'}">NO</button>
           </div>`;
         list.appendChild(row);
       });
@@ -1791,6 +2092,7 @@
 
     function selectBuilderOption(key, val) {
       builderState[key] = val;
+      playPopSound();
       renderMonsterBuilder();
     }
 
@@ -1913,8 +2215,8 @@
         const d = document.createElement('div');
         d.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex items-center justify-between gap-2';
         d.innerHTML = `<span class="text-sm sm:text-base">${it.id}. "${it.text}"</span><div class="flex gap-1.5">
-          <button type="button" onclick="readEx3Answers[${it.id}]='T';renderReadEx3()" class="btn-kids w-9 h-9 rounded-xl border-2 cursor-pointer ${ch === 'T' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#183a5a]'}">T</button>
-          <button type="button" onclick="readEx3Answers[${it.id}]='F';renderReadEx3()" class="btn-kids w-9 h-9 rounded-xl border-2 cursor-pointer ${ch === 'F' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#183a5a]'}">F</button>
+          <button type="button" onclick="readEx3Answers[${it.id}]='T';playPopSound();renderReadEx3()" class="btn-kids w-9 h-9 rounded-xl border-2 cursor-pointer ${ch === 'T' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#183a5a]'}">T</button>
+          <button type="button" onclick="readEx3Answers[${it.id}]='F';playPopSound();renderReadEx3()" class="btn-kids w-9 h-9 rounded-xl border-2 cursor-pointer ${ch === 'F' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#183a5a]'}">F</button>
         </div>`;
         l.appendChild(d);
       });
@@ -2296,7 +2598,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      cachedVoice = getPreferredEnglishVoice();
+      britishVoice = findBestBritishFemaleVoice();
       renderEx1(); renderEx2(); renderColorPalette(); renderMonsterStatus(); renderEx4();
       renderSpeakingSection();
       document.getElementById('reading-monsters-panel-1').innerHTML = getReadingMonstersHTML();
@@ -2309,3 +2611,4 @@
   </script>
 </body>
 </html>
+```[cite: 17, 18]
